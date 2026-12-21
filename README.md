@@ -4,6 +4,15 @@ Polska historia alternatywna opowiadana z perspektywy Koalicji Obywatelskiej. W 
 
 **Etap prac** · Scenariusz, statyczne prototypy wydarzeń i plan produkcji. Pełny silnik gry jest dopiero w planach. Wydarzenia, wyniki głosowań i rozmowy z przyszłości są fikcyjne.
 
+## Układ folderów
+
+- `Handoff/` zawiera bieżącą wersję projektu. Zacznij od [spisu materiałów](Handoff/00-START.md).
+- `Inspiracje/` gromadzi lokalne źródła Dynamica, oryginalny ZIP i zrzuty ekranu w `SCRENY/`.
+- `Archiwum/` przechowuje wcześniejsze prototypy, wariant Nowej Lewicy i stare paczki przekazania.
+- `output/pdf/` jest katalogiem roboczym generatorów PDF.
+
+GitHub przechowuje z tych folderów tylko `Handoff/`.
+
 ## Od czego zacząć
 
 | Materiał | Treść |
