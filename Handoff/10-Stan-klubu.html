@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Granice lojalności · Klub KO</title>
+<style>
+
+*{box-sizing:border-box}html{background:#0b1017;color:#f3ebdc;color-scheme:dark;font:21px/1.39 "Minion Pro","Minion Pro Regular",Georgia,serif}
+body{max-width:39rem;margin:auto;padding:1rem .7rem 3rem}
+a{color:inherit;text-underline-offset:.18em;text-decoration-color:#798493}a:hover,summary:hover{color:#ffce9d}
+header,footer,.line,nav{display:flex;align-items:center;justify-content:space-between;gap:.45rem;flex-wrap:wrap}
+header,footer,nav,.line,figcaption,cite{font-size:.77rem;color:#bac8d5}
+header{margin:.4rem 0 1rem}header strong{color:#ffbd86;font-size:1.04rem;font-weight:400}
+nav{justify-content:center;margin-bottom:1rem}nav a{padding:.12rem .45rem;border:1px solid #465565;text-decoration:none}
+article{background:#131d2b;padding:1.4rem 2rem 1.65rem;margin-bottom:1.3rem;scroll-margin:.7rem;border-top:2px solid #99836a;box-shadow:0 6px 18px #0003}
+.line{border-bottom:1px solid #384454;padding-bottom:.5rem}.line span{color:#ffbf88}
+h1,h2{font-size:1.75rem;font-weight:400;line-height:1.05;letter-spacing:-.02em;text-align:center;margin:1rem 0 .4rem}
+.deck{font-style:italic;text-align:center;color:#c6d1de;margin:0 auto 1rem;font-size:.95rem}
+figure{margin:1rem 0}img{display:block;max-height:17rem;max-width:100%;margin:auto;width:auto;height:auto}
+figcaption{text-align:center;margin-top:.4rem;font-size:.7rem}p{margin:.72rem 0;text-wrap:pretty}b{font-weight:400}
+blockquote{border-left:2px solid #dfaa76;margin:1rem 0;padding:.12rem 1rem;font-size:1.14rem;color:#ffcf9f}
+cite{display:block;margin-top:.32rem;font-style:normal}
+details{margin:.5rem 0;border:1px solid #53667c;padding:.55rem .8rem;background:#182639}
+summary{cursor:pointer;color:#bad7ff}details p{font-size:.95rem;margin-bottom:.3rem}
+.next{display:block;text-decoration:none;margin-top:1.1rem;color:#ffc893;border-top:1px solid #455364;padding-top:.7rem}
+.next:after{content:"  ›"}table{border-collapse:collapse;width:100%;margin:1.2rem 0;font-size:.92rem}
+th,td{text-align:right;font-weight:400;border-bottom:1px solid #364658;padding:.27rem .32rem}
+th:first-child,td:first-child{text-align:left}th,tr:last-child{color:#ffbf88}tr:last-child td{border-bottom:0}
+@media(max-width:600px){html{font-size:18px}body{padding:.65rem .28rem}article{padding:1rem .85rem}h2{font-size:1.55rem}table{font-size:.82rem}td,th{padding:.26rem .14rem}}
+
+.tally{background:#0e1723;padding:.7rem 1rem;margin:1rem 0}.tally summary{font-size:.92rem}details h3{margin:.8rem 0 .45rem;font-weight:400;color:#ffd2a9;font-size:1.13rem}footer{margin:1rem 0}article p:last-of-type{margin-bottom:.55rem}h1{font-size:1.2rem;margin:0;color:#ffbf88}figcaption{line-height:1.28}a:focus-visible,summary:focus-visible{outline:2px solid #ffc184;outline-offset:3px}
+
+html{scroll-padding-top:1rem;font-size:clamp(19px,1.53vw,22px)}
+body{max-width:60rem;padding:1.55rem 1rem 4rem}header{display:block;margin:0 0 1.4rem}
+h1,h2,h3{font-weight:400;text-wrap:balance;line-height:1.1}
+h1{font-size:2.5rem;letter-spacing:-.03em;margin:.65rem 0 .45rem;text-align:left;color:#f6ebd9}
+header p{max-width:42rem;color:#cdd7e3;font-size:.95rem}
+.top,.kicker,footer{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:.45rem;color:#bdcbdc;font-size:.76rem}
+.top{border-bottom:1px solid #485565;padding-bottom:.6rem}
+.layout{display:grid;grid-template-columns:16rem minmax(0,1fr);align-items:start;gap:1.4rem}
+aside{position:sticky;top:.85rem;max-height:calc(100vh - 1.7rem);overflow:auto;scrollbar-width:thin}
+nav{display:grid;grid-template-columns:100%;gap:1px;justify-content:initial}
+nav a{display:grid;grid-template-columns:1.5rem 1fr;gap:.08rem .25rem;padding:.45rem .38rem .5rem;border:0;border-bottom:1px solid #304055;text-decoration:none;font-size:.98rem}
+nav small{grid-column:2;color:#b9c7d7;font-size:.72rem}nav em{font-size:.76rem;align-self:center;font-style:normal;color:#a6b8cf}nav a:hover,nav a:focus-visible{background:#192637}
+aside>.kicker{padding:.15rem .4rem .42rem;border-bottom:1px solid #53667d}
+article{background:#131e30;padding:1.25rem 1.65rem 1.35rem}
+article:target{border-top-color:#ffc78a}
+article .kicker{border-bottom:1px solid #384963;padding-bottom:.5rem}
+h2{font-size:1.68rem;letter-spacing:-.015em}
+.who{text-align:center;color:#ced5df;margin:.45rem auto 1rem;font-size:.91rem;text-wrap:balance}
+img{max-height:14rem}h3{font-size:1.18rem;margin:1.25rem 0 .65rem;color:#ffdda5}
+details.history{border:none;background:transparent;padding:.38rem 0 .28rem;font-size:.86rem;color:#c1cfe0}
+.history summary{font-size:.83rem;color:#beccdf}.history a{color:#fbd09a}
+.next{font-size:.87rem}.next:after{content:none}
+.notes{font-size:.87rem;color:#c0cddd;margin-bottom:1.4rem}
+footer{border-top:1px solid #485565;padding-top:.8rem}
+@media(max-width:940px){.layout{display:block}body{max-width:40rem;padding:1rem .7rem 3rem}aside{position:static;max-height:none;overflow:visible;margin:0 0 1.15rem}nav{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 .7rem}nav a{font-size:.9rem;grid-template-columns:1.25rem 1fr;padding:.45rem .05rem;align-content:start}nav small{font-size:.69rem}nav em{align-self:start}}
+@media(max-width:540px){html{font-size:18px}body{padding:.9rem .35rem 2rem}article{padding:1rem .86rem}header,aside{padding:0 .32rem}h1{font-size:2.1rem}h2{font-size:1.51rem}nav a{display:block}nav small{display:none}nav em{margin-right:.32rem;font-size:.68rem}nav{column-gap:.6rem}nav a{font-size:.86rem}}
+
+fieldset{margin:1rem 0;padding:.82rem .8rem .35rem;min-width:0;border:1px solid #53667c}
+legend{font-size:.82rem;padding:0 .45rem;color:#c6d5e5}
+.ask{font-size:1.04rem;color:#ffdfb6;font-style:italic;margin-top:.05rem}
+.switch{display:flex;flex-wrap:wrap;gap:.22rem}
+.switch label{display:flex;align-items:center;gap:.3rem;cursor:pointer;padding:.33rem .45rem;font-size:.81rem;color:#d1deef;background:#1a293c;border:1px solid #465971}
+input{accent-color:#ffc281;margin:.1rem}
+.switch label:has(:checked){background:#2b3d54;color:#fff4db;border-color:#ffc47e}
+fieldset:has(.yes:checked) .gone,fieldset:has(.no:checked) .ok{display:none}
+.reply{font-size:.91rem}
+.gone strong{color:#ffaea6}.ok strong{color:#91dcb0}
+aside .related{display:block;color:#ffcc91;font-size:.82rem;margin:.5rem 0}
+details.intro{background:transparent;padding:.42rem 0;border:none}
+.intro summary{font-size:.91rem;color:#f5ca9e}
+.intro p{color:#d1dfed}
+.faction{color:#ffb06a}.side{font-size:.78rem;color:#afc3d6}
+@media(max-width:940px){aside .related{display:none}}
+@media print{.reply{display:block!important}.switch{display:none}}
+</style>
+<style id="barwy">
+.partia{font-weight:600;letter-spacing:normal}
+.partia.pis{color:#58a7ff}
+.partia.ko{color:#ff9348}
+.partia.psl{color:#66d574}
+.partia.pl2050{color:#ffe354}
+.partia.lewica{color:#ff656f}
+.partia.sld{color:#ff5355}
+.partia.wiosna{color:#fa89be}
+.partia.razem{color:#ed83cf}
+.partia.korona{color:#efb641}
+.partia.konf{color:#939fff}
+.partia.rn{color:#92c4b5}
+.partia.nn{color:#49d6e5}
+.partia.solid{color:#ff827b}
+.partia.rp{color:#5ad6bd}
+.partia.cent{color:#b9da7a}
+.partia.td{color:#c7e450}
+.partia.sam{color:#66e3c7}
+.partia.gd{color:#ffb796}
+.partia.praca{color:#e99dfb}
+.partia.chd{color:#9bdeae}
+.partia.lid{color:#ff889a}
+.partia.postep{color:#ff83b0}
+.partia.nar{color:#e3ce88}
+.partia.palac{color:#a6bef8}
+.partia.obyw{color:#ffa673}
+</style>
+</head>
+<body id="top"><header><div class="top"><a href="09-Zmiana-miejsc.html">‹ Zmiana miejsc</a><span><span class="partia ko">Koalicja Obywatelska</span> &nbsp; / &nbsp; Historia alternatywna</span></div>
+<h1>Granice lojalności</h1>
+<p>Rano zapewniliśmy premiera, że nasz klub w dalszym ciągu liczy 145 osób. Przyjął wiadomość dość chłodno. Chciał wiedzieć, za ile z nich możemy dziś ręczyć.</p>
+<details class="intro"><summary>Jak czytać te sceny?</summary><p>To możliwe następstwa decyzji <span class="partia ko">KO</span> po 4 czerwca. W każdej scenie porównaj odpowiedzi na tę samą prośbę zarządu. Przełącznik pokazuje dwie wersje wcześniejszych wydarzeń. Poniżej można rozwinąć skutki decyzji podjętych już po utracie zaufania. Każdą scenę czytasz osobno.</p><p>W <span class="partia ko">KO</span> działa pięć frakcji ideowych. Dziewięcioro posłów z Wybrzeża łączy odrębna umowa. Ten sam poseł może popierać liberałów w sprawie wyborów i razem z konserwatystami bronić porozumienia z załogami.</p></details>
+</header><div class="layout"><aside><div class="kicker">Klub <span class="partia ko">KO</span> <a href="#uwagi">Zasady</a></div><nav aria-label="Konflikty w KO">
+<a href="#f1"><em>01</em><span class="faction">Liberałowie</span><small>Pełnomocnictwo wygasło</small></a>
+<a href="#f2"><em>02</em><span class="faction">Samorządowcy</span><small>Klucze są w portierni</small></a>
+<a href="#f3"><em>03</em><span class="faction">Państwowcy</span><small>Rozmowa kontrolowana</small></a>
+<a href="#f4"><em>04</em><span class="faction">Progresywiści</span><small>Lista obecności</small></a>
+<a href="#f5"><em>05</em><span class="faction">Konserwatyści <span class="partia ko">KO</span></span><small>Nie mamy już po co jechać</small></a>
+<a href="#f6"><em>06</em><span class="faction">Dziewięcioro z Wybrzeża</span><small>Kto ma klucz do bramy?</small></a>
+<a href="#f7"><em>07</em><span>Dwa zebrania w jednej sali</span><small>Liberałowie i samorządowcy</small></a>
+<a href="#f8"><em>08</em><span>Do wiadomości wszystkich</span><small>Państwowcy i progresywiści</small></a>
+</nav><a class="related" href="09-Zmiana-miejsc.html">Przemiany partii ›</a></aside><main>
+<article id="f1"><div class="kicker"><span class="faction">01 &nbsp; / &nbsp; Liberałowie</span><a href="#top">Spis ↑</a></div><h2>Pełnomocnictwo wygasło</h2>
+<details class="intro"><summary>Kto należy do tej frakcji i czego broni?</summary><p>Weterani <span class="partia ko">Platformy</span>, prawnicy i przedsiębiorcy z kół powiatowych. Łączy ich przekonanie, że władza ma swoje granice, również gdy sprawują ją ludzie, którym ufają. Z samorządowcami wywalczyli prawybory. Teraz spierają się z nimi o prawo działacza do startu wbrew miejscowemu zarządowi.</p></details>
+<figure><img alt="Sala posiedzeń Sejmu, 2023" src="fotografie/sejm-chamber.jpg"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Sejm_Sala_Plenarna_AB.jpg">Sala posiedzeń Sejmu, 2023 · Andrzej Barabasz</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></figcaption></figure>
+<p>Głosami <span class="partia pis">PiS</span> odkładamy drugie z kolei głosowanie nad wyborami. Za dotrzymanie obu terminów osobiście ręczył Tusk. Pierwsze koło, które wypowiedziało nam posłuszeństwo, jeszcze wczoraj zgłosiło jego kandydaturę na przewodniczącego.</p><details class="intro"><summary>Po czym mogliśmy poznać, że tracimy zaufanie?</summary><p>W partyjnym biuletynie ukazuje się list dawnych działaczy <span class="partia ko">Platformy</span>. Przypominają, cośmy odpowiadali Braunowi, kiedy tłumaczył, że Polacy wybiorą sobie rząd, gdy tylko będzie można im bezpiecznie na to pozwolić.</p></details>
+<p>Przez pół godziny skarbnik z Piaseczna tłumaczył nam, do czego upoważnili go członkowie koła. Wolno mu wydawać ich pieniądze, wynająć lokal, nawet zaciągnąć w ich imieniu pożyczkę. Zapytaliśmy, co to ma wspólnego z wyborami.</p><p>– W przyszły czwartek kończy mi się kadencja. Jak myślicie, koledzy, czy wolno mi ją sobie przedłużyć, gdybym miał uzasadnione obawy, że wybiorą jakiegoś durnia?</p>
+<fieldset><legend>Ta sama prośba zarządu</legend><p class="ask">„Dajmy prezesowi słowo. Wybory po budżecie.”</p>
+<div class="switch"><label><input class="yes" type="radio" name="p1">Gdy dotrzymaliśmy słowa</label><label><input class="no" type="radio" name="p1" checked>Po zerwaniu umowy</label></div>
+<p class="reply ok"><strong>Możemy o to prosić.</strong> Delegaci kół przyjmują zapewnienie zarządu. Chcą tylko, żeby przy okazji podpisywania umowy ustalono datę głosowania i podano ją do wiadomości wyborców. Dziewięciu ludzi prezesa poprze ustalony termin, o ile wciąż obowiązuje umowa z 4 czerwca.</p><p class="reply gone"><strong>Odmowa.</strong> Koła odbierają zarządowi pełnomocnictwo do rozmów o terminie wyborów. Kopię uchwały przesłały na Nowogrodzką. Kaczyński odsyła nam projekt umowy z dziewięcioma pustymi miejscami na podpisy.</p></fieldset>
+<h3>Co robimy po odmowie?</h3>
+<details name="skutek1"><summary>Oddajemy umowę pod głosowanie kół</summary><p>Koła upoważniają delegację do wyznaczenia daty. <span class="partia pis">PiS</span> pozwala ją ogłosić, pod warunkiem że ogłosimy również naszą zgodę na jego poprawkę do budżetu. Nazajutrz premier musi wytłumaczyć <span class="partia psl">ludowcom</span>, kto mu tę poprawkę napisał. Po dotrzymaniu terminu odzyskujemy pełnomocnictwa.</p></details>
+<details name="skutek1"><summary>Podpisujemy za nich</summary><p>Rada krajowa unieważnia naszą zgodę. Na nadzwyczajnym zjeździe ten sam okręg zgłasza wniosek o odwołanie zarządu i ponowny wybór Tuska. Oba przechodzą. Nadal kierujemy <span class="partia ko">KO</span>. Do końca kadencji każde porozumienie z <span class="partia pis">PiS</span> musimy poddać pod głosowanie kół.</p></details>
+<a class="next" href="09-Zmiana-miejsc.html#w10">Możliwy dalszy ciąg &nbsp; / &nbsp; <span class="partia obyw">Ruch Obywatelski</span> ›</a></article>
+<article id="f2"><div class="kicker"><span class="faction">02 &nbsp; / &nbsp; Samorządowcy</span><a href="#top">Spis ↑</a></div><h2>Klucze są w portierni</h2>
+<details class="intro"><summary>Kto należy do tej frakcji i czego broni?</summary><p>Radni, burmistrzowie i komitety miejskie. Chcą, żeby mieszkańcy mogli rozliczyć na miejscu tego, kto podjął decyzję. Oddadzą głosy na wspólną listę nawet z dawnymi przeciwnikami, jeśli kandydatów wybiorą w swoim okręgu.</p></details>
+<figure><img alt="Marsz 4 czerwca w Warszawie, 2023" src="fotografie/marsz.jpg"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Marsz_4_czerwca_w_Warszawie.jpg">Marsz 4 czerwca w Warszawie, 2023 · Bartek z Polski</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></figcaption></figure>
+<p>Wspólny wiec ogłosiliśmy bez zgody gospodarzy. Teraz skreślamy lekarkę, która wygrała lokalne prawybory do Senatu. Obiecaliśmy jej okręg koalicjantowi.</p><details class="intro"><summary>Po czym mogliśmy poznać, że tracimy zaufanie?</summary><p>W odpowiedzi na prośbę o autokary przychodzi odpis uchwały zjazdu burmistrzów. Pod uchwałą są podpisy siedemnastu włodarzy. Osiemnastym, dopisanym ołówkiem po zamknięciu obrad, jest podpis Trzaskowskiego.</p></details>
+<p>Przyjechaliśmy przed ósmą. Na stołach leżały spisy komisji, identyfikatory dla mężów zaufania i klucze do lokali. Wszystko, czego żądaliśmy. Ani jednego plakatu naszego senatora.</p><p>Koledzy z miasta dopilnują, żeby wybory się odbyły i żeby policzono każdy głos. Po południu będą chodzić od domu do domu, przekonując mieszkańców, żeby oddali go na lekarkę.</p>
+<fieldset><legend>Ta sama prośba zarządu</legend><p class="ask">„Wycofajcie swoją kandydatkę. Odwdzięczymy się w następnych wyborach.”</p>
+<div class="switch"><label><input class="yes" type="radio" name="p2">Gdy dotrzymaliśmy słowa</label><label><input class="no" type="radio" name="p2" checked>Po zerwaniu umowy</label></div>
+<p class="reply ok"><strong>Możemy o to prosić.</strong> Po uzgodnieniu zamiany okręgów lekarka zgadza się wycofać. W zamian sama wskaże, gdzie odbędzie się otwarte spotkanie z senatorem. Pierwsze pytanie zada mu pacjent, który od trzech lat nie może dojechać do szpitala.</p><p class="reply gone"><strong>Odmowa.</strong> Zgłoszenie podpisały już cztery komitety gminne. W jednym z nich propozycję ustępstwa osobiście przedstawił Trzaskowski. Przegrał szesnastoma głosami do dwóch.</p></fieldset>
+<h3>Co robimy po odmowie?</h3>
+<details name="skutek2"><summary>Ustępujemy w tym okręgu</summary><p>Wycofujemy własną rekomendację i bronimy wyniku prawyborów. <span class="partia psl">PSL</span> upomina się o obiecany okręg. Oddajemy mu jeden z tych, które zamierzaliśmy zachować w Warszawie. Po pierwszej wspólnie przeprowadzonej kampanii samorządowcy znów przyjmują nasze zgłoszenia.</p></details>
+<details name="skutek2"><summary>Podtrzymujemy poparcie dla senatora</summary><p>W dzień wyborów nasi ochotnicy pilnują urn do ostatniego głosu. Z wynikami dzwonią już do sztabu <span class="partia sam">Samorządnej Rzeczypospolitej</span>. Kolejny pakt senacki uzgodnią z nami dopiero po obsadzeniu własnych okręgów. Gdy Braun ponowi projekt likwidacji Senatu, jego obrońcy mogą wystawić dwóch kandydatów w jednym okręgu.</p></details>
+<a class="next" href="09-Zmiana-miejsc.html#w06">Możliwy dalszy ciąg &nbsp; / &nbsp; <span class="partia sam">Samorządna Rzeczpospolita</span> ›</a></article>
+<article id="f3"><div class="kicker"><span class="faction">03 &nbsp; / &nbsp; Państwowcy</span><a href="#top">Spis ↑</a></div><h2>Rozmowa kontrolowana</h2>
+<details class="intro"><summary>Kto należy do tej frakcji i czego broni?</summary><p>Byli urzędnicy, dyplomaci i posłowie z komisji obrony. Chcą, by następny rząd mógł wykonać zobowiązania poprzedniego, a urzędnik umiał wykazać, na czyje polecenie działał. Jedni ufają rozmowom w cztery oczy, inni po doświadczeniach z Braunem żądają protokołu nawet od własnych ministrów.</p></details>
+<figure><img alt="Wejście do Sejmu, 2007" src="fotografie/sejm-wiejska.jpg"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Sejm_rp_front_20070103.jpg">Wejście do Sejmu, 2007 · Piotr Waglowski</a> · <a href="https://creativecommons.org/publicdomain/mark/1.0/">Domena publiczna</a></figcaption></figure>
+<p>Najpierw ujawniamy nazwisko prezydenckiego wysłannika. Potem dla ratowania jedności pięciu klubów zaprzeczamy, że miał od nas zapewnienie poufności.</p><details class="intro"><summary>Po czym mogliśmy poznać, że tracimy zaufanie?</summary><p>Przez miesiąc rozmowy z Pałacem kończyły się telefonem do przewodniczącego. Teraz po każdej dostajemy dokładny protokół. Ostatnie trzy mają po jednym zdaniu.</p></details>
+<p>Na sobotę Braun zwołał przed Zamkiem wiec Kongresu. W tym samym czasie przez plac mają przejść uczestnicy naszego marszu. Od rana oba sztaby twierdzą, że prezydent przyjął zaproszenie. W sekretariacie czeka już Sikorski. Udało mu się dodzwonić do Pałacu.</p><p>Zazwyczaj w tym miejscu zamykaliśmy drzwi. Tym razem do pokoju weszła dawna dyrektorka departamentu z dwoma kolegami z komisji obrony. Przynieśli do podpisu pełnomocnictwo dla negocjatora. Nazwisko zostawili puste. Jeżeli po rozmowie znów zechcemy się go wyprzeć, będzie miał przynajmniej z czym iść do sądu.</p>
+<fieldset><legend>Ta sama prośba zarządu</legend><p class="ask">„Niech premier i prezydent porozmawiają bez kamer.”</p>
+<div class="switch"><label><input class="yes" type="radio" name="p3">Gdy dotrzymaliśmy słowa</label><label><input class="no" type="radio" name="p3" checked>Po zerwaniu umowy</label></div>
+<p class="reply ok"><strong>Możemy o to prosić.</strong> Dyżurni obu kancelarii uzgadniają spotkanie. Po dwudziestu minutach mamy dwie mapy. Prezydent przenosi spotkanie z delegatami Kongresu na poranek. Marsz pójdzie swoją trasą. Żaden ze sztabów nie ogłasza, komu zawdzięcza ustępstwo.</p><p class="reply gone"><strong>Odmowa.</strong> Zespół odmawia wysłania kogokolwiek bez pisemnego upoważnienia. Sikorski odkłada słuchawkę. W telewizji właśnie podano godzinę orędzia prezydenta.</p></fieldset>
+<h3>Co robimy po odmowie?</h3>
+<details name="skutek3"><summary>Prostujemy komunikat i bierzemy odpowiedzialność</summary><p>Przyznajemy, że obiecaliśmy poufność. Partnerzy z <span class="partia pl2050">Polski 2050</span> żądają wglądu w treść ustaleń przed ich ogłoszeniem. Po zatwierdzeniu protokołu przez obie strony wraca jeden łącznik. Na dzisiejsze orędzie jest już za późno.</p></details>
+<details name="skutek3"><summary>Podtrzymujemy wersję rzecznika</summary><p>Przedstawiciele miast i załóg jadą prosto do prezydenta. Po dwóch udanych mediacjach jego pełnomocnicy zapraszają ich do stałej współpracy. Nasz zespół nadal przygotowuje stanowisko klubu w sprawach obrony. O planach Pałacu dowiaduje się z telewizji.</p></details>
+<a class="next" href="09-Zmiana-miejsc.html#w09">Możliwy dalszy ciąg &nbsp; / &nbsp; <span class="partia palac">Blok Prezydencki</span> ›</a></article>
+<article id="f4"><div class="kicker"><span class="faction">04 &nbsp; / &nbsp; Progresywiści</span><a href="#top">Spis ↑</a></div><h2>Lista obecności</h2>
+<details class="intro"><summary>Kto należy do tej frakcji i czego broni?</summary><p>Organizatorki protestów, świeccy nauczyciele, młodzieżówki i prawnicy stowarzyszeń. Chcą równych praw także dla ludzi, którzy nie mają dojścia do ministra. Z liberałami bronią swobody zrzeszania się, lecz część z nich chce też, żeby załoga mogła wykupić zakład wbrew woli właściciela.</p></details>
+<p>W imię utrzymania rządu odkładamy sprawę świeckiej szkoły. Teraz <span class="partia pis">PiS</span> uzależnia poparcie budżetu od naszej zgody na amnestię obejmującą także urzędników, którzy świadomie fałszowali listy stowarzyszeń.</p><details class="intro"><summary>Po czym mogliśmy poznać, że tracimy zaufanie?</summary><p>Nasze posłanki proszą o imienne głosowanie w klubie. W załączniku jest lista organizacji, którym osobiście przyrzekły publiczne wysłuchanie.</p></details>
+<p>Na otwartym posiedzeniu klubu przewodniczący zarządził sprawdzenie obecności. Przy pierwszym nazwisku z galerii wstała emerytowana nauczycielka z Łodzi. Przy drugim wstał przewodniczący katolickiego stowarzyszenia rodzin. Przy trzecim podniosły się dwa ostatnie rzędy.</p><p>Posłanki rozdały zaproszenia dokładnie w tej kolejności, w jakiej przed pół rokiem skreślano ludzi z list wojewodów. Potem poprosiły, żeby każdemu, kto podniesie rękę za amnestią, protokolant odczytał nazwę jednej ze skreślonych organizacji.</p>
+<fieldset><legend>Ta sama prośba zarządu</legend><p class="ask">„Zagłosujmy zgodnie. Nazwiska ujawnimy po wyborach.”</p>
+<div class="switch"><label><input class="yes" type="radio" name="p4">Gdy dotrzymaliśmy słowa</label><label><input class="no" type="radio" name="p4" checked>Po zerwaniu umowy</label></div>
+<p class="reply ok"><strong>Możemy o to prosić.</strong> Posłanki uzyskują od organizacji zgodę na poczekanie z ujawnieniem nazwisk. Żądają zabezpieczenia dokumentów dziś i publicznego wysłuchania w pierwszym tygodniu nowej kadencji. Przewodnicząca nauczycieli bierze pokwitowanie z archiwum.</p><p class="reply gone"><strong>Odmowa.</strong> Posłanki składają podpisy pod wnioskiem o wysłuchanie jeszcze przed posiedzeniem klubu. Nie poręczą nam też za zgodę organizacji społecznych. Władze <span class="partia lewica">Nowej Lewicy</span> właśnie dostały kopię wniosku.</p></fieldset>
+<h3>Co robimy po odmowie?</h3>
+<details name="skutek4"><summary>Wyłączamy z amnestii fałszowanie list</summary><p><span class="partia pis">PiS</span> wycofuje obiecane głosy w sprawie budżetu. Musimy wrócić do rozmów z <span class="partia razem">Razem</span>. Posłanki podejmą się ich prowadzenia, gdy na pierwszym publicznym wysłuchaniu usiądzie także przedstawiciel organizacji niechętnej <span class="partia ko">KO</span>.</p></details>
+<details name="skutek4"><summary>Próbujemy przegłosować pełną amnestię</summary><p>Nasze posłanki głosują przeciw, po czym jadą do Łodzi. Związkowcy z dawnego <span class="partia sld">SLD</span>, działaczki <span class="partia wiosna">Wiosny</span> i prawnicy z <span class="partia cent">Centrum</span> przedstawiają im projekt statutu <span class="partia postep">Partii Postępu</span>. Jeśli amnestia przejdzie, a partnerzy dotrzymają swoich zobowiązań, część progresywistów odejdzie z <span class="partia ko">KO</span>.</p></details>
+<a class="next" href="09-Zmiana-miejsc.html#w07">Możliwy dalszy ciąg &nbsp; / &nbsp; <span class="partia postep">Partia Postępu</span> ›</a></article>
+<article id="f5"><div class="kicker"><span class="faction">05 &nbsp; / &nbsp; Konserwatyści <span class="partia ko">KO</span></span><a href="#top">Spis ↑</a></div><h2>Nie mamy już po co jechać</h2>
+<details class="intro"><summary>Kto należy do tej frakcji i czego broni?</summary><p>Chadecy, dawni działacze <span class="partia solid">„Solidarności”</span> i lokalnych stowarzyszeń katolickich. Wierzą, że rodzinie i załodze przysługuje prawo decydowania o własnych sprawach. Z progresywistami mogą bronić tej samej niewierzącej delegatki. O rolę Kościoła w szkole będą się z nimi spierać do rana.</p></details>
+<p>Obiecaliśmy zapewnić każdej załodze prawo wyboru delegata bez względu na jego wyznanie. Gdy nasi konserwatyści umawiają spotkanie z trzynastką z <span class="partia pis">PiS</span>, w ostatniej chwili odwołujemy je w imieniu załóg.</p><details class="intro"><summary>Po czym mogliśmy poznać, że tracimy zaufanie?</summary><p>Przysłali nam projekt uchwały. Ma jedno zdanie. Klub uznaje prawo załogi do wyboru przedstawiciela bez względu na przekonania religijne. Po raz drugi zdejmujemy uchwałę z porządku obrad, żeby nie zaczynać kłótni przed głosowaniem.</p></details>
+<p>Kiedy wreszcie daliśmy im zgodę na wyjazd, pięcioro naszych kolegów siedziało już w przedziale pociągu powrotnego. Na peronie czekał na nich Kosiniak-Kamysz.</p><p>Katoliccy związkowcy z <span class="partia pis">PiS</span> bronili dziś prawa niewierzącej kobiety do reprezentowania piekarzy. Przeszedł ich wniosek. Nasi nie mogli nawet wnieść swojego. Pod protokołem podpisali się jako świadkowie.</p>
+<fieldset><legend>Ta sama prośba zarządu</legend><p class="ask">„Niech nasi konserwatyści poproszą trzynastkę o jeszcze jedną przysługę.”</p>
+<div class="switch"><label><input class="yes" type="radio" name="p5">Gdy dotrzymaliśmy słowa</label><label><input class="no" type="radio" name="p5" checked>Po zerwaniu umowy</label></div>
+<p class="reply ok"><strong>Możemy o to prosić.</strong> Dotychczasowe uchwały klubu wystarczają naszym delegatom za pełnomocnictwo. Wracają z pisemną zgodą trzynastki na wspólne wysłuchanie załóg. Wśród zaproszonych jest niewierząca przewodnicząca komisji.</p><p class="reply gone"><strong>Odmowa.</strong> Odpisali, że bez uchwały klubu nie mają prawa ręczyć za nikogo. Jeżeli wciąż działa <span class="partia gd">Porozumienie Gdańskie</span>, rozmowy przejmą komisje zakładowe. Jeśli już je zerwaliśmy, jedyne zaproszenie przychodzi od <span class="partia psl">ludowców</span>.</p></fieldset>
+<h3>Co robimy po odmowie?</h3>
+<details name="skutek5"><summary>Poddajemy uchwałę pod głosowanie</summary><p>Musimy uznać wynik także w zakładzie, w którym delegatem został działacz <span class="partia korona">Korony</span>. Pierwsze wspólne wystąpienie w jego obronie przywraca naszym kolegom prawo występowania w imieniu klubu. W rokowaniach z trzynastką oddajemy im przewodnictwo.</p></details>
+<details name="skutek5"><summary>Po raz ostatni odkładamy sprawę</summary><p>Jeśli porozumienie z załogami upadło, trzynastu z <span class="partia pis">PiS</span> przyjęło zasadę wolnego wyboru, a <span class="partia psl">PSL</span> udostępnił salę na kongres, pięcioro naszych odchodzi do <span class="partia chd">Chrześcijańskiej Demokracji</span>. <span class="partia ko">KO</span> ma 140 posłów. Jeśli zabraknie któregoś warunku, zostają. Nie negocjują już dla nas z prawicą.</p></details>
+<a class="next" href="09-Zmiana-miejsc.html#w04">Możliwy dalszy ciąg &nbsp; / &nbsp; <span class="partia chd">Chrześcijańska Demokracja</span> ›</a></article>
+<article id="f6"><div class="kicker"><span class="faction">06 &nbsp; / &nbsp; Dziewięcioro z Wybrzeża</span><a href="#top">Spis ↑</a></div><h2>Kto ma klucz do bramy?</h2>
+<details class="intro"><summary>Co łączy tę dziewiątkę?</summary><p>To porozumienie dziewięciorga posłów w jednej sprawie. Są wśród nich ludzie z różnych frakcji. Zobowiązanie wobec załóg wiąże ich przy głosowaniach objętych umową gdańską. W innych sprawach potrafią głosować przeciw sobie.</p></details>
+<figure><img alt="Brama nr 2 Stoczni Gdańskiej, 2014" src="fotografie/brama.jpg"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Gda%C5%84sk,_pl._Solidarno%C5%9Bci_-_historyczna_Brama_nr_2_Stoczni_Gda%C5%84skiej.jpg">Brama nr 2 Stoczni Gdańskiej, 2014 · Aw58</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></figcaption></figure>
+<p>Rada Pracy wystąpiła o obiecane dwa tygodnie na rozmowy. Za pierwszym razem poprosiliśmy, żeby zrobiła wyjątek dla budżetu. Teraz próbujemy przepchnąć w tym samym trybie sprzedaż państwowych zakładów.</p><details class="intro"><summary>Po czym mogliśmy poznać, że tracimy zaufanie?</summary><p>Przepustkę wystawiono tylko na nazwisko naszego kierowcy. Przez ostatnie lata to on woził do stoczni kolejne wersje porozumienia. Do tej pory wszystkie odbierał osobiście przewodniczący komisji.</p></details>
+<p>Kierowca wrócił z kluczem do pokoju, który przed rokiem oddaliśmy do dyspozycji stoczniowców. W środku zastaliśmy dziewięcioro naszych posłów. Składali krzesła. Załogi przeniosły zebrania do świetlicy kolejowej.</p><p>Na drzwiach ktoś zostawił rozkład pociągów. Najbliższy odjazd za dwadzieścia minut. Nasz człowiek z <span class="partia solid">„Solidarności”</span> dopisał ołówkiem, że po drugiej stronie torów będzie na nas czekał. Do środka wprowadzi tylko tych, którzy mają upoważnienie do odroczenia głosowania.</p>
+<fieldset><legend>Ta sama prośba zarządu</legend><p class="ask">„Dziewięcioro załatwi nam zgodę załóg do jutra.”</p>
+<div class="switch"><label><input class="yes" type="radio" name="p6">Gdy dotrzymaliśmy słowa</label><label><input class="no" type="radio" name="p6" checked>Po zerwaniu umowy</label></div>
+<p class="reply ok"><strong>Możemy o to prosić.</strong> Komisje zgadzają się przeprowadzić głosowanie jeszcze na nocnej zmianie. O świcie mamy odpowiedź. Załoga zgodzi się na sprzedaż po podpisaniu gwarancji zatrudnienia przez nowego właściciela.</p><p class="reply gone"><strong>Odmowa.</strong> Nikt już nie przyjmuje ich podpisu w zastępstwie zebranych. Zostają w <span class="partia ko">KO</span>, ale przy sprawach objętych umową czekają na głosowanie zainteresowanej załogi. Na posiedzenie zarządu zgłosili dziewięć usprawiedliwionych nieobecności.</p></fieldset>
+<h3>Co robimy po odmowie?</h3>
+<details name="skutek6"><summary>Odwołujemy głosowanie i jedziemy do świetlicy</summary><p>Oferta kupca wygasa za tydzień. Rząd ryzykuje utratę umowy, a załoga dostaje pełne czternaście dni. Dopiero gdy termin upłynie bez próby obejścia sprzeciwu, komisje ponownie przyjmą dziewięcioro jako pośredników.</p></details>
+<details name="skutek6"><summary>Głosujemy dziś</summary><p>W trzech okręgach kolejarskich <span class="partia razem">Razem</span> zaczyna szukać innego gwaranta. Jeśli <span class="partia rp">Rozwój Plus</span> wciąż ma ludzi w powiatach i któryś z jego posłów obronił starą linię wbrew własnemu klubowi, dostanie zaproszenie do świetlicy. W przeciwnym razie kolejarze wystawią maszynistę sami.</p></details>
+<a class="next" href="09-Zmiana-miejsc.html#w03">Możliwy dalszy ciąg &nbsp; / &nbsp; <span class="partia praca">Polska Pracująca</span> ›</a></article>
+<article id="f7"><div class="kicker"><span class="faction">07 &nbsp; / &nbsp; Liberałowie i samorządowcy</span><a href="#top">Spis ↑</a></div><h2>Dwa zebrania w jednej sali</h2>
+<p class="who">Oba środowiska odmówiły zarządowi poparcia.</p><p>Na stole prezydialnym stoją dwie urny. Do pierwszej wrzucamy głosy w sprawie przewodniczącego <span class="partia ko">KO</span>. Do drugiej w sprawie kandydata na senatora. Przy pierwszej pracują delegaci rad miejskich. Przy drugiej nasi najstarsi koledzy z <span class="partia ko">Platformy</span>.</p><p>Donald wygrywa bez trudu. Człowiek, którego wczoraj osobiście rekomendował, zajmuje w drugiej urnie czwarte miejsce. Nad ranem do biura przychodzą Donald i zwyciężczyni prawyborów i proszą nas o wydrukowanie wspólnego plakatu.</p>
+<details name="skutek7"><summary>Uznajemy oba wyniki</summary><p>Na wniosek liberałów koła zatwierdzają odtąd umowy wyborcze, samorządowcy zachowują prawybory. Otwiera się droga do <span class="partia obyw">Ruchu Obywatelskiego</span>. Na następnych rokowaniach możemy obiecać koalicjantom poparcie w okręgu, lecz nie nazwisko kandydata.</p></details>
+<details name="skutek7"><summary>Uznajemy tylko wybór przewodniczącego</summary><p>Rada burmistrzów gratuluje Tuskowi wyboru i wypowiada nam porozumienie w sprawie Senatu. <span class="partia sam">Samorządna Rzeczpospolita</span> wystawia ją przeciw nam. Zarząd nadal potrzebuje zgody kół na umowę z <span class="partia pis">PiS</span>.</p></details>
+<a class="next" href="#top">Pozostałe sceny ↑</a></article>
+<article id="f8"><div class="kicker"><span class="faction">08 &nbsp; / &nbsp; Państwowcy i progresywiści</span><a href="#top">Spis ↑</a></div><h2>Do wiadomości wszystkich</h2>
+<p class="who">Oba środowiska odmówiły zarządowi poparcia.</p><p>Prezydent jest gotów ujawnić, kto w ministerstwie skreślał stowarzyszenia, jeśli zachowamy w tajemnicy nazwiska urzędników, którzy wynieśli dokumenty. W zeszłym miesiącu wystarczyłby jeden telefon. Dziś żadna ze stron nie przyjmie naszego poręczenia.</p><p>O drugiej w nocy marszałek otwiera pustą salę komisji. Na stole kładziemy dwie koperty. Na pierwszej wypisano nazwiska wydających polecenia. Na drugiej nazwiska świadków. W obu jest nazwisko tego samego człowieka.</p>
+<details name="skutek8"><summary>Ujawniamy podpisaną decyzję</summary><p>Organizacje społeczne otrzymują dokument z nazwiskiem odpowiedzialnego urzędnika. W Pałacu domyślają się, kto go przekazał. Pozostali świadkowie odmawiają spotkania. Rano Nawrocki ogłasza własne wysłuchania.</p></details>
+<details name="skutek8"><summary>Zachowujemy poufność do przesłuchania świadka</summary><p>Otrzymujemy dostęp do pozostałych akt, ale przed głosowaniem nad amnestią nie zdołamy wykazać, kto wydał polecenie. Nasze posłanki głosują przeciw, a następnie jadą do Łodzi. Rozmowy o powołaniu <span class="partia postep">Partii Postępu</span> zaczynają się bez udziału zarządu.</p></details>
+<a class="next" href="#top">Pozostałe sceny ↑</a></article>
+<section class="notes" id="uwagi"><h3>Kiedy tracimy poparcie?</h3>
+<p>Po pierwszym ustępstwie wbrew wcześniejszej obietnicy dostajemy ostrzeżenie. Dopóki jest czas, możemy wykonać zobowiązanie albo poprosić zainteresowanych o zgodę na jego zmianę. Powtórzenie tej samej krzywdy mimo ostrzeżenia zamyka konkretną możliwość działania. Lokalne koło może nadal popierać rząd i jednocześnie odmówić udziału w kampanii.</p>
+<p>Odbudowa zaufania zaczyna się, gdy druga strona zobaczy wykonanie nowej umowy. Straconego terminu, ujawnionego nazwiska czy zakończonych prawyborów nie można odzyskać. Do trwałego rozłamu potrzebni są jeszcze partnerzy zdolni przyjąć odchodzących.</p>
+<p>W scenach 07 i 08 skutki spotykają się. Odrębnych odmów nie sumujemy jako kolejnych utraconych mandatów. Pięcioro konserwatystów zmienia klub tylko w jednym z wariantów. Głosów dziewięciorga z Wybrzeża nigdy nie odejmujemy ponownie za ich udział w innym sporze.</p></section>
+</main></div><footer><span><span class="partia ko">KO</span> &nbsp; / &nbsp; Sceny robocze 10 · Fikcja polityczna</span><a href="#top">Początek ↑</a></footer></body></html>

@@ -1,0 +1,380 @@
+<!doctype html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Od scenariusza do gry · KO</title><style>
+*{box-sizing:border-box}
+html{color-scheme:dark;background:#0b111b;color:#f3ecdf;font:clamp(18px,1.42vw,21px)/1.44 'Minion Pro','MinionPro-Regular',Georgia,serif;scroll-padding:1rem}
+body{max-width:70rem;margin:auto;padding:1.55rem 1rem 5rem}
+a{color:#d2e3fc;text-underline-offset:.18em;text-decoration-color:#78889f}
+a:hover,summary:hover{color:#ffcb98}
+:focus-visible{outline:2px solid #ffc480;outline-offset:3px}
+header{margin-bottom:1.45rem;border-bottom:1px solid #49566b;padding-bottom:1rem}
+header small,.eyebrow,.foot,aside small{color:#afc3d6;font-size:.79rem}
+h1,h2,h3{font-weight:400;line-height:1.08;letter-spacing:-.02em;text-wrap:balance}
+h1{font-size:clamp(2rem,4.7vw,3.55rem);margin:.55rem 0}
+h2{font-size:1.95rem;margin:.75rem 0 1rem}
+h3{font-size:1.28rem;color:#ffcb92;margin:1.35rem 0 .45rem}
+header p{color:#d7dfed;margin:.45rem 0;max-width:49rem} p{margin:.75rem 0;text-wrap:pretty}
+.layout{display:grid;grid-template-columns:15.5rem minmax(0,1fr);gap:1.55rem;align-items:start}
+aside{position:sticky;top:.7rem;max-height:calc(100vh - 1.4rem);overflow:auto;scrollbar-width:thin}
+nav a{display:flex;align-items:baseline;gap:.65rem;padding:.4rem .1rem;border-bottom:1px solid #2e3c52;text-decoration:none;color:#ece9df;font-size:.9rem}
+nav span,.num,.eyebrow a{color:#ffc185}nav span{font-size:.77rem}nav{margin:.4rem 0 .9rem}
+article{background:#121d2c;border-top:2px solid #967b62;padding:1.3rem 1.6rem 1.6rem;margin-bottom:1.4rem;min-width:0}
+article:target{border-top-color:#ffb268}
+.eyebrow,.foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.4rem}
+.foot{margin-top:1.2rem;padding-top:.85rem;border-top:1px solid #3c516a}
+.task{display:grid;grid-template-columns:2.7rem 1fr;gap:.45rem;padding:.68rem .08rem;border-top:1px solid #334056;text-wrap:pretty}
+.task:target{background:#283751;outline:.45rem solid #283751}
+.num{font-size:.87rem;font-variant-numeric:tabular-nums;text-decoration:none}
+.task.complete .num{color:#9edb9f}.ref{white-space:nowrap;color:#a8cdf5}
+blockquote{border-left:2px solid #ffc185;color:#ffdab0;margin:1.1rem 0 .2rem;padding:.25rem .9rem;background:#1a2535}
+.scroll{overflow:auto;margin:1rem 0}
+table{width:100%;border-collapse:collapse;font-size:.87rem;line-height:1.32}
+td,th{padding:.51rem .53rem;border-bottom:1px solid #34465c;text-align:left;vertical-align:top}
+th{background:#233145;color:#ffd2a1;font-weight:400}
+td:first-child{color:#ffd8ad}tr:nth-child(even){background:#152336}
+code{font: .79em Consolas,monospace;overflow-wrap:anywhere;color:#b8d5f9}
+details{margin:.8rem 0}summary{cursor:pointer;color:#bccfe6}
+@media(max-width:950px){body{max-width:46rem;padding:.9rem .65rem}.layout{display:block}aside{position:static;max-height:none;overflow:visible;margin-bottom:1rem}nav{display:grid;grid-template-columns:1fr 1fr;gap:0 .8rem}nav a{font-size:.83rem}article{padding:1.1rem}table{min-width:32rem}}
+@media(max-width:520px){body{padding:.75rem .35rem}aside,header{padding-inline:.4rem}article{padding:.9rem .75rem}h2{font-size:1.55rem}.task{grid-template-columns:2.05rem 1fr;gap:.2rem}.num{font-size:.75rem}nav a{gap:.28rem}.scroll{border-right:2px solid #596782}}
+@media print{aside,.foot{display:none}.layout{display:block}article{break-before:page}.task,tr{break-inside:avoid}.scroll{overflow:visible}table{min-width:0}}
+</style>
+<style id="barwy">
+.partia{font-weight:600;letter-spacing:normal}
+.partia.pis{color:#58a7ff}
+.partia.ko{color:#ff9348}
+.partia.psl{color:#66d574}
+.partia.pl2050{color:#ffe354}
+.partia.lewica{color:#ff656f}
+.partia.sld{color:#ff5355}
+.partia.wiosna{color:#fa89be}
+.partia.razem{color:#ed83cf}
+.partia.korona{color:#efb641}
+.partia.konf{color:#939fff}
+.partia.rn{color:#92c4b5}
+.partia.nn{color:#49d6e5}
+.partia.solid{color:#ff827b}
+.partia.rp{color:#5ad6bd}
+.partia.cent{color:#b9da7a}
+.partia.td{color:#c7e450}
+.partia.sam{color:#66e3c7}
+.partia.gd{color:#ffb796}
+.partia.praca{color:#e99dfb}
+.partia.chd{color:#9bdeae}
+.partia.lid{color:#ff889a}
+.partia.postep{color:#ff83b0}
+.partia.nar{color:#e3ce88}
+.partia.palac{color:#a6bef8}
+.partia.obyw{color:#ffa673}
+</style>
+</head><body id="top">
+<header><small>Plan produkcji · <span class="partia ko">Koalicja Obywatelska</span> · Polska 2027–2032</small><h1>Od scenariusza do gry</h1>
+<p>60 zadań scenariuszowych &nbsp;·&nbsp; 16 kart pierwszej rozgrywki &nbsp;·&nbsp; 12 epilogów</p>
+<p>Najpierw napisz dwie wersje dnia po telefonie. Do pierwszej próby wystarczy sześć decyzji i kartka z głosami.</p></header>
+<div class="layout"><aside><small>Spis prac &nbsp; / &nbsp; 120 zadań</small><nav>
+<a href="#etap01"><span>01</span>Pisanie scenariusza</a>
+<a href="#etap02"><span>02</span>Główne akty kampanii</a>
+<a href="#etap03"><span>03</span>Bohaterowie zbiorowi</a>
+<a href="#etap04"><span>04</span>Pierwsza grywalna historia</a>
+<a href="#etap05"><span>05</span>Przemiany partii</a>
+<a href="#etap06"><span>06</span>Pisanie zakończeń</a>
+<a href="#etap07"><span>07</span>Proste warunki gry</a>
+<a href="#etap08"><span>08</span>Próba przy stole</a>
+<a href="#etap09"><span>09</span>Silnik i dane</a>
+<a href="#etap10"><span>10</span>Ekran, tekst i archiwa</a>
+<a href="#etap11"><span>11</span>Od prototypu do kampanii</a>
+<a href="#etap12"><span>12</span>Testy przed wydaniem</a>
+<a href="#etap13"><span>13</span>Kolejność prac</a>
+</nav><small><a href="11-Plan-produkcji.md">Edytowalne źródło</a> · <a href="00-START.md">Handoff</a></small></aside><main>
+<article id="etap01"><div class="eyebrow"><span>Etap 01 / 13</span><a href="#top">Spis ↑</a></div><h2>Pisanie scenariusza</h2>
+<p>Otwórz <a href="01-Scenariusz.md">Pierwszy tydzień</a>. Na pierwszym posiedzeniu wykonaj <a class="ref" href="#S01">S01</a>–<a class="ref" href="#S06">S06</a>. Pierwszy tekst do napisania to dzień po telefonie, w którym <span class="partia ko">KO</span> może odrzucić propozycję Kaczyńskiego.</p>
+<div class="task" id="S01"><a class="num" href="#S01">S01</a><div>Zapisz pytanie kampanii. Jak daleko wolno nam się posunąć, żeby następne wybory można było jeszcze przegrać? Sprawdź, czy przynajmniej dwa finały dają na nie przeciwne, uczciwe odpowiedzi.</div></div>
+<div class="task" id="S02"><a class="num" href="#S02">S02</a><div>Ustal, kim jest „my”. Gracz prowadzi <span class="partia ko">KO</span> również po zmianie przewodniczącego. Przy każdym rozłamie zaznacz, kto zachowuje klub, kto koła, a za kim idzie gracz.</div></div>
+<div class="task" id="S03"><a class="num" href="#S03">S03</a><div>Oddziel fakty otwarcia od ruchomych elementów. W 2027 roku Braun obejmuje urząd, Nawrocki jest prezydentem, <span class="partia ko">KO</span> ma 145 mandatów. Nazwisko kandydata z rozmowy pozostaje tajemnicą do następnej sceny.</div></div>
+<div class="task" id="S04"><a class="num" href="#S04">S04</a><div>Napisz pół strony o tym, dlaczego prawica wybrała właśnie Brauna. Daj osobny powód posłowi <span class="partia pis">PiS</span>, który głosował za, i temu, który się wstrzymał. Pokaż, co każdy z nich spodziewa się uzyskać do uchwalenia budżetu.</div></div>
+<div class="task" id="S05"><a class="num" href="#S05">S05</a><div>Rozpisz pierwsze posunięcia premiera pod nieobecność gracza. Projekt Izby Wspólnot, selekcja stowarzyszeń i poparcie szybkich wyborów mają służyć jednemu zamysłowi. Wyjaśnij, czym Braun może przekonać kogoś spoza <span class="partia korona">Korony</span>.</div></div>
+<div class="task" id="S06"><a class="num" href="#S06">S06</a><div>Ułóż prywatny kalendarz prezydenta. Co zamierzał osiągnąć, zwołując Kongres? O czym dowiaduje się z telewizji? Kiedy po raz pierwszy jest mu wygodniej pomóc przeciwnikom premiera?</div></div>
+<div class="task" id="S07"><a class="num" href="#S07">S07</a><div>Zrób wykaz obietnic z otwarcia. Obok każdej wpisz, kto ją złożył, kto jej uwierzył, w jakiej scenie można ją złamać i kto przyniesie rachunek.</div></div>
+<div class="task" id="S08"><a class="num" href="#S08">S08</a><div>Wypisz pięć rzeczy, których klub jeszcze nie wie. Każdej przypisz nośnik informacji, np. wykaz połączeń, poprawkę, przemówienie albo sprostowanie. Usuń wiedzę narratora o cudzych zamkniętych naradach.</div></div>
+<div class="task" id="S09"><a class="num" href="#S09">S09</a><div>Dla każdego aktu wybierz jeden obraz otwarcia i jeden obraz końcowy. Przykład dla aktu II to sztandar czekający na korytarzu i ten sam sztandar nad drugą trybuną.</div></div>
+<div class="task" id="S10"><a class="num" href="#S10">S10</a><div>Zaprojektuj pierwszą porażkę, która zostawia graczowi inicjatywę. Przy 306 głosach od razu pokaż, kto załatwił abstencję <span class="partia psl">PSL</span> i u kogo można szukać większości do zmiany premiera.</div></div>
+<div class="task" id="S11"><a class="num" href="#S11">S11</a><div>Napisz na próbę sukces, po którym gracz powinien się zaniepokoić. Wynik 231 oznacza dymisję gabinetu. Dopiero wykaz imienny ujawnia, jak bardzo pomyliliśmy się w ocenie własnego klubu.</div></div>
+<div class="task" id="S12"><a class="num" href="#S12">S12</a><div>Przeczytaj prolog na głos. Przed pierwszą decyzją czytelnik powinien umieć powiedzieć, dlaczego <span class="partia ko">KO</span> wygrała wybory, dlaczego premierem został Braun i dlaczego nasz własny wniosek stał się niebezpieczny.</div></div>
+<blockquote>Gotowe, kiedy redaktor ma jedną stronę założeń, kalendarz pierwszego tygodnia, wykaz obietnic i dwie różne wersje następnego poranka. Żadna z nich nie wymaga jeszcze działającego silnika.</blockquote>
+<div class="foot"><a href="#top">Spis prac</a><a href="#etap02">Główne akty kampanii ›</a></div></article>
+<article id="etap02"><div class="eyebrow"><span>Etap 02 / 13</span><a href="#top">Spis ↑</a></div><h2>Główne akty kampanii</h2>
+<p>Daty po czerwcu są propozycją. Gdy nastąpią wcześniejsze wybory, przesuń skutki polityczne do nowej kadencji. Nie każ graczowi obalać po raz drugi rządu, który już odszedł.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Tabela · Główne akty kampanii"><table>
+<tr><th>Akt</th><th>Przebieg</th><th>Pytanie otwarte na końcu</th></tr>
+<tr><td>I · 17–23 XII 2027</td><td>Przysięga, pierwsze ruchy rządu, powrót do klubu, telefon</td><td>Czy wolno nam odmówić wyborów, których sami żądaliśmy?</td></tr>
+<tr><td>II · Zima 2027/28</td><td>Rozmowy z <span class="partia psl">PSL</span> i <span class="partia pis">PiS</span>, praca w terenie, pierwsze mandaty do negocjacji</td><td>Czy ktoś poza prezesami dochowa umowy?</td></tr>
+<tr><td>III · <span class="partia wiosna">Wiosna</span> 2028</td><td>Spór o reprezentację, Kongres, dwie trybuny i głosowanie</td><td>Czyj głos przesądził o losie rządu?</td></tr>
+<tr><td>IV · Lato 2028</td><td>Rząd ludowca albo ofensywa Brauna. Alternatywnie kampania po skróceniu kadencji</td><td>Kto będzie ustalał reguły następnych wyborów?</td></tr>
+<tr><td>V · 2028–2030</td><td>Przebudowa partii, walka o Senat, wyścig prezydencki</td><td>Czy zwycięstwo w jednym ośrodku władzy ocali pozostałe?</td></tr>
+<tr><td>VI · Do 2032</td><td>Rozstrzygnięcie ustrojowe i kolejne przekazanie władzy</td><td>Czy przegrani uznają rezultat i czy mogą legalnie wrócić?</td></tr>
+</table></div>
+<div class="task" id="S13"><a class="num" href="#S13">S13</a><div>Podziel <a href="Pierwszy-tydzien.html">prolog</a> na trzy krótkie sekwencje. Zachowaj pełną rotę przysięgi podzieloną między ujęcia. Nie każ klikać po każdym zdaniu.</div></div>
+<div class="task" id="S14"><a class="num" href="#S14">S14</a><div>Wstaw zebranie zespołu. Pokaż, skąd <span class="partia ko">KO</span> dostaje informacje z powiatów, Pałacu i zakładów. Otwórz wszystkie trzy kontakty, o ile gracz nie zniszczył wcześniej któregoś z nich.</div></div>
+<div class="task" id="S15"><a class="num" href="#S15">S15</a><div>Rozpisz trzy różne konsekwencje telefonu. Zgoda na wspólną deklarację daje zobowiązanie prezesa, osobne wystąpienia otwierają rozmowy z regionami, odmowa ujawnienia kandydata zatrzymuje formalny wniosek.</div></div>
+<div class="task" id="S16"><a class="num" href="#S16">S16</a><div>Daj Braunowi sukces przed pierwszym poważnym kontratakiem. Niech część organizacji dobrowolnie poprze Kongres, choć ich dawni faworyci z <span class="partia pis">PiS</span> zostali pominięci.</div></div>
+<div class="task" id="S17"><a class="num" href="#S17">S17</a><div>Przygotuj trzy wersje 3 maja. Prezydent wpuszcza stoczniowców, zamyka obrady przed głosowaniem albo pozostawia ich na zewnątrz. Z każdej musi wynikać inny świadek i inny dokument.</div></div>
+<div class="task" id="S18"><a class="num" href="#S18">S18</a><div>Rozpisz 4 czerwca z jedną trybuną, dwiema i bez wspólnej uroczystości. Nagranie z 2023 roku pojawia się tylko tam, gdzie lokalni organizatorzy mieli powód je puścić.</div></div>
+<div class="task" id="S19"><a class="num" href="#S19">S19</a><div>Napisz dwa pierwsze poranki po głosowaniu. O 7.00 wybrany przez Sejm Kosiniak-Kamysz pyta o skład przyszłego gabinetu albo urzędujący Braun publicznie dziękuje tym, którzy go ocalili. Oba telefony uruchamiają następny cel.</div></div>
+<div class="task" id="S20"><a class="num" href="#S20">S20</a><div>Dla ścieżki zwycięstwa opracuj pierwszy spór o wykonanie umowy z załogami. Dla ścieżki porażki przygotuj próbę wyłuskania senatorów przez <span class="partia korona">Koronę</span>. Powiąż obie z tą samą obietnicą z marca.</div></div>
+<div class="task" id="S21"><a class="num" href="#S21">S21</a><div>Napisz wariant szybkich wyborów jeszcze przed Kongresem. Zmień urzędy, dostęp do mównicy i stronę odpowiedzialną za ordynację. Wykorzystaj ponownie świadków i miejsca, jeśli pozostają wiarygodni.</div></div>
+<div class="task" id="S22"><a class="num" href="#S22">S22</a><div>Wyznacz moment, kiedy ambicje prezydenta, premiera i prezesa <span class="partia pis">PiS</span> stają się niemożliwe do pogodzenia. Daj każdemu możliwość ustąpienia w zamian za rzeczywistą gwarancję.</div></div>
+<div class="task" id="S23"><a class="num" href="#S23">S23</a><div>Zaplanuj kampanię prezydencką dla Polski z Braunem jako premierem, byłym premierem i politykiem zmarginalizowanym. W każdym wariancie sprawdź, kto ma struktury do zbierania podpisów.</div></div>
+<div class="task" id="S24"><a class="num" href="#S24">S24</a><div>Każdy ostatni akt zakończ próbą przekazania władzy. Ustal, kto ma klucze, komu wykonuje polecenia administracja i kto może zakwestionować wynik. Przed epilogiem daj graczowi ostatnią decyzję.</div></div>
+<blockquote>Gotowe, kiedy da się opowiedzieć od początku do końca trzy kampanie. W jednej Braun odchodzi w czerwcu, w drugiej pozostaje, w trzeciej Sejm wcześniej skraca kadencję. Pełny przebieg trzeciej trasy może poczekać do wersji po prototypie.</blockquote>
+<div class="foot"><a href="#top">Spis prac</a><a href="#etap03">Bohaterowie zbiorowi ›</a></div></article>
+<article id="etap03"><div class="eyebrow"><span>Etap 03 / 13</span><a href="#top">Spis ↑</a></div><h2>Bohaterowie zbiorowi</h2>
+<p>Dla każdego środowiska napisz krótką scenę, w której postępuje zgodnie z przekonaniami i pogarsza własne szanse. W <a href="10-Stan-klubu.html">Granicach lojalności</a> są już reakcje na utratę zaufania. Do uzupełnienia pozostaje to, jak gracz dowie się o ryzyku przed decyzją.</p>
+<div class="task" id="S25"><a class="num" href="#S25">S25</a><div>Liberałowie. Daj im obronić prawo <span class="partia korona">Korony</span> do legalnego wiecu. Później to oni zażądają, aby zarząd odpowiadał za przesunięcie terminu wyborów.</div></div>
+<div class="task" id="S26"><a class="num" href="#S26">S26</a><div>Samorządowcy. Pokaż pierwsze lokalne prawybory przegrane przez naszego kandydata. Niech Trzaskowski pierwszy pogratuluje zwyciężczyni, a własny zarząd miejski odmówi.</div></div>
+<div class="task" id="S27"><a class="num" href="#S27">S27</a><div>Państwowcy. Pokaż poufny kontakt, dzięki któremu oba sztaby uniknęły konfliktu. Dopiero potem wystaw nazwisko wysłannika na próbę.</div></div>
+<div class="task" id="S28"><a class="num" href="#S28">S28</a><div>Progresywiści. Przed sporem o amnestię pozwól im obronić czas antenowy organizacji katolickiej. Dzięki temu będzie zrozumiałe, kto przyjdzie na ich wysłuchanie.</div></div>
+<div class="task" id="S29"><a class="num" href="#S29">S29</a><div>Konserwatyści. Niech zażądają uznania niewierzącej delegatki. Dopiero po odmowie zarządu rozważ wejście części z nich do <span class="partia chd">Chrześcijańskiej Demokracji</span>.</div></div>
+<div class="task" id="S30"><a class="num" href="#S30">S30</a><div>Wybrzeże. Nadaj dziewięciorgu jeden wspólny mandat w sprawie załóg. Poza nim pokaż ich po obu stronach innego sporu. Jedna osoba oddaje jeden głos.</div></div>
+<div class="task" id="S31"><a class="num" href="#S31">S31</a><div><span class="partia pis">PiS</span>. Prowadź osobno obietnicę prezesa i podpisy pod poprawką gdańską. Czterech wspólnych posłów ujawnij przez porównanie kopii, a nie cudowną zmianę liczby mandatów.</div></div>
+<div class="task" id="S32"><a class="num" href="#S32">S32</a><div><span class="partia psl">PSL</span>. Ustal, dlaczego wstrzymuje się w sprawie wyborów i jakie zapewnienie otrzymuje w sprawie premiera. Pozwól kołom wiejskim zablokować porozumienie zawarte w centrali.</div></div>
+<div class="task" id="S33"><a class="num" href="#S33">S33</a><div><span class="partia pl2050">Polska 2050</span> i <span class="partia cent">Centrum</span>. Przydziel im spór o jawność list i prawo lokalnej mniejszości. Jeśli nie uzyskają odpowiedzi, same publikują protokół albo szukają sojuszu z samorządowcami.</div></div>
+<div class="task" id="S34"><a class="num" href="#S34">S34</a><div><span class="partia lewica">Nowa Lewica</span>. Przygotuj osobne stanowiska dawnych działaczy <span class="partia sld">SLD</span> i <span class="partia wiosna">Wiosny</span>. Wspólne wystąpienie wymaga od obu stron kosztownej obrony praw osób spoza ich elektoratów.</div></div>
+<div class="task" id="S35"><a class="num" href="#S35">S35</a><div><span class="partia razem">Razem</span>. Pozwól delegatce podwykonawcy wywrócić gotowy projekt ordynacji. Napisz powód, dla którego sekcja kolejarska podtrzyma rozmowy z ludźmi Morawieckiego mimo protestu kierownictwa.</div></div>
+<div class="task" id="S36"><a class="num" href="#S36">S36</a><div><span class="partia konf">Konfederacja</span>. Skonfrontuj Bosaka i Mentzena z właścicielem sklepu, któremu izba kupiecka ma zapewnić ochronę przed sieciami. Ten sam człowiek chce mieć prawo z niej wystąpić.</div></div>
+<div class="task" id="S37"><a class="num" href="#S37">S37</a><div><span class="partia korona">Korona</span>. Niech związkowcy odwołają delegata wojewody. Jeśli Braun uszanuje własną zasadę samodzielności zrzeszeń, traci lojalnego działacza, lecz może zyskać <span class="partia rn">narodowców</span>.</div></div>
+<div class="task" id="S38"><a class="num" href="#S38">S38</a><div>Pałac. Przygotuj pierwszą mediację przeprowadzoną bez udziału <span class="partia ko">KO</span>. Prezydent ma móc zdobyć autorytet własnym działaniem. Dopisz również gwarancję, której sam nie zdoła dotrzymać.</div></div>
+<blockquote>Gotowe, kiedy po skreśleniu wszystkich poleceń gracza nadal wiadomo, kto zwołuje Kongres, kto chce go przejąć, kto organizuje protest i kto wycofuje podpis.</blockquote>
+<div class="foot"><a href="#top">Spis prac</a><a href="#etap04">Pierwsza grywalna historia ›</a></div></article>
+<article id="etap04"><div class="eyebrow"><span>Etap 04 / 13</span><a href="#top">Spis ↑</a></div><h2>Pierwsza grywalna historia</h2>
+<p>Wycinek zaczyna się 17 grudnia 2027, a kończy rankiem 5 czerwca 2028. W tej wersji <span class="partia psl">PSL</span> zawsze wstrzymuje się w styczniu, kandydatem jest Kosiniak-Kamysz, pozostałe cztery kluby opozycji zapewniają 73 głosy. To jawne uproszczenia do próby. Docelowe negocjacje z każdym klubem dojdą później.</p>
+<h3>Kolejka 16 kart</h3>
+<div class="scroll" tabindex="0" role="region" aria-label="Tabela · Pierwsza grywalna historia"><table>
+<tr><th>Karta</th><th>Kiedy i co widać</th><th>Co musi zrobić autor</th></tr>
+<tr><td>K01</td><td>17–19 XII · Pierwszy tydzień</td><td>Zmontować przysięgę i 219–218–23. Ustalić głos z ostatniego rzędu.</td></tr>
+<tr><td>K02</td><td>20–22 XII · Ci, którzy zostali</td><td>Pokazać trzy kontakty i projekt Izby. Wpuścić człowieka ze sztandarem.</td></tr>
+<tr><td>K03</td><td>23 XII · Ostatnie słowo</td><td>Pokazać listy prawicy, 326 potencjalnych głosów i przerwać telefon przed nazwiskiem.</td></tr>
+<tr><td>K04</td><td>27 XII · Rząd ma już opozycję</td><td>Dać graczowi zdecydować, czy obieca w kołach wybory zaraz po zmianie premiera, czy najpierw wykonanie umów społecznych. Wróci na K14 i K16.</td></tr>
+<tr><td>K05</td><td>12 I · Jeden głos</td><td>Pokazać 306, ujawnić nazwisko kandydata i powód zachowania <span class="partia psl">PSL</span>.</td></tr>
+<tr><td>K06</td><td>29 I · W obronie Olszewskiego</td><td>Wspólne wystąpienie lub osobne deklaracje. Otworzyć odpowiednią wersję obchodów.</td></tr>
+<tr><td>K07</td><td>Luty · Lista obecności</td><td>Nowa scena. Ustalić, czy rozmowy z załogami upoważniają do gwarancji dla każdego delegata, czy jedynie do reprezentowania ich na Kongresie.</td></tr>
+<tr><td>K08</td><td>6 III · Kto zaprosił <span class="partia solid">„Solidarność”</span>?</td><td>Pozwolić załogom odrzucić propozycję centrali. Pokazać dosłowne brzmienie udzielonej gwarancji.</td></tr>
+<tr><td>K09</td><td>Kwiecień · Do rąk własnych</td><td>Ujawnić korespondencję z Pałacem przed Kongresem lub uszanować poufność do 3 maja. Zebrać reakcję państwowców i progresywistów.</td></tr>
+<tr><td>K10</td><td>3 V · Poprawka gdańska</td><td>Sprawdzić dostęp do sali. Przy trwałej gwarancji i dostępie do sali porównać podpisy. Przy wąskim mandacie posłowie odmawiają podpisu. Przy braku dostępu napisać scenę przed bramą.</td></tr>
+<tr><td>K11</td><td>19 V · Czternaście dni</td><td>Uznać prawo załóg do żądania zwłoki albo wyłącznie ich głos doradczy. Zderzyć to z treścią K07.</td></tr>
+<tr><td>K12</td><td>26 V · Oświadczenie kół</td><td>Złożyć wniosek z nazwiskiem. Wysłać ostatni meldunek z powiatów. Podać, o co poprosili posłowie i czy dostali odpowiedź.</td></tr>
+<tr><td>K13</td><td>4 VI · Dwie trybuny</td><td>Sprawdzić, kto wystąpi na scenie. Odegrać skutki deklaracji K06. Nie wstawiać przemówienia, które nie mogło się odbyć.</td></tr>
+<tr><td>K14</td><td>4 VI · Ostatnie posiedzenie</td><td>Ostatnia decyzja. Ujawnić lub zachować do rana cenę umowy. Zmienia konsekwencje dla klubu i scenę K16. Już złożonych podpisów nie da się tu zdobyć od zera.</td></tr>
+<tr><td>K15</td><td>4 VI · Stan klubu</td><td>Zsumować głosy jeden raz. Najpierw tablica, potem reakcja stron i dopiero na żądanie wykaz imienny.</td></tr>
+<tr><td>K16</td><td>5 VI · Dwa telefony</td><td>Dwa zasadnicze poranki i krótkie warianty zależne od obietnic. Pokazać, od kogo odbieramy telefon i jakiej przysługi nie możemy już oczekiwać.</td></tr>
+</table></div>
+<div class="task" id="S39"><a class="num" href="#S39">S39</a><div>Przenieś teksty z <a href="07-Dwa-czwarte-czerwca.html">dziewięciu scen</a> do kopii roboczej. Wyrzuć automatyczne zdanie o przyjęciu pierwszej propozycji, gdy wynik zależy już od kliknięcia.</div></div>
+<div class="task" id="S40"><a class="num" href="#S40">S40</a><div>Do K04, K06, K07, K09, K11 i K14 napisz po dwie wykluczające się odpowiedzi. Każda ma mieć skutek na ekranie i późniejszy powrót. Czynności możliwe równocześnie wykonuj w tle.</div></div>
+<div class="task" id="S41"><a class="num" href="#S41">S41</a><div>Do K08, K10 i K13 napisz po jednym krótkim wariancie bez udziału oczekiwanego sojusznika. Gracz ma zobaczyć puste miejsce po utraconej możliwości.</div></div>
+<div class="task" id="S42"><a class="num" href="#S42">S42</a><div>Daj klubowi ostatnie ostrzeżenie przed konsekwencją, której gracz nie zdoła cofnąć. Przy odmowie podaj powód poprzez wypowiedź człowieka, który jej udziela.</div></div>
+<div class="task" id="S43"><a class="num" href="#S43">S43</a><div>W K16 po wygranej przygotuj różnicę między 231 a 240. W pierwszej wersji każdy głos jest konieczny, w drugiej kilka środowisk może przypisać sobie sukces i upomnieć się o obietnice.</div></div>
+<div class="task" id="S44"><a class="num" href="#S44">S44</a><div>W K16 po przegranej wskaż, kto dotrzymał słowa mimo klęski. Zapowiedz jego ofertę na lato, żeby po porażce pozostawał powód do dalszej gry.</div></div>
+<h3>Wzór karty do pierwszej próby</h3>
+<p><strong>K09 · Do rąk własnych</strong></p>
+<p>Kurier przywiózł zgodę Pałacu na wpuszczenie do sali przedstawicieli załóg. Kiedy sekretarka zrobiła mu kopię do pokwitowania, policzył kartki. Było ich za dużo o jedną.</p>
+<p>Na ostatniej znajdowała się lista stowarzyszeń, których wojewoda zamierza nie wpuścić nawet z zaproszeniem. Dziś wieczorem mamy im powiedzieć, czy odwołać autokary. Wysłannik prezydenta prosił o dyskrecję do trzeciego maja. Rozpoznają go po numerze pisma.</p>
+<p>Obdzwoniliśmy już wszystkich. W dwunastu powiatach przewoźnik zgodził się zwrócić zaliczkę, jeśli odmowę wstępu ogłosimy dziś i pokażemy pismo. Z zamazanym numerem nie uzna dokumentu.</p>
+<p><strong>Ogłaszamy listę przed odjazdem autokarów.</strong> Organizacje mogą jeszcze odwołać podróż i wystąpić razem. Pałac cofa prywatne zapewnienie. K10 odbywa się przed bramą, a w K16 dzwoni do nas organizatorka protestu.</p>
+<p><strong>Dotrzymujemy terminu danego wysłannikowi.</strong> Delegacja wchodzi. Pozostali przyjeżdżają na próżno. W K10 możemy zdobyć trzynaście podpisów, w K16 na biurku zostaje rachunek z dwunastu powiatów.</p>
+<p><strong>Pytanie redakcyjne.</strong> Dlaczego nie można po prostu zadzwonić do organizacji? Telefony już wykonano. Zapowiedz to przed decyzją. Wybór rozstrzyga wyłącznie o publikacji dokumentu.</p>
+<blockquote>Gotowe, kiedy da się przejść komplet 16 kart na papierze, zagrać po raz drugi inaczej i zobaczyć zmianę na tablicy bez dopisywania dialogu w czasie próby.</blockquote>
+<div class="foot"><a href="#top">Spis prac</a><a href="#etap05">Przemiany partii ›</a></div></article>
+<article id="etap05"><div class="eyebrow"><span>Etap 05 / 13</span><a href="#top">Spis ↑</a></div><h2>Przemiany partii</h2>
+<p>Dla każdego z <a href="09-Zmiana-miejsc.html">dziesięciu wydarzeń</a> dopisz cztery momenty. Najpierw powód do spotkania, następnie pierwsze wspólne ryzyko, potem decyzję organizacyjną i wreszcie cenę, którą trzeba zapłacić już po sukcesie.</p>
+<div class="task" id="S45"><a class="num" href="#S45">S45</a><div><span class="partia gd">Porozumienie Gdańskie</span>. Niech sygnatariusze raz obronią cudzą załogę kosztem własnego projektu. Na tym etapie 36 osób wciąż należy do trzech klubów.</div></div>
+<div class="task" id="S46"><a class="num" href="#S46">S46</a><div><span class="partia rp">Rozwój Plus</span>. Najpierw uzgodnij warunek Mentzena, potem pokaż spór o fundusz i reakcję huty. Odejmij 24 od <span class="partia pis">PiS</span> tylko po rzeczywistym wyjściu z klubu. Sprawdź, czy podąży za nimi choć jeden powiat.</div></div>
+<div class="task" id="S47"><a class="num" href="#S47">S47</a><div><span class="partia praca">Polska Pracująca</span>. Wymaga działającego <span class="partia rp">Rozwoju Plus</span>, obronionej linii i ustępstwa wobec kolejarzy. Jeśli maszynista wycofa zgodę, unieważnij pakt w jego okręgu. Zachowaj osobne listy gdzie indziej.</div></div>
+<div class="task" id="S48"><a class="num" href="#S48">S48</a><div><span class="partia chd">Chrześcijańska Demokracja</span>. Sprawdź zerwanie umowy z załogami, wynik sporu o niewierzącą delegatkę i ofertę <span class="partia psl">PSL</span>. Tych samych trzynastu nie przesuwaj drugi raz do innego klubu.</div></div>
+<div class="task" id="S49"><a class="num" href="#S49">S49</a><div><span class="partia td">Trzecia Droga</span>. Daj <span class="partia psl">ludowcom</span> możliwość przegrania lokalnego głosowania z mniejszym partnerem. Dwie urny stają się testem uznania jego samodzielności.</div></div>
+<div class="task" id="S50"><a class="num" href="#S50">S50</a><div><span class="partia sam">Samorządna Rzeczpospolita</span>. Porównaj wynik prawyborów z nazwiskiem na liście <span class="partia ko">KO</span>. Podpis złożony przed głosowaniem wiąże także wtedy, gdy przegrywamy.</div></div>
+<div class="task" id="S51"><a class="num" href="#S51">S51</a><div><span class="partia postep">Partia Postępu</span>. Po przejściu pełnej amnestii sprawdź, czy spełniono obietnice w sprawie szkoły, załogi i ujawnienia list. Bez nich w Łodzi pozostaje komitet lokalny. Liczebność odejścia ustal podczas prób.</div></div>
+<div class="task" id="S52"><a class="num" href="#S52">S52</a><div><span class="partia nar">Unia Narodowa</span>. Daj Braunowi naprawdę przegrać wybory delegata i uznać wynik. Dopiero wtedy Bosak może rozstać się z Mentzenem. Rozlicz 26 + 52 oraz pozostałych 30.</div></div>
+<div class="task" id="S53"><a class="num" href="#S53">S53</a><div><span class="partia palac">Blok Prezydencki</span>. Sprawdź, czy dwie konkretne mediacje zakończyły się wykonaniem umów i czy działa samodzielne biuro powiatowe. Popularny prezydent bez struktur nie wystawi całej listy.</div></div>
+<div class="task" id="S54"><a class="num" href="#S54">S54</a><div><span class="partia obyw">Ruch Obywatelski</span>. Oddaj komitetom prawo wyboru kandydatów i obowiązek dyżurów. Po zmianie nazwy gracz zachowuje klub, ale następnych miejsc nie może już rozdawać centralnie.</div></div>
+<blockquote>Gotowe, kiedy każda przemiana ma również wersję niedoszłą, w której spotkanie się odbywa, lecz nie powstaje partia. W pierwszej grze próbnej uruchom tylko spór o Porozumienie Gdańskie.</blockquote>
+<div class="foot"><a href="#top">Spis prac</a><a href="#etap06">Pisanie zakończeń ›</a></div></article>
+<article id="etap06"><div class="eyebrow"><span>Etap 06 / 13</span><a href="#top">Spis ↑</a></div><h2>Pisanie zakończeń</h2>
+<p><a href="01-Scenariusz.md">Dotychczasowe dwanaście epilogów</a> to materiał literacki. Poniżej są proponowane drogi do nich. Wersja końcowa może zmienić warunki po próbach.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Tabela · Pisanie zakończeń"><table>
+<tr><th>Epilog</th><th>Zdarzenie rozstrzygające</th><th>Ostatni dowód na ekranie</th></tr>
+<tr><td>I · Jeszcze Polska nie zginęła</td><td>Uczciwa zmiana władzy i likwidacja rejestru wykluczonych</td><td>Pozwolenie na demonstrację przeciwników</td></tr>
+<tr><td>II · Okrągły stół, krzesła składane</td><td>Organizacje same wybierają delegatów i zachowują niezależność</td><td>Dwa krzesła dla <span class="partia ko">KO</span></td></tr>
+<tr><td>III · Ostatni zjazd <span class="partia ko">Platformy</span></td><td>Zwycięstwo demokratów mimo rozłamu w terenie</td><td>Dwa nazwiska dawnych kolegów na karcie</td></tr>
+<tr><td>IV · Trzynastu</td><td>W innej wersji telefonu przyjmujemy kandydaturę Kaczyńskiego</td><td>Mija setny dzień tymczasowego gabinetu</td></tr>
+<tr><td>V · Czwartek u prezydenta</td><td>Pałac trwale przejmuje uzgadnianie spraw rządu</td><td>Kalendarz ministra finansów</td></tr>
+<tr><td>VI · Po korekcie</td><td>Bosak zastępuje Brauna, zachowując mechanizm wykluczenia</td><td>Dawna odmowa wciąż obowiązuje</td></tr>
+<tr><td>VII · Nasza kolej</td><td><span class="partia ko">KO</span> wygrywa i stosuje nadzwyczajny nadzór wobec krytyków</td><td>Pismo wraca ze zmienionym nagłówkiem</td></tr>
+<tr><td>VIII · Do odwołania</td><td>Gabinet ratunkowy łamie obiecaną datę powrotu do wyborów</td><td>Kolejna mapa garnizonów</td></tr>
+<tr><td>IX · Dwie Polski</td><td>Rozłam państwa utrzymuje się mimo odejścia Brauna</td><td>Dwa przelewy na te same pensje</td></tr>
+<tr><td>X · Wielka Polska Katolicka</td><td>Nowy ustrój faktycznie wchodzi w życie</td><td>Dawny delegat stoi na galerii</td></tr>
+<tr><td>XI · Zwykła większość</td><td>Braun ponownie wygrywa w wolnej rywalizacji</td><td>Wynik z ostatniego powiatu</td></tr>
+<tr><td>XII · Wreszcie</td><td>Ruch przetrwał klęskę lidera i przejął nowe ugrupowanie</td><td>Rozpoznajemy głos z prologu</td></tr>
+</table></div>
+<div class="task" id="S55"><a class="num" href="#S55">S55</a><div>Ustal, czy epilog opisuje państwo, gabinet, czy los <span class="partia ko">KO</span>. Jeżeli dwa mogą zajść równocześnie, wybierz polityczne rozstrzygnięcie i dodaj drugie jako krótkie dopowiedzenie o partii.</div></div>
+<div class="task" id="S56"><a class="num" href="#S56">S56</a><div>Dla każdego zakończenia zapisz najwcześniejszą zapowiedź, ostatnią nieodwracalną decyzję i przyczynę, która ten finał wyklucza. Dopisz ścieżkę złożoną z identyfikatorów kart.</div></div>
+<div class="task" id="S57"><a class="num" href="#S57">S57</a><div>Wprowadź pierwszeństwo rozstrzygnięć. Rozpad państwa przed stanem wyjątkowym, stan wyjątkowy przed zmianą ustroju, potem wynik rządów i los partii. Oznacz kolizje do oceny redakcyjnej.</div></div>
+<div class="task" id="S58"><a class="num" href="#S58">S58</a><div>Najpierw doprowadź do końca I, VII i XI. Te trzy próby mają pokazać, że zwycięstwo <span class="partia ko">KO</span> i przetrwanie demokracji mogą wypaść osobno.</div></div>
+<div class="task" id="S59"><a class="num" href="#S59">S59</a><div>Do każdego finału przygotuj dwie krótkie wiadomości o konkretnych ludziach z początku gry. Jeśli ich nie spotkaliśmy, pomiń wiadomość. Nie odtwarzaj listy całej obsady.</div></div>
+<div class="task" id="S60"><a class="num" href="#S60">S60</a><div>Sprawdź głośną lekturą ostatnie zdanie każdej wersji. Usuń komentarz moralny, jeżeli scenę domyka już obraz albo czyn bohatera.</div></div>
+<blockquote>Koniec pierwszego etapu. Do budowy prototypu potrzeba gotowych K01–K16 i dwóch poranków. Pozostałe akty i epilogi wystarczy mieć w konspekcie. Nie uzależniaj startu prac programistycznych od ukończenia całej powieści.</blockquote>
+<div class="foot"><a href="#top">Spis prac</a><a href="#etap07">Proste warunki gry ›</a></div></article>
+<article id="etap07"><div class="eyebrow"><span>Etap 07 / 13</span><a href="#top">Spis ↑</a></div><h2>Proste warunki gry</h2>
+<p>Pierwszej próbie wystarczy numer karty i sześć zapamiętanych odpowiedzi. Wynik głosowania wyliczamy z nich w momencie odczytania wyniku. Nie przechowujemy osobnych ocen spójności, autorytetu, siły struktur, relacji i radykalizacji w każdej partii.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Tabela · Proste warunki gry"><table>
+<tr><th>Co zapisujemy</th><th>Na której karcie</th><th>Gdzie odczytujemy</th></tr>
+<tr><td>Obiecana kolejność działań</td><td>K04 · wybory albo wykonanie umów</td><td>K14 i K16 · kto żąda wyjaśnień</td></tr>
+<tr><td>Forma deklaracji</td><td>K06 · razem albo osobno</td><td>K13 i K15 · trzynastka prezesa</td></tr>
+<tr><td>Zakres pełnomocnictwa</td><td>K07 · trwały albo tylko na Kongres</td><td>K08, K10 i K11 · kto nam uwierzył</td></tr>
+<tr><td>Korespondencja</td><td>K09 · jawna albo poufna do 3 maja</td><td>K10 i K16 · sala, podpisy, wiarygodność</td></tr>
+<tr><td>Gwarancja załóg</td><td>K11 · dwa tygodnie albo opinia</td><td>K12, K15 i K16 · postawa Wybrzeża</td></tr>
+<tr><td>Cena umowy</td><td>K14 · ogłoszona teraz albo po głosowaniu</td><td>K16 · kto pierwszy wypowiada posłuszeństwo</td></tr>
+</table></div>
+<h3>Pierwsza reguła do przetestowania</h3>
+<p>W tej próbie prezes dostarcza trzynastu po wspólnym wystąpieniu. Gdańsk dostarcza trzynastu, jeśli wysłannika chroniono do 3 maja i <span class="partia ko">KO</span> udzieliła trwałego pełnomocnictwa przedstawicielom załóg. Dziewięcioro z <span class="partia ko">KO</span> popiera wniosek, jeśli przyjęliśmy dwutygodniową gwarancję. Poparcie delegatów <span class="partia pis">PiS</span> dotyczy prawa do wyboru przedstawicieli. Nasi z Wybrzeża żądają więcej, bo publicznie poręczyli również za ich wpływ. W K11 nie wolno sugerować, że obie grupy postawiły dokładnie taki sam warunek.</p>
+<p>Jeśli w K07 obiecaliśmy mniej, w K11 można rozszerzyć umowę. W ten sposób odzyskamy dziewięcioro swoich. Nie zdobędziemy wstecz podpisów z majowego posiedzenia. W przyszłej wersji role i warunki będą mogły się zmienić.</p>
+<p><strong>Stała podstawa wynosi 209</strong>. <span class="partia ko">KO</span> ma 136 głosów poza Wybrzeżem. Pozostali partnerzy dają 73. Cztery nazwiska powtarzają się na obu listach <span class="partia pis">PiS</span>, więc gdy są obie, dochodzi 22. Próg w tym głosowaniu to 231.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Tabela · Proste warunki gry"><table>
+<tr><th>Prezes</th><th>Gdańsk</th><th>Wybrzeże</th><th>Za</th><th>Przeciw</th><th>Wstrzymali się</th><th>Wynik</th></tr>
+<tr><td>nie</td><td>nie</td><td>nie</td><td>209</td><td>242</td><td>9</td><td>odrzucono</td></tr>
+<tr><td>nie</td><td>nie</td><td>tak</td><td>218</td><td>242</td><td>0</td><td>odrzucono</td></tr>
+<tr><td>nie</td><td>tak</td><td>nie</td><td>222</td><td>229</td><td>9</td><td>odrzucono</td></tr>
+<tr><td>nie</td><td>tak</td><td>tak</td><td>231</td><td>229</td><td>0</td><td>przyjęto</td></tr>
+<tr><td>tak</td><td>nie</td><td>nie</td><td>222</td><td>229</td><td>9</td><td>odrzucono</td></tr>
+<tr><td>tak</td><td>nie</td><td>tak</td><td>231</td><td>229</td><td>0</td><td>przyjęto</td></tr>
+<tr><td>tak</td><td>tak</td><td>nie</td><td>231</td><td>220</td><td>9</td><td>przyjęto</td></tr>
+<tr><td>tak</td><td>tak</td><td>tak</td><td>240</td><td>220</td><td>0</td><td>przyjęto</td></tr>
+</table></div>
+<p>Tabela zakłada, że dziewięcioro w razie odmowy wstrzymuje się, a wszyscy posłowie <span class="partia pis">PiS</span> spoza pozyskanych list głosują przeciw. Tak samo głosują <span class="partia korona">Korona</span> i <span class="partia konf">Konfederacja</span>. Pierwotna ścieżka rozdziału 07 daje 231–220–9. Inne 231 może oznaczać całkiem inną większość. Tego nie wolno zgubić w tekście.</p>
+<h3>Trzy poranki po wyniku 231</h3>
+<p><strong>Obie listy <span class="partia pis">PiS</span>, bez Wybrzeża.</strong> 231–220–9. Koledzy klaszczą, dopóki na stole nie ląduje imienny wykaz dziewięciorga. Pierwsze spotkanie nowej większości odbywa się w naszym klubie.</p>
+<p><strong>Prezes i Wybrzeże.</strong> 231–229–0. Kaczyński oczekuje podziękowania za komplet swoich trzynastu głosów. Premier elekt jeszcze przed śniadaniem musi pogodzić deklarację o swobodzie Sejmu z prawem załóg do zwłoki.</p>
+<p><strong>Gdańsk i Wybrzeże.</strong> 231–229–0. Prezes nie poręczył za nikogo. Czworo jego dawnych sygnatariuszy głosowało za zmianą premiera w imieniu komisji zakładowych. Na naradzie brakuje dla nich krzeseł.</p>
+<h3>Co z decyzjami, które nie dodają głosów?</h3>
+<p>W K04 przyrzekamy pierwszeństwo wyborom albo porozumieniom społecznym. W K14 decydujemy, czy ujawnić pełny tekst umowy przed głosowaniem. Po wyborze gwarancji w K11 liczy się najpierw umowa z załogami. Po wyborze opinii doradczej pierwszeństwo otrzymują wybory. W razie porażki rozliczamy zachowanie klubu, nawet jeśli ustaleń nie dało się wykonać.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Tabela · Proste warunki gry"><table>
+<tr><th>Czy K11 zgadza się z K04?</th><th>K14</th><th>Dopisek do K16</th></tr>
+<tr><td>Tak</td><td>Jawnie</td><td>Koła przysyłają delegatów z mandatem do następnej rozmowy.</td></tr>
+<tr><td>Tak</td><td>Po głosowaniu</td><td>Koła uznają rezultat, ale wysyłają własnego protokolanta.</td></tr>
+<tr><td>Nie</td><td>Jawnie</td><td>Poszkodowani żądają zebrania i nowego terminu. Dopóki termin nie upłynie, możliwa jest naprawa.</td></tr>
+<tr><td>Nie</td><td>Po głosowaniu</td><td>Urażone środowisko odmawia następnej przysługi. Pokaż konkretny list liberałów albo odpowiedź załóg.</td></tr>
+</table></div>
+<p><strong>Wynik kontroli projektu.</strong> Wśród 64 możliwych zestawów decyzji jest 40 porażek i 24 zwycięstwa, w tym 20 dokładnie przy progu. To zliczenie dróg, nie prognoza zachowania graczy. Po zmianie reguły sprawdź ponownie tabelę i sceny, które na niej polegają.</p>
+<div class="task" id="M01"><a class="num" href="#M01">M01</a><div>Odtwórz na kartce wszystkie osiem wierszy. Każdy ma mieć sensowną drogę od K01. Przy 231 poproś czytelnika o wskazanie grupy, bez której wniosek upadłby w jego partii.</div></div>
+<div class="task" id="M02"><a class="num" href="#M02">M02</a><div>Przygotuj osobne liczenie skrócenia kadencji. W styczniu 218 + 108 − 20 daje 306. W czerwcowym wariancie rozdziału 08 jest 303 lub 312. To dwa różne głosowania i różne stanowiska klubów.</div></div>
+<div class="task" id="M03"><a class="num" href="#M03">M03</a><div>Późniejsze przemiany sprawdzaj raz, przy zdarzeniu, które może je uruchomić. Przykład dla <span class="partia postep">Partii Postępu</span> to głosowanie nad amnestią i spełnienie trzech obietnic z Łodzi. Zapisz wynik zjazdu tylko wtedy, gdy później ktoś o niego zapyta.</div></div>
+<div class="task" id="M04"><a class="num" href="#M04">M04</a><div>Zamiast pięciu stale malejących pasków sprawdzaj, czy mamy ostrzeżenie w tej samej sprawie i czy zobowiązanie zostało wykonane. Przeprosiny bez wykonania nie odnawiają mandatu.</div></div>
+<div class="task" id="M05"><a class="num" href="#M05">M05</a><div>Jeżeli później potrzeba liczby, wprowadź ją tylko dla konkretnego testu, np. liczby powiatów, które zatwierdziły pakt. Najpierw napisz dwie wersje wydarzenia dla wyniku poniżej i powyżej granicy.</div></div>
+<div class="task" id="M06"><a class="num" href="#M06">M06</a><div>Każdemu polu w zapisie przypisz pierwsze użycie i ostatnią kartę, która go potrzebuje. Usuń pole, jeśli da się je wyliczyć z odpowiedzi albo nigdy nie zmienia decyzji, tekstu czy wyniku.</div></div>
+<blockquote>Gotowe, kiedy tę samą historię można dwukrotnie rozliczyć z jednej kartki. Do pierwszego testu nie dokładamy losowości, sondaży, waluty akcji ani pełnej symulacji wyborów.</blockquote>
+<div class="foot"><a href="#top">Spis prac</a><a href="#etap08">Próba przy stole ›</a></div></article>
+<article id="etap08"><div class="eyebrow"><span>Etap 08 / 13</span><a href="#top">Spis ↑</a></div><h2>Próba przy stole</h2>
+<p>Przygotuj szesnaście kartek, sześć kratek na odpowiedzi i zakrytą kartę z wynikami. Osoba prowadząca czyta reakcje pozostałych partii dokładnie według warunków.</p>
+<div class="task" id="P01"><a class="num" href="#P01">P01</a><div>Rozegraj bez przerw wariant pierwotny. Wspólna deklaracja, trwałe pełnomocnictwo, zachowanie poufności i odmowa zwłoki powinny dać 231 przy dziewięciu wstrzymujących się.</div></div>
+<div class="task" id="P02"><a class="num" href="#P02">P02</a><div>Powtórz próbę po zmianie wyłącznie K09. Zapisz moment, w którym gracz powinien zrozumieć, dlaczego na tablicy jest 222.</div></div>
+<div class="task" id="P03"><a class="num" href="#P03">P03</a><div>W trzeciej partii pozostaw ujawnione pismo, lecz uznaj gwarancję w K11. Przy 231 za i bez wstrzymujących się pokaż innego autora zwycięstwa.</div></div>
+<div class="task" id="P04"><a class="num" href="#P04">P04</a><div>Utrzymaj wszystkie porozumienia. Przy 240 za przyszły premier otrzymuje wzajemnie sprzeczne żądania. Sprawdź, czy gracz widział tę cenę przed wyborem.</div></div>
+<div class="task" id="P05"><a class="num" href="#P05">P05</a><div>Zagraj wbrew oczekiwaniom autorów. Odmów Kaczyńskiemu, udziel załogom trwałego pełnomocnictwa, zachowaj poufność i uznaj dwutygodniową gwarancję. Porównaj ofertę po zwycięstwie z wariantem prezesa.</div></div>
+<div class="task" id="P06"><a class="num" href="#P06">P06</a><div>Poproś drugą osobę, gdy będzie dostępna, o przejście bez tłumaczenia mechanik. Po K03, K11 i K16 zapisz odpowiedzi na trzy pytania. Kto teraz rządzi? Co komu obiecaliśmy? Co zmienił ostatni wybór?</div></div>
+<div class="task" id="P07"><a class="num" href="#P07">P07</a><div>Zaznacz każdą odpowiedź „zrobiłbym obie rzeczy”. Usuń sztuczny wybór, dopisz brakującą cenę albo dopuść trzecią drogę. Zapisz, które działania wykonają współpracownicy bez rozkazu.</div></div>
+<div class="task" id="P08"><a class="num" href="#P08">P08</a><div>Zmierz długość pierwszego przejścia. Roboczy cel to kwadrans do dwudziestu pięciu minut. Jeśli przestój wypada przed pierwszą decyzją, skróć powtórzenia i zostaw montaż przysięgi.</div></div>
+<blockquote>Przejście do kodu. Gracz potrafi wskazać przynajmniej jedną własną decyzję, która zmieniła los rządu, oraz jedną decyzję cudzą, której nie mógł wydać jako rozkazu.</blockquote>
+<div class="foot"><a href="#top">Spis prac</a><a href="#etap09">Silnik i dane ›</a></div></article>
+<article id="etap09"><div class="eyebrow"><span>Etap 09 / 13</span><a href="#top">Spis ↑</a></div><h2>Silnik i dane</h2>
+<p>Proponuję osobny katalog gry z HTML, CSS i niewielkim modułem JavaScript. W pierwszej wersji materiały mają otwierać się lokalnie bez serwera i bez sieci. Obecne czytanki pozostają źródłem scen. Decyzja o technologii jest robocza.</p>
+<p>W dostarczonym projekcie warto obejrzeć pliki <code>source/scenes/main.scene.dry</code>, <code>events/left_split.scene.dry</code>, <code>events/dnvp_split.scene.dry</code> oraz <code>source/qdisplays/</code>. Przydadzą się rozdzielenie widoczności zdarzenia od jego skutku, warunki wyświetlania i czytelne informacje o frakcjach. Jeżeli celem stanie się mod uruchamiany w oryginalnym środowisku, sprawdź najpierw jedną kartę w DendryNexus. Nie utrzymuj równolegle dwóch działających silników.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Tabela · Silnik i dane"><table>
+<tr><th>Przyszły plik</th><th>Odpowiedzialność</th></tr>
+<tr><td>game/index.html</td><td>Wejście, wzór karty, nawigacja, ekran wyniku</td></tr>
+<tr><td>game/styles.css</td><td>Układ, ciemna paleta, Minion Pro z zastępstwem, kolory partii</td></tr>
+<tr><td>game/data/*.json</td><td>Rozdziały, kluby, identyfikatory warunków, fotografie i źródła</td></tr>
+<tr><td>game/build.py</td><td>Kontrola danych i osadzenie ich w lokalnym wydaniu HTML</td></tr>
+<tr><td>game/engine.js</td><td>Przejście do sceny, wybór, wynik, zapis i odczyt</td></tr>
+<tr><td>game/view.js</td><td>Renderowanie tekstu i opcji, fokus, stan Sejmu, dziennik</td></tr>
+<tr><td>game/tests/</td><td>Zestawy decyzji i oczekiwane wyniki</td></tr>
+<tr><td>game/dist/</td><td>Gotowa do skopiowania gra z lokalnymi zdjęciami</td></tr>
+</table></div>
+<div class="task" id="T01"><a class="num" href="#T01">T01</a><div>Zacznij obok Handoff. Zachowaj źródła inspiracji i poprzednie prototypy bez zmian. Najpierw wyświetl K01 i K02 z danymi wczytanymi z gotowego pliku.</div></div>
+<div class="task" id="T02"><a class="num" href="#T02">T02</a><div>Opisz kartę stałym identyfikatorem, datą, tytułem, treścią, odwołaniem do fotografii, wariantami, odpowiedziami i następną kartą. Tekstu przycisku nie używaj jako klucza zapisu.</div></div>
+<div class="task" id="T03"><a class="num" href="#T03">T03</a><div>Zapisuj decyzję jako parę identyfikatorów karty i odpowiedzi. Skutki obliczaj w jednym miejscu. Wyświetlenie, zmiana rozmiaru okna i otwarcie dziennika nie mogą ponawiać skutku.</div></div>
+<div class="task" id="T04"><a class="num" href="#T04">T04</a><div>Dodaj przejście „dalej” dla kart obserwacyjnych. Rozdziel odmowę własnych ludzi od decyzji niewidocznej, o której <span class="partia ko">KO</span> nie mogła się dowiedzieć.</div></div>
+<div class="task" id="T05"><a class="num" href="#T05">T05</a><div>Zbuduj liczenie z rozłącznych grup. Dziewięciu tylko od prezesa, dziewięciu tylko z Gdańska, czterech wspólnych i 112 pozostałych daje 134. Sprawdzaj sumę 460 po każdym transferze.</div></div>
+<div class="task" id="T06"><a class="num" href="#T06">T06</a><div>Wprowadź kolejność przy zbiegu zdarzeń. Najpierw rozlicz dokonany wybór, potem twardy termin, reakcję instytucji i odpowiedź partii. Pomiń zdarzenie, jeśli jego adresat już nie sprawuje urzędu.</div></div>
+<div class="task" id="T07"><a class="num" href="#T07">T07</a><div>Wypisz w trybie autora, która wcześniejsza decyzja uruchomiła wariant. Gracz widzi rozmowę i dokument, autor widzi również identyfikatory do odtworzenia błędu.</div></div>
+<div class="task" id="T08"><a class="num" href="#T08">T08</a><div>Zbuduj ekran K15 z przejściem od wyniku do wykazu. Wariant tekstu K16 pobierz z listy popierających i ich zobowiązań. Nie wybieraj go wyłącznie po liczbie.</div></div>
+<div class="task" id="T09"><a class="num" href="#T09">T09</a><div>Dodaj automatyczny zapis po odpowiedzi, możliwość pobrania zapisu do pliku i odczyt z pliku. Zapis zawiera wersję, bieżącą kartę i historię wyborów. Brak trwałej pamięci przeglądarki nie może blokować dalszej gry.</div></div>
+<div class="task" id="T10"><a class="num" href="#T10">T10</a><div>Sprawdź import przed podmianą aktywnej partii. Starszy lub obcy zapis ma wyświetlić pomocny komunikat. Nowa gra wymaga świadomego wyboru i nie nadpisuje pobranych plików.</div></div>
+<div class="task" id="T11"><a class="num" href="#T11">T11</a><div>Przy składaniu wydania sprawdzaj duplikaty identyfikatorów, brak odpowiedzi, odsyłacze do nieistniejących kart, niedostępne zdjęcia i brak tekstu zastępczego. Każda osiągalna karta kończy się legalnym przejściem lub jawnym finałem.</div></div>
+<div class="task" id="T12"><a class="num" href="#T12">T12</a><div>Spakuj wydanie i otwórz rozpakowaną kopię z folderu ze spacjami oraz polskimi znakami. Przejdź do końca bez sieci. Zapisz numer wersji i znane ograniczenia.</div></div>
+<blockquote>Gotowe, kiedy ktoś, kto nie ma repozytorium i narzędzi twórcy, może otworzyć grę, przegrać, wczytać zapis i wygrać inną drogą.</blockquote>
+<div class="foot"><a href="#top">Spis prac</a><a href="#etap10">Ekran, tekst i archiwa ›</a></div></article>
+<article id="etap10"><div class="eyebrow"><span>Etap 10 / 13</span><a href="#top">Spis ↑</a></div><h2>Ekran, tekst i archiwa</h2>
+<p>Najwięcej miejsca oddaj karcie. Na szerokim ekranie po prawej zmieszczą się skład Sejmu i sprawy klubu. Na telefonie umieść je pod przyciskami otwierającymi panele. Wynik wyboru powinien dać się zrozumieć bez otwierania żadnego panelu.</p>
+<div class="task" id="U01"><a class="num" href="#U01">U01</a><div>Zbuduj jeden ekran z datą, tytułem, fotografią, tekstem i odpowiedziami. Użyj <a href="08-Ostatnie-cztery-glosy.html">rozdziału 08</a> jako próby gęstości. Ogranicz zdania, które tylko powtarzają nagłówek.</div></div>
+<div class="task" id="U02"><a class="num" href="#U02">U02</a><div>Zostaw ciemny motyw oraz Minion Pro z lokalnym krojem zastępczym. Przenieś paletę z barwy.py. Wyróżnij partie, również w odmianie. Nie koloruj wyrazu „<span class="partia razem">Razem</span>” w zdaniu „Razem 326”.</div></div>
+<div class="task" id="U03"><a class="num" href="#U03">U03</a><div>W widoku Sejmu oddziel mandaty od pewnych deklaracji i głosów nieznanych. Przed głosowaniem pokaż zakres wraz ze źródłem wiedzy. Dopiero po nim pełny wykaz.</div></div>
+<div class="task" id="U04"><a class="num" href="#U04">U04</a><div>W widoku <span class="partia ko">KO</span> pokaż, kto ostrzegł zarząd, w jakiej sprawie i do kiedy czeka na odpowiedź. Link prowadzi do konkretnej obietnicy w dzienniku. Osobno zaznacz wspólny mandat Wybrzeża.</div></div>
+<div class="task" id="U05"><a class="num" href="#U05">U05</a><div>Przy niedostępnej decyzji pokaż przyczynę znaną klubowi, np. „Delegaci wyjechali z Warszawy”. Nie wykładaj graczowi jeszcze nieujawnionych warunków rozłamu.</div></div>
+<div class="task" id="U06"><a class="num" href="#U06">U06</a><div>Daj czytelnikowi wrócić do przemówienia, protokołu i listy podpisów bez cofania rozgrywki. Wyczyść dziennik po rozpoczęciu nowej kampanii.</div></div>
+<div class="task" id="U07"><a class="num" href="#U07">U07</a><div>Przejrzyj osiem lokalnych fotografii. Dla każdej zapisz autora, datę, źródło, warunki użycia, podpis, tekst alternatywny i sceny, do których pasuje. Nie sugeruj, że zdjęcie z 2023 r. dokumentuje fikcję z 2028 r.</div></div>
+<div class="task" id="U08"><a class="num" href="#U08">U08</a><div>Przygotuj cztery różne sposoby użycia archiwalnych słów z <a href="05-Sceny-archiwalne.md">notatek</a>. Przysięga przerywana wydarzeniami, nagranie z drugiej trybuny, cudzy cytat przeciwko nam i głos rozpoznany po latach. Sprawdź brzmienie i datę przed publikacją.</div></div>
+<div class="task" id="U09"><a class="num" href="#U09">U09</a><div>Utrzymaj pełną ciszę. Nie dodawaj odtwarzacza, nowych grafik ani wygenerowanych nagrań. Zewnętrzne źródła mają otwierać się dopiero po kliknięciu.</div></div>
+<div class="task" id="U10"><a class="num" href="#U10">U10</a><div>Przetestuj kartę na szerokości 360, 768 i 1440 pikseli, przy powiększeniu 200 procent, bez myszy i z wyłączonymi fotografiami. Po zmianie sceny przenieś fokus na tytuł.</div></div>
+<blockquote>Gotowe, kiedy czytelnik może wskazać datę, stawkę i własne możliwości, a osoba nierozróżniająca kolorów odczytuje te same informacje.</blockquote>
+<div class="foot"><a href="#top">Spis prac</a><a href="#etap11">Od prototypu do kampanii ›</a></div></article>
+<article id="etap11"><div class="eyebrow"><span>Etap 11 / 13</span><a href="#top">Spis ↑</a></div><h2>Od prototypu do kampanii</h2>
+<p>Pierwsze rozszerzenie to następstwa jednego głosowania. Dopiero po nich sprawdzamy, czy powtarzalne działania partyjne wypełniają miesiące między wydarzeniami. Niektóre miesiące mogą pozostać jednym akapitem.</p>
+<div class="task" id="R01"><a class="num" href="#R01">R01</a><div>Po wygranej dołącz <a href="08-Ostatnie-cztery-glosy.html">Ostatnie cztery głosy</a>. Najpierw porównaj rzeczywisty skład nowej większości z wariantem 231–220–9. W innych wariantach przepisz przyczyny odmowy konkretnych grup.</div></div>
+<div class="task" id="R02"><a class="num" href="#R02">R02</a><div>Po porażce zbuduj równie długą sekwencję od wystąpienia Brauna po posiedzenie Senatu. Przywróć znaczenie opublikowanej listy z K09. Zwycięstwo w obronie Senatu ma być osiągalne bez zwycięstwa w Sejmie.</div></div>
+<div class="task" id="R03"><a class="num" href="#R03">R03</a><div>Otwórz styczniowy wynik. Jeśli gracz utrzyma <span class="partia psl">PSL</span> przy wniosku, uruchom wcześniejszą kampanię. Wycofaj nieaktualne karty i przenieś nierozwiązane zobowiązania do kolejnej kadencji.</div></div>
+<div class="task" id="R04"><a class="num" href="#R04">R04</a><div>Zbuduj pierwszy miesiąc swobodnej gry. Najpierw ruch rządu, potem informacja od klubu, następnie decyzja o wykorzystaniu jednego terminu posiedzenia, na końcu odpowiedź innych. Rutynowe prace terenowe toczą się równolegle.</div></div>
+<div class="task" id="R05"><a class="num" href="#R05">R05</a><div>Sprawdź trzy powtarzalne działania. Zwołanie klubu może przywrócić mandat, wysłuchanie ujawnia świadka, rozmowa koalicyjna wiąże podpisem. Jeśli gracz zawsze wykonuje je w tej samej kolejności, zamień rutynę na automatyczny opis.</div></div>
+<div class="task" id="R06"><a class="num" href="#R06">R06</a><div>Wprowadź pięć frakcji po jednej sytuacji ostrzegawczej. Dopiero potem dodaj dwa wspólne kryzysy z rozdziału 10. Utrata jednego pośrednika nie powinna automatycznie blokować wszystkich rozmów z jego partią.</div></div>
+<div class="task" id="R07"><a class="num" href="#R07">R07</a><div>Dołącz przemiany najpierw parami. <span class="partia gd">Porozumienie Gdańskie</span> i <span class="partia chd">Chrześcijańska Demokracja</span> konkurują o tych samych ludzi. <span class="partia rp">Rozwój Plus</span> może przygotować <span class="partia praca">Polskę Pracującą</span>. Po każdym pakiecie sprawdź stare zapisy.</div></div>
+<div class="task" id="R08"><a class="num" href="#R08">R08</a><div>Dodaj konkurencję o okręgi senackie. Jeśli dwa pakty wskażą różnych kandydatów, daj im ostatnią próbę rozmów. Przy rozbiciu głosów pokaż nazwiska i cenę decyzji.</div></div>
+<div class="task" id="R09"><a class="num" href="#R09">R09</a><div>W pierwszych wyborach użyj kilku jawnie opisanych, fikcyjnych rozkładów mandatów zależnych od zawartych paktów i udziału ugrupowań. Każdy wariant ma sumować się do 460. Pełny model okręgowy rozważ po ocenie tej próby.</div></div>
+<div class="task" id="R10"><a class="num" href="#R10">R10</a><div>Opracuj wybory prezydenckie odrębnie. Osobno zapisz kandydatów, poparcie między turami i zdolność kół do uzyskania poparcia dla kandydata dawnego przeciwnika.</div></div>
+<div class="task" id="R11"><a class="num" href="#R11">R11</a><div>Po zmianie rządu zamień zakres dostępnych działań. Wczorajsze żądanie ujawnienia list trafia na biurko naszego ministra. Zmienia się osoba odpowiedzialna, wcześniejsza obietnica pozostaje.</div></div>
+<div class="task" id="R12"><a class="num" href="#R12">R12</a><div>Dopiero gdy działają trzy pełne trasy, dodawaj pozostałe epilogi i krótkie warianty personalne. Każda nowa karta musi mieć wskazaną drogę wejścia, zmianę w historii i wyjście.</div></div>
+<blockquote>Gotowe, kiedy dwie kampanie różnią się składem partii, ośrodkiem władzy i ostatnią decyzją. Sam inny wynik punktowy nie wystarcza.</blockquote>
+<div class="foot"><a href="#top">Spis prac</a><a href="#etap12">Testy przed wydaniem ›</a></div></article>
+<article id="etap12"><div class="eyebrow"><span>Etap 12 / 13</span><a href="#top">Spis ↑</a></div><h2>Testy przed wydaniem</h2>
+<div class="task" id="Q01"><a class="num" href="#Q01">Q01</a><div>Uruchom docelowo cały wariant K01–K16 dla wszystkich 64 zestawów sześciu decyzji. Sprawdź osiągalność, liczbę kart, brak pętli i wynik. Dzisiejsza kontrola tabeli sprawdza jedynie rachunek projektu.</div></div>
+<div class="task" id="Q02"><a class="num" href="#Q02">Q02</a><div>Przetestuj granice 230 i 231 oraz 306 i 307 na sztucznych danych. W tabeli podstawowej nie istnieje wynik 230. Nie dopisuj do fabuły fikcyjnego posła dla wygody testu.</div></div>
+<div class="task" id="Q03"><a class="num" href="#Q03">Q03</a><div>Po zmianie rozmiaru okna, zapisie, odczycie, powrocie z dziennika i dwukrotnym kliknięciu sprawdź, czy żaden głos, termin ani rozłam nie został rozliczony dwa razy.</div></div>
+<div class="task" id="Q04"><a class="num" href="#Q04">Q04</a><div>Dla każdej odmowy znajdź wcześniejszy widoczny sygnał. Dla każdej naprawy znajdź rzeczywiste ustępstwo. Jeżeli gracz mógł zobaczyć sygnał tylko w niedostępnej gałęzi, dopisz wersję lokalną.</div></div>
+<div class="task" id="Q05"><a class="num" href="#Q05">Q05</a><div>Ułóż testy sprzeczności. Obalony premier nie przemawia jako urzędujący. Osoba należąca do dwóch środowisk ma jeden głos. Poręczenie prezesa nie oznacza, że cała partia popiera <span class="partia ko">KO</span>.</div></div>
+<div class="task" id="Q06"><a class="num" href="#Q06">Q06</a><div>Sprawdź terminy i kompetencje przy pomocy źródeł z <a href="06-Ustroje-i-wydarzenia.html">notatek ustrojowych</a>. Przed wydaniem oddziel procedury prawne, umowy polityczne i założenia fikcyjne. W szczególności sprawdź, kto zwołuje, kto wnioskuje i kto powołuje.</div></div>
+<div class="task" id="Q07"><a class="num" href="#Q07">Q07</a><div>Dla każdego z 12 epilogów zapisz jedną drogę prowadzącą do niego i drugą niemal identyczną, która go wyklucza. Rozlicz jedną główną planszę końcową i najwyżej dwa dopowiedzenia.</div></div>
+<div class="task" id="Q08"><a class="num" href="#Q08">Q08</a><div>Zrób trzy rodzaje lektury. Osoba znająca inspirację ocenia tempo, ktoś bez znajomości polskich procedur czytelność, a osoba próbująca złamać założenia szuka fałszywych wyborów. Zapisuj również uwagi sprzeczne.</div></div>
+<div class="task" id="Q09"><a class="num" href="#Q09">Q09</a><div>Oddaj każdą kartę antagonistów do odczytu z ich perspektywy. Czy zwolennik tej idei mógłby rozpoznać własną rację? Czy widać, kto płaci za zwycięstwo? Popraw miejsca, w których narrator zna cudze myśli.</div></div>
+<div class="task" id="Q10"><a class="num" href="#Q10">Q10</a><div>Przejrzyj komplet napisów końcowych, źródła, zgody na wykorzystanie materiałów i oznaczenie fikcji. Usuń niezweryfikowane atrybucje, niedziałające odsyłacze i elementy testowe.</div></div>
+<div class="task" id="Q11"><a class="num" href="#Q11">Q11</a><div>Zrób czystą paczkę z instrukcją startu, numerem wersji, przykładowym zapisem i listą ograniczeń. Otwórz ją na drugim profilu przeglądarki. Zachowaj poprzednią działającą wersję.</div></div>
+<div class="task" id="Q12"><a class="num" href="#Q12">Q12</a><div>Po każdej poprawce krytycznej powtórz ścieżkę błędu i jej najbliższy przeciwny wariant. Przed wydaniem nie może pozostać błąd blokujący postęp, zmieniający wynik bez powodu ani uszkadzający zapis.</div></div>
+<blockquote>Gotowe, kiedy wydanie da się rozpakować, przejść, wznowić i zakończyć bez narzędzi twórcy. Publikacja na zewnętrznym serwisie to osobna decyzja.</blockquote>
+<div class="foot"><a href="#top">Spis prac</a><a href="#etap13">Kolejność prac ›</a></div></article>
+<article id="etap13"><div class="eyebrow"><span>Etap 13 / 13</span><a href="#top">Spis ↑</a></div><h2>Kolejność prac</h2>
+<p>To kolejność dla jednej osoby pracującej z kolejnymi współautorami. Jedna sesja oznacza zamknięty rezultat, bez obietnicy, ile godzin potrwa. Długość reszty kampanii oszacuj dopiero po zmierzeniu czasu napisania, wdrożenia i poprawienia pierwszych szesnastu kart.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Tabela · Kolejność prac"><table>
+<tr><th>Etap</th><th>Co bierzemy</th><th>Co zostaje na biurku</th></tr>
+<tr><td>A · Sesja 1</td><td><a class="ref" href="#S01">S01</a>–<a class="ref" href="#S12">S12</a></td><td>Strona założeń, kalendarz, obietnice, dwie wersje rozmowy</td></tr>
+<tr><td>B · Sesja 2</td><td><a class="ref" href="#S13">S13</a>–<a class="ref" href="#S24">S24</a> w konspekcie</td><td>Trzy przebiegi kryzysu, terminy i punkty powrotu</td></tr>
+<tr><td>C · Sesja 3</td><td><a class="ref" href="#S25">S25</a>–<a class="ref" href="#S38">S38</a> w skrócie, <a class="ref" href="#S45">S45</a>, <a class="ref" href="#S58">S58</a></td><td>Motywacje, jeden pakt, trzy docelowe kontrasty finałów</td></tr>
+<tr><td>D · Sesje 4–5</td><td><a class="ref" href="#S39">S39</a>–<a class="ref" href="#S44">S44</a>, <a class="ref" href="#M01">M01</a>–<a class="ref" href="#M06">M06</a></td><td>Wszystkie karty K01–K16 i warianty odpowiedzi</td></tr>
+<tr><td>E · Sesja 6</td><td><a class="ref" href="#P01">P01</a>–<a class="ref" href="#P08">P08</a></td><td>Przebiegi prób, lista zmian, tekst gotowy do wdrożenia</td></tr>
+<tr><td>F · Pierwsza działająca gra</td><td><a class="ref" href="#T01">T01</a>–<a class="ref" href="#T08">T08</a>, <a class="ref" href="#U01">U01</a>–<a class="ref" href="#U05">U05</a></td><td>Od przysięgi do głosowania w przeglądarce</td></tr>
+<tr><td>G · Demo do przekazania</td><td><a class="ref" href="#T09">T09</a>–<a class="ref" href="#T12">T12</a>, <a class="ref" href="#U06">U06</a>–<a class="ref" href="#U10">U10</a>, <a class="ref" href="#Q01">Q01</a>–<a class="ref" href="#Q06">Q06</a></td><td>Zapis, dostępność, lokalna paczka i powtarzalne próby</td></tr>
+<tr><td>H · Pełna kampania</td><td><a class="ref" href="#S46">S46</a>–<a class="ref" href="#S57">S57</a>, <a class="ref" href="#S59">S59</a>–<a class="ref" href="#S60">S60</a>, <a class="ref" href="#R01">R01</a>–<a class="ref" href="#R12">R12</a>, powrót do <a class="ref" href="#S58">S58</a></td><td>Trzy trasy do końca, potem dodawane partiami finały</td></tr>
+<tr><td>I · Wydanie</td><td><a class="ref" href="#Q01">Q01</a>–<a class="ref" href="#Q12">Q12</a></td><td>Zweryfikowana paczka, źródła, uwagi i historia zmian</td></tr>
+</table></div>
+<h3>Co odłożyć, gdy zakres zaczyna rosnąć</h3>
+<p><strong>Chronić.</strong> Prolog, sześć decyzji, samodzielny ruch innej partii, dwa poranki, dostępny interfejs, test liczenia i działający zapis przed przekazaniem dema.</p>
+<p><strong>Przesunąć.</strong> Symulację wszystkich okręgów, każdą możliwą fuzję, osobne portrety każdego posła, poziomy trudności i dodatkowe wiadomości po epilogu.</p>
+<p><strong>Usunąć z pierwszej wersji.</strong> Sześć uniwersalnych parametrów dla każdego ugrupowania, losowanie niezbędnych scen, osobną walutę na każdą czynność i powtarzalne klikanie obowiązków bez kosztu politycznego.</p>
+<h3>Pierwsze zlecenie dla scenarzysty</h3>
+<p>Otwórz <a href="01-Scenariusz.md">źródło prologu</a>, <a href="07-Dwa-czwarte-czerwca.json">rozdział 07</a> i <a href="10-Stan-klubu.html">Granice lojalności</a>. Wykonaj <a class="ref" href="#S01">S01</a>–<a class="ref" href="#S12">S12</a>. Zapisz wyniki w nowym pliku roboczym. Dla K04 przygotuj dwie wersje po 120–180 słów i po jednym zdaniu, które wróci rano 5 czerwca. Sprawdź, czy w obu wersjach <span class="partia psl">PSL</span> ma ten sam zrozumiały powód do wstrzymania się. Nie rozstrzygaj przy okazji pozostałych epilogów.</p>
+<h3>Zasada przekazania prac</h3>
+<p>Przy każdym zadaniu odnotuj plik, w którym można zobaczyć rezultat, i ostatnią próbę, którą wykonano. Oznaczenie wykonania w źródle planu zmień z <code>[ ]</code> na <code>[x]</code> dopiero po obejrzeniu wyniku. Na końcu sesji dopisz do <a href="03-Postep.md">postępu</a> pierwszą niedokończoną czynność, pozostawioną decyzję i jej konsekwencję dla sąsiednich scen.</p>
+<div class="foot"><a href="#top">Spis prac</a><a href="#S01">Pierwsze zadanie ↑</a></div></article>
+</main></div></body></html>
