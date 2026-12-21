@@ -15,6 +15,8 @@ GitHub przechowuje z tych folderów tylko `Handoff/`.
 
 ## Od czego zacząć
 
+[Pierwszy tydzień · Przysięga](Handoff/Przysiega.html) to klikalna scena otwierająca. Otwórz ją w przeglądarce z katalogiem `fotografie` obok pliku HTML.
+
 | Materiał | Treść |
 |---|---|
 | [Plan produkcji](Handoff/11-Plan-produkcji.md) | 120 zadań, 16 kart pierwszego prototypu, warunki i testy |
