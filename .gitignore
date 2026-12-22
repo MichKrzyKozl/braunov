@@ -20,3 +20,9 @@ __pycache__/
 node_modules/
 Thumbs.db
 .DS_Store
+
+# Lokalne pliki przekazania Braunova
+/Eksporty/
+/BRAUNOV-Projekt.zip
+/DLA-CHATGPT.txt
+/START.html

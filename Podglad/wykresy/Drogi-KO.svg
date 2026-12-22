@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 2280" width="1440" height="2280" role="img" aria-label="Koalicja Obywatelska" text-anchor="middle" font-family="Arial, sans-serif">
+<title>Koalicja Obywatelska</title><defs><marker id="arr1" markerWidth="7" markerHeight="7" refX="6.6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 L1.6 3.5 Z" fill="#e1e1e1"/></marker></defs>
+<rect width="1440" height="2280" fill="#191919"/>
+<text x="50" y="53" font-size="15" fill="#c9c7c1" font-weight="600" text-anchor="start" letter-spacing="2">BRAUNOV   /   TOR B</text><text x="720" y="55" font-size="32" fill="#f3f1ea" font-weight="600" font-family="Minion Pro, Georgia, serif" letter-spacing="2">KOALICJA OBYWATELSKA</text><text x="1390" y="53" font-size="16" fill="#efa564" font-weight="600" text-anchor="end" letter-spacing="2">01    /    05</text>
+<path d="M648 77 H792" stroke="#efa564" stroke-width="2"/>
+<g fill="none" stroke="#d6d6d6" stroke-width="1.55"><polyline points="720,169 720,184 720,184 720,197" marker-end="url(#arr1)" />
+<polyline points="570,253 335,253 335,322" marker-end="url(#arr1)" />
+<polyline points="870,253 1105,253 1105,322" marker-end="url(#arr1)" />
+<polyline points="335,392 335,568 563,568" marker-end="url(#arr1)" />
+<polyline points="1105,392 1105,411 1105,411 1105,428" marker-end="url(#arr1)" />
+<polyline points="1105,502 1105,568 877,568" marker-end="url(#arr1)" />
+<polyline points="720,622 720,635 182,635 182,766" marker-end="url(#arr1)" />
+<polyline points="720,622 720,645.5 720,645.5 720,667" marker-end="url(#arr1)" />
+<polyline points="720,741 720,759 720,759 720,775" marker-end="url(#arr1)" />
+<polyline points="720,885 720,900 455,900 455,1023" marker-end="url(#arr1)" />
+<polyline points="865,831 1228,831 1228,909" marker-end="url(#arr1)" />
+<polyline points="1228,983 1228,1050.5 1228,1050.5 1228,1116" marker-end="url(#arr1)" />
+<polyline points="182,836 182,977 182,977 182,1116" marker-end="url(#arr1)" />
+<polyline points="595,1079 715,1079 715,1116" marker-end="url(#arr1)" />
+<polyline points="315,1079 250,1079 250,1116" marker-end="url(#arr1)" />
+<polyline points="182,1186 182,1254 182,1254 182,1320" marker-end="url(#arr1)" />
+<polyline points="715,1186 715,1203 715,1203 715,1218" marker-end="url(#arr1)" />
+<polyline points="715,1292 715,1307 715,1307 715,1320" marker-end="url(#arr1)" />
+<polyline points="1228,1186 1228,1254 1228,1254 1228,1320" marker-end="url(#arr1)" />
+<polyline points="182,1390 182,1423 452,1423 452,1448" marker-end="url(#arr1)" />
+<polyline points="715,1390 715,1423 452,1423 452,1448" marker-end="url(#arr1)" />
+<polyline points="452,1558 452,1588 185,1588 185,1612" marker-end="url(#arr1)" />
+<polyline points="452,1558 452,1588 613,1588 613,1612" marker-end="url(#arr1)" />
+<polyline points="613,1682 613,1698 613,1698 613,1712" marker-end="url(#arr1)" />
+<polyline points="613,1786 613,1810 613,1810 613,1832" marker-end="url(#arr1)" />
+<polyline points="185,1682 185,1898 185,1898 185,2112" marker-end="url(#arr1)" />
+<polyline points="463,1888 185,1888 185,2112" marker-end="url(#arr1)" />
+<polyline points="613,1942 613,1971 613,1971 613,1998" marker-end="url(#arr1)" />
+<polyline points="613,2072 613,2093 613,2093 613,2112" marker-end="url(#arr1)" />
+<polyline points="1228,1390 1228,1422 1176,1422 1176,1448" marker-end="url(#arr1)" />
+<polyline points="1176,1558 1176,1585 1040,1585 1040,1616" marker-end="url(#arr1)" />
+<polyline points="1040,1726 1040,1796 1040,1796 1040,1864" marker-end="url(#arr1)" />
+<polyline points="1040,1934 1040,1966 938,1966 938,2112" marker-end="url(#arr1)" />
+<polyline points="1186,1672 1263,1672 1263,2112" marker-end="url(#arr1)" />
+<polyline points="1344,1504 1396,1504 1396,1966 1263,1966 1263,2112" marker-end="url(#arr1)" /></g><g fill="#efa564" stroke="#f1efe6" stroke-width="1.25"><rect x="591" y="101" width="258" height="68"/></g><text x="720" y="131" font-size="19" fill="#101010" font-weight="700" >Koalicja Obywatelska</text><text x="720" y="153" font-size="17" fill="#101010" font-weight="400" >Donald Tusk</text>
+<g fill="#f3f1ea" stroke="#f1efe6" stroke-width="1.25"><polygon points="720,199 870,253 720,307 570,253"/></g><text x="720" y="249" font-size="17" fill="#101010" font-weight="700" >P07 · Jawność</text><text x="720" y="271" font-size="16" fill="#101010" font-weight="400" >umów</text>
+<g fill="#efa564" stroke="#f1efe6" stroke-width="1.25"><rect x="200" y="324" width="270" height="68"/></g><text x="335" y="354" font-size="19" fill="#101010" font-weight="700" >Zaufanie kół</text><text x="335" y="376" font-size="17" fill="#101010" font-weight="400" >Zarząd negocjuje sam</text>
+<g fill="#efa564" stroke="#f1efe6" stroke-width="1.25"><rect x="970" y="324" width="270" height="68"/></g><text x="1105" y="354" font-size="19" fill="#101010" font-weight="700" >Bunt delegatów</text><text x="1105" y="376" font-size="17" fill="#101010" font-weight="400" >Koła zatwierdzają umowy</text>
+<g fill="#f3f1ea" stroke="#f1efe6" stroke-width="1.25"><polygon points="720,514 875,568 720,622 565,568"/></g><text x="720" y="564" font-size="17" fill="#101010" font-weight="700" >P17 · Porażki</text><text x="720" y="586" font-size="16" fill="#101010" font-weight="400" >lokalne</text>
+<g data-scene="P07a"><rect x="946" y="430" width="318" height="72" fill="#222" stroke="#efa564" stroke-width="1.4"/><text x="1105" y="461" font-size="17" fill="#efa564" font-weight="700" >P07a · Puste krzesło</text><text x="1105" y="484" font-size="16" fill="#f3f1ea" font-weight="400" >Koła odwołują negocjatora</text></g>
+<g fill="#efa564" stroke="#f1efe6" stroke-width="1.25"><rect x="53" y="768" width="258" height="68"/></g><text x="182" y="798" font-size="19" fill="#101010" font-weight="700" >Bez zjazdu</text><text x="182" y="820" font-size="17" fill="#101010" font-weight="400" >Mandat bez zmian</text>
+<g fill="#f3f1ea" stroke="#f1efe6" stroke-width="1.25"><polygon points="720,777 865,831 720,885 575,831"/></g><text x="720" y="827" font-size="17" fill="#101010" font-weight="700" >Zjazd KO</text><text x="720" y="849" font-size="16" fill="#101010" font-weight="400" >Statut</text>
+<g data-scene="P17a"><rect x="551" y="669" width="338" height="72" fill="#222" stroke="#efa564" stroke-width="1.4"/><text x="720" y="700" font-size="17" fill="#efa564" font-weight="700" >P17a · Dwa zaproszenia</text><text x="720" y="723" font-size="16" fill="#f3f1ea" font-weight="400" >Zarząd i komitety zwołują zjazd</text></g>
+<g fill="#f3f1ea" stroke="#f1efe6" stroke-width="1.25"><polygon points="455,1025 595,1079 455,1133 315,1079"/></g><text x="455" y="1085" font-size="17" fill="#101010" font-weight="700" >P19 · Bunt kół?</text>
+<g fill="#efa564" stroke="#f1efe6" stroke-width="1.25"><rect x="53" y="1118" width="258" height="68"/></g><text x="182" y="1148" font-size="19" fill="#101010" font-weight="700" >KO · Tusk</text><text x="182" y="1170" font-size="17" fill="#101010" font-weight="400" >Dotychczasowe zasady</text>
+<g fill="#efa564" stroke="#f1efe6" stroke-width="1.25"><rect x="586" y="1118" width="258" height="68"/></g><text x="715" y="1148" font-size="19" fill="#101010" font-weight="700" >KO · Trzaskowski</text><text x="715" y="1170" font-size="17" fill="#101010" font-weight="400" >Władza regionów</text>
+<g fill="#efa564" stroke="#f1efe6" stroke-width="1.25"><rect x="1080" y="1118" width="296" height="68"/></g><text x="1228" y="1148" font-size="19" fill="#101010" font-weight="700" >Ruch Obywatelski</text><text x="1228" y="1170" font-size="17" fill="#101010" font-weight="400" >Tusk • otwarte prawybory</text>
+<g data-scene="P18a"><rect x="1063" y="911" width="330" height="72" fill="#222" stroke="#efa564" stroke-width="1.4"/><text x="1228" y="942" font-size="17" fill="#efa564" font-weight="700" >P18a · Siedem tygodni</text><text x="1228" y="965" font-size="16" fill="#f3f1ea" font-weight="400" >Komitety żądają głosu</text></g>
+<g fill="#42484c" stroke="#afb4b7" stroke-width="1.25"><rect x="36" y="1322" width="292" height="68"/></g><text x="182" y="1352" font-size="19" fill="#f3f1ea" font-weight="700" >P23 · Kandydatura</text><text x="182" y="1374" font-size="17" fill="#f3f1ea" font-weight="400" >Zgoda kół po buncie</text>
+<g fill="#42484c" stroke="#afb4b7" stroke-width="1.25"><rect x="560" y="1322" width="310" height="68"/></g><text x="715" y="1352" font-size="19" fill="#f3f1ea" font-weight="700" >F09 · Listy senackie</text><text x="715" y="1374" font-size="17" fill="#f3f1ea" font-weight="400" >Wymagane uchwały regionów</text>
+<g fill="#42484c" stroke="#afb4b7" stroke-width="1.25"><rect x="1080" y="1322" width="296" height="68"/></g><text x="1228" y="1352" font-size="19" fill="#f3f1ea" font-weight="700" >P23 · Prawybory</text><text x="1228" y="1374" font-size="17" fill="#f3f1ea" font-weight="400" >Wynik wiąże delegację</text>
+<g data-scene="P19a"><rect x="552" y="1220" width="326" height="72" fill="#222" stroke="#efa564" stroke-width="1.4"/><text x="715" y="1251" font-size="17" fill="#efa564" font-weight="700" >P19a · Puste listy</text><text x="715" y="1274" font-size="16" fill="#f3f1ea" font-weight="400" >Regiony odzyskują nominacje</text></g>
+<rect x="44" y="97" width="362" height="119" fill="#212121" stroke="#828282"/><text x="225" y="125" font-size="17" fill="#efa564" font-weight="700" >P17   /   Każdy punkt to porażka</text><text x="225" y="153" font-size="16" fill="#f3f1ea" font-weight="400" >L04  ·  Antena tylko dla Tuska</text><text x="225" y="176" font-size="16" fill="#f3f1ea" font-weight="400" >P05  ·  Pełna amnestia i zwłoka N02</text><text x="225" y="199" font-size="16" fill="#f3f1ea" font-weight="400" >P13  ·  Oddanie okręgu sojusznikowi</text>
+<g fill="#f3f1ea" stroke="#f1efe6" stroke-width="1.25"><polygon points="452,1450 628,1504 452,1558 276,1504"/></g><text x="452" y="1500" font-size="17" fill="#101010" font-weight="700" >N05 · Skreślenie</text><text x="452" y="1522" font-size="16" fill="#101010" font-weight="400" >przez centralę?</text>
+<g fill="#efa564" stroke="#f1efe6" stroke-width="1.25"><rect x="40" y="1614" width="290" height="68"/></g><text x="185" y="1644" font-size="19" fill="#101010" font-weight="700" >KO · Zgoda na listę</text><text x="185" y="1666" font-size="17" fill="#101010" font-weight="400" >Obowiązuje mandat z P19</text>
+<g fill="#efa564" stroke="#f1efe6" stroke-width="1.25"><rect x="472" y="1614" width="282" height="68"/></g><text x="613" y="1644" font-size="19" fill="#101010" font-weight="700" >Komitet posłanki</text><text x="613" y="1666" font-size="17" fill="#101010" font-weight="400" >Zbiórka podpisów</text>
+<g fill="#f3f1ea" stroke="#f1efe6" stroke-width="1.25"><polygon points="613,1834 763,1888 613,1942 463,1888"/></g><text x="613" y="1884" font-size="17" fill="#101010" font-weight="700" >F12 · Zdobyła</text><text x="613" y="1906" font-size="16" fill="#101010" font-weight="400" >mandat?</text>
+<g data-scene="N05a"><rect x="459" y="1714" width="308" height="72" fill="#222" stroke="#efa564" stroke-width="1.4"/><text x="613" y="1745" font-size="17" fill="#efa564" font-weight="700" >N05a · Po debacie</text><text x="613" y="1768" font-size="16" fill="#f3f1ea" font-weight="400" >Podpis przeciwnika</text></g>
+<g fill="#efa564" stroke="#f1efe6" stroke-width="1.25"><rect x="34" y="2114" width="302" height="68"/></g><text x="185" y="2144" font-size="19" fill="#101010" font-weight="700" >KO · Dotychczasowe władze</text><text x="185" y="2166" font-size="17" fill="#101010" font-weight="400" >Mandat negocjacyjny bez zmian</text>
+<g fill="#efa564" stroke="#f1efe6" stroke-width="1.25"><rect x="459" y="2114" width="308" height="68"/></g><text x="613" y="2144" font-size="19" fill="#101010" font-weight="700" >KO · Rada powiatów</text><text x="613" y="2166" font-size="17" fill="#101010" font-weight="400" >Powiaty zatwierdzają umowę F15</text>
+<g data-scene="F12a"><rect x="453" y="2000" width="320" height="72" fill="#222" stroke="#efa564" stroke-width="1.4"/><text x="613" y="2031" font-size="17" fill="#efa564" font-weight="700" >F12a · Ostatnia legitymacja</text><text x="613" y="2054" font-size="16" fill="#f3f1ea" font-weight="400" >Zwyciężczyni odkłada podpis</text></g>
+<g fill="#f3f1ea" stroke="#f1efe6" stroke-width="1.25"><polygon points="1176,1450 1344,1504 1176,1558 1008,1504"/></g><text x="1176" y="1500" font-size="17" fill="#101010" font-weight="700" >F08 · Dwoje</text><text x="1176" y="1522" font-size="16" fill="#101010" font-weight="400" >kandydatów?</text>
+<g fill="#f3f1ea" stroke="#f1efe6" stroke-width="1.25"><polygon points="1040,1618 1186,1672 1040,1726 894,1672"/></g><text x="1040" y="1668" font-size="17" fill="#101010" font-weight="700" >Wspólne</text><text x="1040" y="1690" font-size="16" fill="#101010" font-weight="400" >prawybory?</text>
+<g fill="#efa564" stroke="#f1efe6" stroke-width="1.25"><rect x="915" y="1866" width="250" height="68"/></g><text x="1040" y="1896" font-size="19" fill="#101010" font-weight="700" >Dwa komitety</text><text x="1040" y="1918" font-size="17" fill="#101010" font-weight="400" >Pierwszy wyłom w statucie</text>
+<g fill="#efa564" stroke="#f1efe6" stroke-width="1.25"><rect x="800" y="2114" width="276" height="68"/></g><text x="938" y="2144" font-size="19" fill="#101010" font-weight="700" >RO · Związek komitetów</text><text x="938" y="2166" font-size="17" fill="#101010" font-weight="400" >Lokalne weto wobec centrali</text>
+<g fill="#efa564" stroke="#f1efe6" stroke-width="1.25"><rect x="1112" y="2114" width="302" height="68"/></g><text x="1263" y="2144" font-size="19" fill="#101010" font-weight="700" >RO · Jedne prawybory</text><text x="1263" y="2166" font-size="17" fill="#101010" font-weight="400" >Tusk podlega tym samym regułom</text><text x="452.5" y="258" font-size="16" fill="#f3f1ea" font-weight="500" stroke="#191919" stroke-width="8" stroke-linejoin="round" paint-order="stroke">K14 lub P07 jawne</text>
+<text x="987.5" y="258" font-size="16" fill="#f3f1ea" font-weight="500" stroke="#191919" stroke-width="8" stroke-linejoin="round" paint-order="stroke">Dwa razy poufnie</text>
+<text x="451" y="640" font-size="16" fill="#f3f1ea" font-weight="500" stroke="#191919" stroke-width="8" stroke-linejoin="round" paint-order="stroke">0 lub 1</text>
+<text x="720" y="650.5" font-size="16" fill="#f3f1ea" font-weight="500" stroke="#191919" stroke-width="8" stroke-linejoin="round" paint-order="stroke">2 lub 3</text>
+<text x="587.5" y="905" font-size="16" fill="#f3f1ea" font-weight="500" stroke="#191919" stroke-width="8" stroke-linejoin="round" paint-order="stroke">Obrona statutu</text>
+<text x="1046.5" y="836" font-size="16" fill="#f3f1ea" font-weight="500" stroke="#191919" stroke-width="8" stroke-linejoin="round" paint-order="stroke">Otwarcie statutu</text>
+<text x="1228" y="1055.5" font-size="16" fill="#f3f1ea" font-weight="500" stroke="#191919" stroke-width="8" stroke-linejoin="round" paint-order="stroke">Obie poprawki w P19</text>
+<text x="655" y="1084" font-size="16" fill="#f3f1ea" font-weight="500" stroke="#191919" stroke-width="8" stroke-linejoin="round" paint-order="stroke">Tak</text>
+<text x="283" y="1084" font-size="16" fill="#f3f1ea" font-weight="500" stroke="#191919" stroke-width="8" stroke-linejoin="round" paint-order="stroke">Nie</text>
+<text x="318.5" y="1593" font-size="16" fill="#f3f1ea" font-weight="500" stroke="#191919" stroke-width="8" stroke-linejoin="round" paint-order="stroke">Nie</text>
+<text x="532.5" y="1593" font-size="16" fill="#f3f1ea" font-weight="500" stroke="#191919" stroke-width="8" stroke-linejoin="round" paint-order="stroke">Tak</text>
+<text x="324" y="1893" font-size="16" fill="#f3f1ea" font-weight="500" stroke="#191919" stroke-width="8" stroke-linejoin="round" paint-order="stroke">Nie</text>
+<text x="613" y="1976" font-size="16" fill="#f3f1ea" font-weight="500" stroke="#191919" stroke-width="8" stroke-linejoin="round" paint-order="stroke">Tak</text>
+<text x="1108" y="1590" font-size="16" fill="#f3f1ea" font-weight="500" stroke="#191919" stroke-width="8" stroke-linejoin="round" paint-order="stroke">Tak</text>
+<text x="1040" y="1801" font-size="16" fill="#f3f1ea" font-weight="500" stroke="#191919" stroke-width="8" stroke-linejoin="round" paint-order="stroke">Nie</text>
+<text x="989" y="1971" font-size="16" fill="#f3f1ea" font-weight="500" stroke="#191919" stroke-width="8" stroke-linejoin="round" paint-order="stroke">F09</text>
+<text x="1224.5" y="1677" font-size="16" fill="#f3f1ea" font-weight="500" stroke="#191919" stroke-width="8" stroke-linejoin="round" paint-order="stroke">Tak</text>
+<text x="1372" y="1509" font-size="16" fill="#f3f1ea" font-weight="500" stroke="#191919" stroke-width="8" stroke-linejoin="round" paint-order="stroke">Nie</text>
+<path d="M50 2222H1390" stroke="#575757"/><text x="720" y="2256" font-size="17" fill="#d0cdc7" font-weight="400" >N05   /   Zwycięska posłanka wróci do klubu, jeśli powiaty zatwierdzą umowę. W F08 rywalizują lekarka i maszynista, jeśli utrzymano kurs i oboje mają mandat.</text></svg>

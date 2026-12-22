@@ -1,38 +1,26 @@
 # Braunov
 
-Polska historia alternatywna opowiadana z perspektywy Koalicji Obywatelskiej. W grudniu 2027 roku Grzegorz Braun zostaje premierem. Pięć klubów ma 218 głosów. Do zmiany rządu brakuje trzynastu.
+**Redakcja II** · [Niedziela bez partii](Handoff/17-Scenariusz.html) · [Porównanie wersji](Handoff/17-Zmiany.html)
 
-**Etap prac** · Scenariusz, statyczne prototypy wydarzeń i plan produkcji. Pełny silnik gry jest dopiero w planach. Wydarzenia, wyniki głosowań i rozmowy z przyszłości są fikcyjne.
+Polska historia alternatywna z perspektywy Koalicji Obywatelskiej. Wygraliśmy wybory. Do większości brakuje nam trzynastu głosów.
 
-## Układ folderów
+[Zagraj w scenę otwierającą](Handoff/Przysiega.html) · [Przejrzyj kampanię](Handoff/12-Plan-wydarzen.html) · [Materiały dla autorów](Handoff/00-START.md)
 
-- `Handoff/` zawiera bieżącą wersję projektu. Zacznij od [spisu materiałów](Handoff/00-START.md).
-- `Inspiracje/` gromadzi lokalne źródła Dynamica, oryginalny ZIP i zrzuty ekranu w `SCRENY/`.
-- `Archiwum/` przechowuje wcześniejsze prototypy, wariant Nowej Lewicy i stare paczki przekazania.
-- `output/pdf/` jest katalogiem roboczym generatorów PDF.
+Wersja robocza zawiera demo, plan sześciu aktów i dwie interaktywne próby mechanik. Pełna kampania nie jest jeszcze grywalna. Strony HTML działają lokalnie. Zachowaj katalog `fotografie` obok plików.
 
-GitHub przechowuje z tych folderów tylko `Handoff/`.
+- `Handoff/` zawiera aktualną dokumentację, teksty i narzędzia.
+- `Inspiracje/` zawierają materiały odniesienia dostarczone przez autora.
+- `Archiwum/` przechowuje wcześniejsze wersje, w tym prolog z 17 grudnia.
+- `output/` zawiera lokalne podglądy i pliki robocze.
 
-## Od czego zacząć
+Trzy ostatnie katalogi są lokalne i pomijane przez Git. Informacje o budowaniu dokumentów i źródłach fotografii znajdują się w [warsztacie](Handoff/04-Warsztat.md).
 
-[Pierwszy tydzień · Przysięga](Handoff/Przysiega.html) to klikalna scena otwierająca. Otwórz ją w przeglądarce z katalogiem `fotografie` obok pliku HTML.
+## Folder główny
 
-| Materiał | Treść |
-|---|---|
-| [Plan produkcji](Handoff/11-Plan-produkcji.md) | 120 zadań, 16 kart pierwszego prototypu, warunki i testy |
-| [Pierwszy tydzień](Handoff/01-Scenariusz.md) | Otwarcie kampanii i dwanaście możliwych epilogów |
-| [Założenia](Handoff/02-Zalozenia.md) | Punkt widzenia, frakcje i zasady pisania scen |
-| [Stan prac](Handoff/03-Postep.md) | Rozstrzygnięcia, otwarte wątki i podział mandatów |
-| [Przekazanie projektu](Handoff/00-START.md) | Spis rozdziałów i wskazówki dla kolejnych autorów |
+W lokalnym folderze otwórz START.html. W [wersji do czytania](Podglad/00-START.html) znajdziesz nawigację i kalkulator Sejmu. Zmiany w Handoff nie aktualizują automatycznie podglądu.
 
-## Czytanie w przeglądarce
+W folderze `Eksporty/` są pliki do przekazania. `Braunov-Podglad.zip` zawiera wersję do czytania, `BRAUNOV-Projekt.zip` zawiera źródła i podgląd, a `DLA-CHATGPT.txt` zawiera kontekst rozmowy. Eksport z 21 XII 2026 nie zawiera lokalnego archiwum. Po zmianach odśwież eksport.
 
-Pobierz repozytorium przez **Code → Download ZIP** i rozpakuj je w całości. Otwórz `Handoff/Pierwszy-tydzien.html`, a następnie rozdziały HTML od 07 do 10. Ciemny plan z nawigacją znajdziesz w `Handoff/11-Plan-produkcji.html`. Pliki działają lokalnie bez serwera. Zachowaj katalog `fotografie` obok plików HTML.
+W `output/` są osobne katalogi demo, UI, pdf, Zrzuty, Testy i Profile-Edge. Profile testowe przeglądarki pozostają lokalne.
 
-Bez pobierania możesz otworzyć na GitHubie [prolog w PDF](Handoff/Pierwszy-tydzien-KO.pdf) i [Dwa czwarte czerwca](Handoff/07-Dwa-czwarte-czerwca.pdf).
-
-## Edycja
-
-Źródłem planu jest plik Markdown. Po zmianach uruchom w katalogu repozytorium `python Handoff/zbuduj_11.py`. Skrypt składa plan HTML i sprawdza rachunek 64 układów decyzji. Szczegóły pozostałych generatorów opisuje [warsztat](Handoff/04-Warsztat.md).
-
-Fotografie i cytaty mają odrębne źródła oraz warunki wykorzystania. Odsyłacze znajdują się przy scenach i w [metrykach fotografii](Handoff/07-Dwa-czwarte-czerwca.json). Repozytorium nie obejmuje źródeł gier stanowiących inspirację.
+W Archiwum są też rozmowy, stare wydania KO i pliki Photoshopa w Konfederacja/outputs. Spis kopii z dnia scalenia znajduje się w Archiwum/Spis-plikow.csv.

@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zmiana miejsc · Dziesięć możliwych przemian partii</title>
+<style>
+
+*{box-sizing:border-box}html{background:#0b1017;color:#f3ebdc;color-scheme:dark;font:21px/1.39 "Minion Pro","Minion Pro Regular",Georgia,serif}
+body{max-width:39rem;margin:auto;padding:1rem .7rem 3rem}
+a{color:inherit;text-underline-offset:.18em;text-decoration-color:#798493}a:hover,summary:hover{color:#ffce9d}
+header,footer,.line,nav{display:flex;align-items:center;justify-content:space-between;gap:.45rem;flex-wrap:wrap}
+header,footer,nav,.line,figcaption,cite{font-size:.77rem;color:#bac8d5}
+header{margin:.4rem 0 1rem}header strong{color:#ffbd86;font-size:1.04rem;font-weight:400}
+nav{justify-content:center;margin-bottom:1rem}nav a{padding:.12rem .45rem;border:1px solid #465565;text-decoration:none}
+article{background:#131d2b;padding:1.4rem 2rem 1.65rem;margin-bottom:1.3rem;scroll-margin:.7rem;border-top:2px solid #99836a;box-shadow:0 6px 18px #0003}
+.line{border-bottom:1px solid #384454;padding-bottom:.5rem}.line span{color:#ffbf88}
+h1,h2{font-size:1.75rem;font-weight:400;line-height:1.05;letter-spacing:-.02em;text-align:center;margin:1rem 0 .4rem}
+.deck{font-style:italic;text-align:center;color:#c6d1de;margin:0 auto 1rem;font-size:.95rem}
+figure{margin:1rem 0}img{display:block;max-height:17rem;max-width:100%;margin:auto;width:auto;height:auto}
+figcaption{text-align:center;margin-top:.4rem;font-size:.7rem}p{margin:.72rem 0;text-wrap:pretty}b{font-weight:400}
+blockquote{border-left:2px solid #dfaa76;margin:1rem 0;padding:.12rem 1rem;font-size:1.14rem;color:#ffcf9f}
+cite{display:block;margin-top:.32rem;font-style:normal}
+details{margin:.5rem 0;border:1px solid #53667c;padding:.55rem .8rem;background:#182639}
+summary{cursor:pointer;color:#bad7ff}details p{font-size:.95rem;margin-bottom:.3rem}
+.next{display:block;text-decoration:none;margin-top:1.1rem;color:#ffc893;border-top:1px solid #455364;padding-top:.7rem}
+.next:after{content:"  ›"}table{border-collapse:collapse;width:100%;margin:1.2rem 0;font-size:.92rem}
+th,td{text-align:right;font-weight:400;border-bottom:1px solid #364658;padding:.27rem .32rem}
+th:first-child,td:first-child{text-align:left}th,tr:last-child{color:#ffbf88}tr:last-child td{border-bottom:0}
+@media(max-width:600px){html{font-size:18px}body{padding:.65rem .28rem}article{padding:1rem .85rem}h2{font-size:1.55rem}table{font-size:.82rem}td,th{padding:.26rem .14rem}}
+
+.tally{background:#0e1723;padding:.7rem 1rem;margin:1rem 0}.tally summary{font-size:.92rem}details h3{margin:.8rem 0 .45rem;font-weight:400;color:#ffd2a9;font-size:1.13rem}footer{margin:1rem 0}article p:last-of-type{margin-bottom:.55rem}h1{font-size:1.2rem;margin:0;color:#ffbf88}figcaption{line-height:1.28}a:focus-visible,summary:focus-visible{outline:2px solid #ffc184;outline-offset:3px}
+
+html{scroll-padding-top:1rem;font-size:clamp(19px,1.53vw,22px)}
+body{max-width:60rem;padding:1.55rem 1rem 4rem}header{display:block;margin:0 0 1.4rem}
+h1,h2,h3{font-weight:400;text-wrap:balance;line-height:1.1}
+h1{font-size:2.5rem;letter-spacing:-.03em;margin:.65rem 0 .45rem;text-align:left;color:#f6ebd9}
+header p{max-width:42rem;color:#cdd7e3;font-size:.95rem}
+.top,.kicker,footer{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:.45rem;color:#bdcbdc;font-size:.76rem}
+.top{border-bottom:1px solid #485565;padding-bottom:.6rem}
+.layout{display:grid;grid-template-columns:16rem minmax(0,1fr);align-items:start;gap:1.4rem}
+aside{position:sticky;top:.85rem;max-height:calc(100vh - 1.7rem);overflow:auto;scrollbar-width:thin}
+nav{display:grid;grid-template-columns:100%;gap:1px;justify-content:initial}
+nav a{display:grid;grid-template-columns:1.5rem 1fr;gap:.08rem .25rem;padding:.45rem .38rem .5rem;border:0;border-bottom:1px solid #304055;text-decoration:none;font-size:.98rem}
+nav small{grid-column:2;color:#b9c7d7;font-size:.72rem}nav em{font-size:.76rem;align-self:center;font-style:normal;color:#a6b8cf}nav a:hover,nav a:focus-visible{background:#192637}
+aside>.kicker{padding:.15rem .4rem .42rem;border-bottom:1px solid #53667d}
+article{background:#131e30;padding:1.25rem 1.65rem 1.35rem}
+article:target{border-top-color:#ffc78a}
+article .kicker{border-bottom:1px solid #384963;padding-bottom:.5rem}
+h2{font-size:1.68rem;letter-spacing:-.015em}
+.who{text-align:center;color:#ced5df;margin:.45rem auto 1rem;font-size:.91rem;text-wrap:balance}
+img{max-height:14rem}h3{font-size:1.18rem;margin:1.25rem 0 .65rem;color:#ffdda5}
+details.history{border:none;background:transparent;padding:.38rem 0 .28rem;font-size:.86rem;color:#c1cfe0}
+.history summary{font-size:.83rem;color:#beccdf}.history a{color:#fbd09a}
+.next{font-size:.87rem}.next:after{content:none}
+.notes{font-size:.87rem;color:#c0cddd;margin-bottom:1.4rem}
+footer{border-top:1px solid #485565;padding-top:.8rem}
+@media(max-width:940px){.layout{display:block}body{max-width:40rem;padding:1rem .7rem 3rem}aside{position:static;max-height:none;overflow:visible;margin:0 0 1.15rem}nav{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 .7rem}nav a{font-size:.9rem;grid-template-columns:1.25rem 1fr;padding:.45rem .05rem;align-content:start}nav small{font-size:.69rem}nav em{align-self:start}}
+@media(max-width:540px){html{font-size:18px}body{padding:.9rem .35rem 2rem}article{padding:1rem .86rem}header,aside{padding:0 .32rem}h1{font-size:2.1rem}h2{font-size:1.51rem}nav a{display:block}nav small{display:none}nav em{margin-right:.32rem;font-size:.68rem}nav{column-gap:.6rem}nav a{font-size:.86rem}}
+</style>
+<style id="barwy">
+.partia{font-weight:600;letter-spacing:normal}
+.partia.pis{color:#58a7ff}
+.partia.ko{color:#ff9348}
+.partia.psl{color:#66d574}
+.partia.pl2050{color:#ffe354}
+.partia.lewica{color:#ff656f}
+.partia.sld{color:#ff5355}
+.partia.wiosna{color:#fa89be}
+.partia.razem{color:#ed83cf}
+.partia.korona{color:#efb641}
+.partia.konf{color:#939fff}
+.partia.rn{color:#92c4b5}
+.partia.nn{color:#49d6e5}
+.partia.solid{color:#ff827b}
+.partia.rp{color:#5ad6bd}
+.partia.cent{color:#b9da7a}
+.partia.td{color:#c7e450}
+.partia.sam{color:#66e3c7}
+.partia.gd{color:#ffb796}
+.partia.praca{color:#e99dfb}
+.partia.chd{color:#9bdeae}
+.partia.lid{color:#ff889a}
+.partia.postep{color:#ff83b0}
+.partia.nar{color:#e3ce88}
+.partia.palac{color:#a6bef8}
+.partia.obyw{color:#ffa673}
+</style>
+<style>.booknav{display:flex;flex-wrap:wrap;gap:8px 18px;font:14px/1.45 "Segoe UI",sans-serif;max-width:1164px;margin:0 auto 18px;padding:12px 0;border-bottom:1px solid #877960}.booknav a{color:#ddd9cc;text-decoration:none}.booknav a:first-child,.booknav a[aria-current]{color:#ffce89;font-weight:bold}.booknav a:hover{text-decoration:underline}@media(max-width:1200px){.booknav{padding:12px}}</style></head>
+<body id="top">
+<header>
+<div class="top"><a href="08-Ostatnie-cztery-glosy.html#s7">‹ Ostatnie cztery głosy</a><span><span class="partia ko">Koalicja Obywatelska</span> &nbsp; / &nbsp; Historia alternatywna</span></div>
+<h1>Zmiana miejsc</h1>
+<p>W poniedziałek <span class="partia pis">PiS</span> ma stu trzydziestu czterech posłów. W piątek prezes może nam zaręczyć za stu dziesięciu. W sekretariacie Sejmu upierają się, że od poniedziałku z klubu nie wystąpił ani jeden.</p>
+</header>
+<div class="layout">
+<aside><div class="kicker">Możliwe wydarzenia <a href="#uwagi">Założenia</a></div>
+<nav aria-label="Dziesięć wariantów">
+<a href="#w01"><em>01</em><span><span class="partia gd">Porozumienie Gdańskie</span></span><small>Wspólne głosowanie</small></a>
+<a href="#w02"><em>02</em><span><span class="partia rp">Rozwój Plus</span></span><small>Rozłam w klubie</small></a>
+<a href="#w03"><em>03</em><span><span class="partia praca">Polska Pracująca</span></span><small>Pakt w trzech okręgach</small></a>
+<a href="#w04"><em>04</em><span><span class="partia chd">Chrześcijańska Demokracja</span></span><small>Nowa partia</small></a>
+<a href="#w05"><em>05</em><span><span class="partia td">Trzecia Droga</span></span><small>Odnowiona federacja</small></a>
+<a href="#w06"><em>06</em><span><span class="partia sam">Samorządna Rzeczpospolita</span></span><small>Pakt do Senatu</small></a>
+<a href="#w07"><em>07</em><span><span class="partia postep">Partia Postępu</span></span><small>Kongres założycielski</small></a>
+<a href="#w08"><em>08</em><span><span class="partia nar">Unia Narodowa</span></span><small>Rozpad federacji</small></a>
+<a href="#w09"><em>09</em><span><span class="partia palac">Blok Prezydencki</span></span><small>Komitet pod patronatem Pałacu</small></a>
+<a href="#w10"><em>10</em><span><span class="partia obyw">Ruch Obywatelski</span></span><small>Przemiana partii gracza</small></a>
+</nav></aside><main>
+<article id="w01">
+<div class="kicker"><span>01 &nbsp; / &nbsp; Wspólne głosowanie</span><a href="#top">Spis wydarzeń ↑</a></div>
+<h2><span class="partia gd">Porozumienie Gdańskie</span></h2>
+<p class="who">9 z <span class="partia ko">KO</span> · 13 z <span class="partia pis">PiS</span> · 14 z <span class="partia razem">Razem</span></p>
+<figure><img alt="Brama nr 2 Stoczni Gdańskiej, 2014" src="fotografie/brama.jpg"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Gda%C5%84sk,_pl._Solidarno%C5%9Bci_-_historyczna_Brama_nr_2_Stoczni_Gda%C5%84skiej.jpg">Brama nr 2 Stoczni Gdańskiej, 2014 · Aw58</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></figcaption></figure>
+<p>Wybieramy Radę Pracy i podpisujemy zobowiązanie o czternastu dniach zwłoki. Pierwszą ustawę, którą Rada chce zatrzymać, wnosi nasz własny rząd.</p>
+<h3>Trzy kluby proszą o tę samą przerwę</h3>
+<p>Złożyliśmy na ręce marszałka wniosek o przesunięcie głosowania. Odpowiedział, że przed chwilą uczynił to już w naszym imieniu jeden z posłów z Gdańska. Tymczasem z przeciwnej strony sali biegli do niego sekretarze <span class="partia pis">PiS</span> i <span class="partia razem">Razem</span>. Każdy niósł ten sam wniosek. Na wszystkich trzech brakowało drugiej strony.</p>
+<p>Znaleźliśmy ją w powielarni. Był to porządek posiedzeń wspólnego prezydium na najbliższe pół roku. W przyszły wtorek przewodniczymy my.</p>
+<details class="cause"><summary>Kto pierwszy dał im powód do zaufania?</summary><p>Kiedy dyrekcja stoczni pominęła pracownice podwykonawcy, delegaci <span class="partia solid">„Solidarności”</span> zgodzili się powtórzyć wygrane przez siebie wybory. W powtórzonym głosowaniu przewodniczącą została kandydatka poparta przez <span class="partia razem">Razem</span>. Tydzień później to ona zażądała wysłuchania załogi kopalni, której cały zarząd związku popierała <span class="partia pis">PiS</span>. Dopiero po tym głosowaniu nasi z Wybrzeża przynieśli im klucze do wspólnego biura.</p><a href="10-Stan-klubu.html#f6">Co zrobili nasi w <span class="partia ko">KO</span>? ›</a></details>
+<details><summary>Kto może zatrzymać ustawę?</summary><p>Trzydziestu sześciu posłów dotrzymuje umowy tylko w sprawach wniesionych przez Radę. Dalej należą do swoich klubów. Jeżeli uznamy pierwszy sprzeciw, w przyszłości ludzie <span class="partia pis">PiS</span> będą musieli wysłuchać także załogi protestującej przeciw ustawie ich prezesa. Jeżeli go zlekceważymy, gdańskie komisje odbiorą naszym dziewięciorgu upoważnienie do dalszych rokowań. Zostają w <span class="partia ko">KO</span>. Kiedy następnym razem zechcemy porozumieć się ze stocznią, będziemy musieli czekać przed bramą.</p></details>
+<details class="history"><summary>Polski precedens i źródła</summary><p>Unia Pracy wyrosła m.in. z <span class="partia solid">Solidarności</span> Pracy. W tym wariancie sprawdzamy, dlaczego podobny ruch mógłby długo unikać przekształcenia się w partię.</p><p><a href="https://zpe.gov.pl/a/przeczytaj/DWpSP6Y6y">Historia Unii Pracy · ZPE</a></p></details>
+<a class="next" href="#w02">Dalej &nbsp; / &nbsp; <span class="partia rp">Rozwój Plus</span> ›</a>
+</article>
+<article id="w02">
+<div class="kicker"><span>02 &nbsp; / &nbsp; Rozłam w klubie</span><a href="#top">Spis wydarzeń ↑</a></div>
+<h2><span class="partia rp">Rozwój Plus</span></h2>
+<p class="who">24 z <span class="partia pis">PiS</span> · krąg Mateusza Morawieckiego</p>
+<figure><img alt="Jarosław Kaczyński w Sejmie, 2016" src="fotografie/kaczynski.jpg"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Jaros%C5%82aw_Kaczy%C5%84ski_przemawia_w_Sejmie_RP.jpg">Jarosław Kaczyński w Sejmie, 2016 · Krzysztof Białoskórski, Sejm RP</a> · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></figcaption></figure>
+<p>Po upadku Brauna kierownictwo <span class="partia pis">PiS</span> przyjmuje warunek Mentzena. W zamian za wspólne listy rezygnuje z państwowego funduszu inwestycji przemysłowych.</p>
+<h3>Wniosek o zwrot sztandaru</h3>
+<p>W poniedziałek Morawiecki wyprowadził z klubu dwudziestu czterech posłów. We wtorek jeden z powiatowych zarządów <span class="partia pis">PiS</span> wystąpił o zwrot sztandaru, który wynieśli z lokalu. Dziś nadeszła odpowiedź. Haft opłacili pracownicy zakładów, które przed laty uratowano państwowym kredytem. Sztandar oddadzą po zebraniu załogi.</p>
+<p>Na zebranie zaprosili obu premierów. Kaczyński przyjął zaproszenie. Naszym kolegom, którzy już wczoraj ogłosili koniec <span class="partia pis">PiS</span> w powiecie, radzimy się z tym wstrzymać.</p>
+<details class="cause"><summary>Dlaczego prezes wypuści ich z klubu?</summary><p>Pierwszą poprawkę w obronie funduszu wnosi sam Kaczyński. Mentzen odpowiada, że nad każdą dotacją z osobna chętnie zagłosuje w Sejmie. Nie odda jednak ministrowi wyboru zakładów, które należy ratować. Prezes uznaje, że zdobył parlamentarną kontrolę nad wydatkami. Morawiecki pokazuje mu kalendarz posiedzeń i datę najbliższej wypłaty w hucie. Zostały cztery dni.</p></details>
+<details><summary>Czy rozłam przetrwa do wyborów?</summary><p><span class="partia pis">PiS</span> ma teraz 110 posłów. <span class="partia rp">Rozwój Plus</span> ma 24. W terenie nie ma jeszcze ani jednej własnej organizacji powiatowej. Jeżeli prezes zerwie układ z Mentzenem i sam obroni fundusz, działacze mogą wywalczyć powrót obu grup na jedną listę. Jeśli załoga powierzy sztandar Morawieckiemu, dawni koledzy po raz pierwszy wystawią przeciwko sobie kandydatów w tym powiecie.</p></details>
+<details class="history"><summary>Polski precedens i źródła</summary><p>W lipcu 2026 r. parlamentarzyści związani ze stowarzyszeniem Morawieckiego utworzyli odrębny klub. W kampanii zakładamy ponowne połączenie przed wyborami 2027. Dopiero jego rozpad oglądamy w tej scenie.</p><p><a href="https://www.bankier.pl/wiadomosc/Prawica-sie-dzieli-Klub-Rozwoj-Plus-oficjalnie-rozpoczal-dzialalnosc-jest-logo-9175345.html">Powstanie klubu · PAP w Bankier.pl</a></p></details>
+<a class="next" href="#w03">Dalej &nbsp; / &nbsp; <span class="partia praca">Polska Pracująca</span> ›</a>
+</article>
+<article id="w03">
+<div class="kicker"><span>03 &nbsp; / &nbsp; Pakt w trzech okręgach</span><a href="#top">Spis wydarzeń ↑</a></div>
+<h2><span class="partia praca">Polska Pracująca</span></h2>
+<p class="who"><span class="partia rp">Rozwój Plus</span> · działacze <span class="partia razem">Razem</span> · kolejarze</p>
+<p><span class="partia rp">Rozwój Plus</span> utrzymał struktury. W trzech okręgach kolejarskich ludzie <span class="partia razem">Razem</span> pomogli mu obronić inwestycję przed likwidacją. Za tydzień mają zgłosić konkurencyjne kandydatury do Senatu.</p>
+<h3>Pociąg do Warszawy odjedzie z toru drugiego</h3>
+<p>Na ostatnim zebraniu węzła obie delegacje siedziały już w płaszczach, gdy jeden z maszynistów spytał, jak wobec tego będzie dojeżdżał na szóstą do pracy. Według uzgodnionego rozkładu przez jego miasteczko przejdą w ciągu doby czterdzieści dwa pociągi. Pierwszy, do którego będzie mógł wsiąść, przyjedzie o dziewiątej.</p>
+<p>Ludzie Morawieckiego przeliczyli koszt utrzymania starej linii. Zgodzili się odłożyć o rok otwarcie szybkiej kolei. Kiedy przyszliśmy z własną propozycją, obie delegacje toczyły spór o to, kto zawiezie maszyniście formularz zgody na kandydowanie.</p>
+<details class="cause"><summary>Jak doszło do wspólnego startu?</summary><p>Pierwszy zwrócił się do nas zarząd miejscowego <span class="partia razem">Razem</span>. Prosili, żeby nasz senator przyszedł na nocną zmianę i podpisał gwarancję utrzymania połączeń po wyborach. Odmówił, bo nie może ręczyć za przyszły rząd. Jedynym parlamentarzystą, który przyszedł, był dawny poseł <span class="partia pis">PiS</span>. Podpisał. Miesiąc później głosował za gwarancją wbrew własnemu klubowi. Kolejarze zaprosili obu polityków na drugie zebranie. Tym razem naszego senatora poproszono, żeby usiadł na sali.</p><a href="10-Stan-klubu.html#f6">Co zrobili nasi w <span class="partia ko">KO</span>? ›</a></details>
+<details><summary>Kto pierwszy złamie umowę?</summary><p><span class="partia rp">Rozwój Plus</span> chce, by za inwestycję odpowiadał rząd. <span class="partia razem">Razem</span> godzi się na to, jeżeli każdą zmianę rozkładu minister uzgodni z załogą. Po podpisaniu umowy pod szyldem <span class="partia praca">Polska Pracująca</span> wystartuje w trzech okręgach po jednym wspólnym kandydacie. W pozostałych okręgach oba środowiska nadal się zwalczają. Jeśli minister chce mieć ostatnie słowo, maszynista wycofuje zgodę.</p></details>
+<details class="history"><summary>Polski precedens i źródła</summary><p>W 2024 r. Paulina Matysiak i Marcin Horała zainicjowali „Tak dla Rozwoju”. Była to ich inicjatywa ponad podziałami. Kierownictwo <span class="partia razem">Razem</span> się od niej odcięło.</p><p><a href="https://wiadomosci.onet.pl/kraj/projekt-poslanki-lewicy-z-politykiem-pis-jest-reakcja-partii-razem/vje9ect">Inicjatywa Matysiak i Horały · Onet / PAP</a></p></details>
+<a class="next" href="#w04">Dalej &nbsp; / &nbsp; <span class="partia chd">Chrześcijańska Demokracja</span> ›</a>
+</article>
+<article id="w04">
+<div class="kicker"><span>04 &nbsp; / &nbsp; Nowa partia</span><a href="#top">Spis wydarzeń ↑</a></div>
+<h2><span class="partia chd">Chrześcijańska Demokracja</span></h2>
+<p class="who">13 z <span class="partia pis">PiS</span> · 5 z <span class="partia ko">KO</span> · poparcie działaczy <span class="partia cent">Centrum dla Polski</span></p>
+<p>Zrywamy umowę z Wybrzeżem. Trzynastu posłów <span class="partia pis">PiS</span> szuka dla katolickiego ruchu pracowniczego trwalszej gwarancji. Kosiniak-Kamysz zaprasza ich na kongres razem z naszymi konserwatystami.</p>
+<h3>O czym wolno głosować w niedzielę?</h3>
+<p>Większą część przedpołudnia poświęcono rodzinie. Po obiedzie delegatka handlu zapytała obecnych, kto zajmie się jej dziećmi w najbliższą niedzielę. Na to z pierwszego rzędu wstał właściciel trzech piekarń. Zamyka dwie, w trzeciej staje za ladą sam. Czy koledzy zechcą zakazać mu również tego?</p>
+<p>Dyskusja trwała do wieczora. Od jutra w zarządzie nowej partii żaden projekt dotyczący rodziny nie trafi pod głosowanie bez podpisów przedstawicieli obu stron. Delegatka i piekarz dostali po kluczu do lokalu.</p>
+<details class="cause"><summary>Dlaczego mieliby uwierzyć dawnym przeciwnikom?</summary><p>Gdy prawica żąda od naszych konserwatystów podpisu pod deklaracją wyznaniową, ci odsyłają ją bez podpisu. Przewodnicząca komisji zakładowej jest niewierząca. W jej obronie występuje jeden z trzynastu, który przez dziesięć lat organizował pielgrzymki załogi. Na wniosek całej trzynastki ze statutu znika wymóg wyznania. Dopiero wtedy nasi zgadzają się przyjść na kongres.</p><a href="10-Stan-klubu.html#f5">Co zrobili nasi w <span class="partia ko">KO</span>? ›</a></details>
+<details><summary>Co tracimy, jeżeli odejdą nasi?</summary><p>Pięcioro konserwatystów opuszcza <span class="partia ko">KO</span> dopiero wtedy, gdy kolejny raz odmawiamy im prawa negocjowania z załogami. Nowy klub liczy wówczas 18 posłów. <span class="partia psl">PSL</span> daje mu miejsce na swoich listach pod warunkiem zachowania samodzielności gmin. <span class="partia psl">Ludowcy</span> mogą też odmówić. Wtedy po raz pierwszy od lat na wsi mają konkurenta, który lepiej od nich zna miejscową spółdzielnię.</p></details>
+<details class="history"><summary>Polski precedens i źródła</summary><p><span class="partia cent">Centrum dla Polski</span> tworzyli m.in. dawni konserwatyści z <span class="partia ko">PO</span> związani z klubem <span class="partia psl">PSL</span>. W deklaracji ugrupowania pojawia się wprost tradycja chrześcijańsko-demokratyczna.</p><p><a href="https://www.rp.pl/polityka/art37228101-powstala-nowa-sejmowa-partia-jej-czlonkowie-wystartuja-z-list-psl">Losy konserwatystów z <span class="partia ko">PO</span> · Rzeczpospolita</a> &nbsp;·&nbsp; <a href="https://centrumdlapolski.pl/wp-content/uploads/2025/06/Deklaracja-Nasza-Tozsamosc.pdf#page=1">Deklaracja <span class="partia cent">Centrum dla Polski</span></a></p></details>
+<a class="next" href="#w05">Dalej &nbsp; / &nbsp; <span class="partia td">Trzecia Droga</span> ›</a>
+</article>
+<article id="w05">
+<div class="kicker"><span>05 &nbsp; / &nbsp; Odnowiona federacja</span><a href="#top">Spis wydarzeń ↑</a></div>
+<h2><span class="partia td">Trzecia Droga</span></h2>
+<p class="who"><span class="partia psl">PSL</span> · <span class="partia pl2050">Polska 2050</span> · lokalne koła <span class="partia cent">Centrum</span></p>
+<figure><img alt="Trzeci rząd Donalda Tuska, 2023" src="fotografie/tusk-cabinet.jpg"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Third_Government_of_Donald_Tusk.jpg">Trzeci rząd Donalda Tuska, 2023 · KPRM</a> · <a href="https://creativecommons.org/licenses/by/3.0/pl/">CC BY 3.0 PL</a></figcaption></figure>
+<p>Po doświadczeniu z rozgłośniami <span class="partia psl">PSL</span> i <span class="partia pl2050">Polska 2050</span> chcą wrócić do wspólnego startu. Dawni działacze <span class="partia cent">Centrum</span> stawiają jeden warunek. O tym, kogo powiat zgłosi na listę, zdecydują na miejscu członkowie obu partii.</p>
+<h3>Siedmiuset na dziewiętnaścioro</h3>
+<p>Dla przykładu przeprowadzono próbne głosowanie. W powiecie było siedmiuset <span class="partia psl">ludowców</span> i dziewiętnaścioro członków <span class="partia pl2050">Polski 2050</span>. Wszystkie miejsca przypadły <span class="partia psl">PSL</span>. Po podliczeniu głosów wszystkim dziewiętnaściorgu zaoferowano herbatę.</p>
+<p>Prezes powiatowy <span class="partia psl">PSL</span> poprosił, żeby nie zamykać zebrania. Po trzydziestu latach w opozycji do miejscowego układu właśnie się dowiedział, że od pewnego czasu sam nim jest.</p>
+<details class="cause"><summary>Co znów sprowadziło ich do jednego stołu?</summary><p>Po aferze z rozgłośniami delegaci <span class="partia pl2050">Polski 2050</span> bronią w sąsiedniej gminie koła gospodyń bliskiego <span class="partia psl">PSL</span>. Burmistrzem, który je skreślił, jest ich własny kolega. <span class="partia psl">Ludowcy</span> odwdzięczają się, oddając kontrolę nad następnym wysłuchaniem najmniejszemu kołu w powiecie. Jeżeli któraś ze stron osłoni swojego burmistrza, zaproszenia na próbne głosowanie nigdy nie wyjdą z sekretariatu.</p></details>
+<details><summary>Czy mniejszy partner dostanie prawo sprzeciwu?</summary><p>Jeżeli koła <span class="partia psl">PSL</span> zgodzą się, by kandydat na pierwsze miejsce musiał zdobyć większość osobno w obu organizacjach, <span class="partia td">Trzecia Droga</span> wraca ze wspólnymi listami i dwoma klubami. <span class="partia cent">Centrum</span> może przystąpić w tych powiatach, które zatwierdzą jego udział. W razie porażki projektu wiejskie koła <span class="partia pl2050">Polski 2050</span> zwrócą się do samorządowców. My o niczym nie decydujemy.</p></details>
+<details class="history"><summary>Polski precedens i źródła</summary><p><span class="partia psl">PSL</span> i <span class="partia pl2050">Polska 2050</span> uzgodniły wspólną listę spraw oraz program <span class="partia td">Trzeciej Drogi</span>. Późniejsze powstanie klubu <span class="partia cent">Centrum</span> pokazało, że część tego samego środowiska może pójść osobną drogą.</p><p><a href="https://www.psl.pl/12-gwarancji-trzeciej-drogi/">Program <span class="partia td">Trzeciej Drogi</span> · <span class="partia psl">PSL</span></a> &nbsp;·&nbsp; <a href="https://oko.press/rozlam-w-polsce-2050-centrum-hennig-kloski-kontra-centrum-pelczynskiej">Powstanie <span class="partia cent">Centrum</span> · OKO.press</a></p></details>
+<a class="next" href="#w06">Dalej &nbsp; / &nbsp; <span class="partia sam">Samorządna Rzeczpospolita</span> ›</a>
+</article>
+<article id="w06">
+<div class="kicker"><span>06 &nbsp; / &nbsp; Pakt do Senatu</span><a href="#top">Spis wydarzeń ↑</a></div>
+<h2><span class="partia sam">Samorządna Rzeczpospolita</span></h2>
+<p class="who">Samorządowcy z <span class="partia ko">KO</span> · <span class="partia psl">PSL</span> · <span class="partia pl2050">Polska 2050</span> · komitety miejskie</p>
+<figure><img alt="Wejście do Sejmu, 2007" src="fotografie/sejm-wiejska.jpg"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Sejm_rp_front_20070103.jpg">Wejście do Sejmu, 2007 · Piotr Waglowski</a> · <a href="https://creativecommons.org/publicdomain/mark/1.0/">Domena publiczna</a></figcaption></figure>
+<p>Braun ponawia projekt Izby Wspólnot. Trzaskowski zwołuje w Gdańsku zjazd obrońców Senatu. Tym razem do stołu zaproszono również burmistrzów, których kandydatów skreśliliśmy przy poprzednim podziale okręgów.</p>
+<h3>Stu kandydatów przeciw likwidacji Senatu</h3>
+<p>Na mapie zawieszonej za prezydium kraju brakowało Warszawy. Zwróciliśmy na to uwagę organizatorom. Odparli, że cztery stołeczne okręgi zostawili nam do samodzielnego obsadzenia. Bardzo nas to ujęło.</p>
+<p>Wówczas jeden z wójtów zapytał, czy wobec tego zechcemy im zostawić pozostałe dziewięćdziesiąt sześć.</p>
+<details class="cause"><summary>Co przekona wójtów głosujących na <span class="partia pis">PiS</span>?</summary><p>Pierwsza próba odbywa się w dużym mieście. Kandydata Trzaskowskiego pokonuje bezpartyjna lekarka z okolicznych gmin. Prezydent przyjeżdża w sobotę nosić za nią rozkładany stolik do zbierania podpisów. Zdjęcie obiega powiaty. Jeżeli zarząd skreśli lekarkę, to samo zdjęcie zawiśnie na plakatach przeciw <span class="partia ko">KO</span>.</p><a href="10-Stan-klubu.html#f2">Co zrobili nasi w <span class="partia ko">KO</span>? ›</a></details>
+<details><summary>Czy podpiszemy pakt bez prawa do skreśleń?</summary><p>Jeżeli się zgodzimy, razem z nami Senatu bronić będą nawet konserwatywni wójtowie, którzy dotychczas popierali <span class="partia pis">PiS</span>. W zamian uznajemy wyniki miejscowych prawyborów także wtedy, gdy przegrywa je nasz senator. Jeżeli poprawimy choć jedną listę po głosowaniu, ruch wystawi własnego kandydata przeciw nam. Zacznie od Warszawy.</p></details>
+<details class="history"><summary>Polski precedens i źródła</summary><p>Do paktu senackiego w 2023 r. przystąpił również ruch <span class="partia sam">TAK! Dla Polski</span>. W jego własnej historii ważne miejsce zajmują gdańskie obchody 4 czerwca.</p><p><a href="https://samorzad.pap.pl/kategoria/aktualnosci/ruch-samorzadowy-tak-dla-polski-w-tzw-pakcie-senackim">Samorządowcy w pakcie · PAP</a> &nbsp;·&nbsp; <a href="https://ruchtakdlapolski.pl/o-nas/">Historia ruchu <span class="partia sam">TAK! Dla Polski</span></a></p></details>
+<a class="next" href="#w07">Dalej &nbsp; / &nbsp; <span class="partia postep">Partia Postępu</span> ›</a>
+</article>
+<article id="w07">
+<div class="kicker"><span>07 &nbsp; / &nbsp; Kongres założycielski</span><a href="#top">Spis wydarzeń ↑</a></div>
+<h2><span class="partia postep">Partia Postępu</span></h2>
+<p class="who">Progresywiści z <span class="partia ko">KO</span> · część <span class="partia lewica">Nowej Lewicy</span> · działacze <span class="partia cent">Centrum</span></p>
+<p>W zamian za głosy <span class="partia pis">PiS</span> przy budżecie przyjmujemy zasadę, że w sprawach wyznaniowych rząd może działać tylko za jednomyślną zgodą pięciu klubów. Po raz trzeci odkładamy debatę o świeckiej szkole. Teraz jeszcze mamy poprzeć amnestię dla urzędników, którzy odbierali głos niewygodnym stowarzyszeniom.</p>
+<h3>Towarzysze i obywatele</h3>
+<p>Kiedy nasze posłanki przyjechały do Łodzi, w dawnym lokalu <span class="partia sld">SLD</span> trwały dwa zebrania. Na pierwszym starsi koledzy odrzucili projekt założenia partii wspólnie z ludźmi z <span class="partia ko">KO</span>. Pamiętali jeszcze, kto w ich mieście zamykał zakłady. Na drugim działaczki <span class="partia wiosna">Wiosny</span> przyjmowały już od naszych deklaracje członkowskie.</p>
+<p>Oba zebrania połączyła nasza znajoma nauczycielka. Poprosiła o podpisy pod wnioskiem załogi o wykup zamykanego zakładu. Sześcioro naszych podpisało. Dwóch wyszło. Zostawili po sobie otwarte drzwi. Kiedy zabierano się do czytania statutu <span class="partia postep">Partii Postępu</span>, z drugiej sali zaczęto donosić krzesła.</p>
+<details class="cause"><summary>Dlaczego sprawy szkoły nie można już odłożyć?</summary><p>Do Łodzi docierają dwie kopie tego samego pisma. Jedna z archiwum stowarzyszenia nauczycieli, druga z zakładu przeznaczonego do zamknięcia. Obu organizacjom wojewoda odmówił udziału w Kongresie z tej samej przyczyny. Nie miały rekomendacji właściwej organizacji branżowej. Rekomendacje wystawiali odpowiednio kurator i właściciel zakładu. Nasze posłanki po raz pierwszy proszą związkowców o pełnomocnictwo do występowania w ich sprawie.</p><a href="10-Stan-klubu.html#f4">Co zrobili nasi w <span class="partia ko">KO</span>? ›</a></details>
+<details><summary>Kto złoży legitymację <span class="partia ko">KO</span>?</summary><p>Progresywiści wiążą sprawę świeckiej szkoły z prawem załogi do wykupu. Dawni członkowie <span class="partia sld">SLD</span> zobowiązują się, że nie wycofają pierwszego postulatu w rozmowach z <span class="partia psl">PSL</span>. Ludzie <span class="partia cent">Centrum</span> ujawniają, kto kazał skreślać stowarzyszenia, choć pod jednym z pism widnieje nazwisko ich kolegi. Dopiero gdy obie strony dotrzymają słowa, a my przeforsujemy pełną amnestię, część naszych działaczy odejdzie do <span class="partia postep">Partii Postępu</span>. Pozostali spróbują jeszcze zmienić kurs <span class="partia ko">KO</span>. Bez porozumienia w Łodzi powstanie tylko wspólny komitet miejski.</p></details>
+<details class="history"><summary>Polski precedens i źródła</summary><p>W 2006 r. PKW przyjęła zawiadomienie o utworzeniu komitetu <span class="partia lid">Lewica i Demokraci</span>. W 2021 r. <span class="partia sld">SLD</span> i <span class="partia wiosna">Wiosna</span> spotkały się na kongresie zjednoczeniowym. Wariant łączy doświadczenie szerokiego komitetu ze sporem wewnątrz zjednoczonej partii.</p><p><a href="https://www.pkw.gov.pl/wybory-i-referenda/wybory-do-sejmu-i-do-senatu/wybory-uzupelniajace-do-senatu-rp/kadencja-2005-2007/wybory-uzupelniajace-senat-2006-okreg-nr-33/uchwala-panstwowej-komisji-wyborczej-z-dnia-12-grudnia-2006-r-w-sprawie-przyjecia-zawiadomienia-pelnomocnika-wyborczego-o-utworzeniu-koalicyjnego-komitetu-wyborczego-sldsdplpdup-lewica-i">Komitet <span class="partia lid">Lewica i Demokraci</span> · PKW</a> &nbsp;·&nbsp; <a href="https://www.pokolenia.eu/wp-content/uploads/2022/08/BIUL-4-71-Grudzien-2021.pdf#page=9">Kongres z 2021 r. · Pokolenia</a></p></details>
+<a class="next" href="#w08">Dalej &nbsp; / &nbsp; <span class="partia nar">Unia Narodowa</span> ›</a>
+</article>
+<article id="w08">
+<div class="kicker"><span>08 &nbsp; / &nbsp; Rozpad federacji</span><a href="#top">Spis wydarzeń ↑</a></div>
+<h2><span class="partia nar">Unia Narodowa</span></h2>
+<p class="who"><span class="partia rn">Ruch Narodowy</span> · <span class="partia korona">Korona</span> &nbsp; / &nbsp; osobno <span class="partia nn">Nowa Nadzieja</span></p>
+<figure><img alt="Grzegorz Braun, 2024" src="fotografie/grzegorz-braun.jpg"><figcaption><a href="https://multimedia.europarl.europa.eu/en/photo/polish-meps-official-portraits-10th-parliamentary-term_20240624_BRAUN_Grzegorz_PL_004">Grzegorz Braun, 2024 · © Unia Europejska, Parlament Europejski</a> · <a href="https://multimedia.europarl.europa.eu/en/photo/polish-meps-official-portraits-10th-parliamentary-term_20240624_BRAUN_Grzegorz_PL_004">Warunki PE</a></figcaption></figure>
+<p>Braun uznaje wybór delegata, którego katoliccy związkowcy postawili na miejscu nominata wojewody. Bosak widzi w tym szansę na zbudowanie trwałej reprezentacji narodowej poza Sejmem.</p>
+<h3>Bosak prosi o przeliczenie delegatów</h3>
+<p>Wydawało nam się, że o losach <span class="partia konf">Konfederacji</span> przesądzi spór o Europę. Ostatecznie poszło o to, czy właściciel sklepu żelaznego w Siedlcach ma prawo wystąpić z organizacji kupieckiej i w dalszym ciągu prowadzić sklep.</p>
+<p><span class="partia rn">Narodowcy</span> argumentowali, że w takim razie w pierwszej kolejności wystąpią wielkie sieci, a sklepikarz zostanie sam. Mentzen odpowiedział, że jeżeli z izby nie wolno wystąpić, to właśnie sieci postarają się o większość w jej zarządzie. Zakończono obrady. Rano właściciel sklepu otrzymał zaproszenia na dwa różne zjazdy.</p>
+<details class="cause"><summary>Co przekona Bosaka do zerwania z Mentzenem?</summary><p>Na pierwszym wolnym zjeździe katolickich związków kandydat Brauna przegrywa z człowiekiem <span class="partia rn">Ruchu Narodowego</span>. Wojewoda przysyła nowy spis uprawnionych do głosowania. Braun odsyła go przy dziennikarzach i siada w ostatnim rzędzie. Dopóki Bosak nie zobaczy, że były premier gotów jest przegrać także drugie takie głosowanie, nie rozwiąże wspólnego klubu z Mentzenem.</p></details>
+<details><summary>Co Braun musi oddać Bosakowi?</summary><p>W tej wersji z 56 posłów <span class="partia konf">Konfederacji</span> 26 idzie z Bosakiem, a 30 zostaje z Mentzenem. <span class="partia korona">Korona</span> daje wspólnemu klubowi 52 mandaty. Aby utrzymać 78, Braun musi zaakceptować wybór wszystkich delegatów przez zrzeszenia, także gdy te wybiorą jego przeciwników. Jeżeli przywróci choć jednego nominata, Bosak może wznowić rozmowy z ludźmi Mentzena.</p></details>
+<details class="history"><summary>Polski precedens i źródła</summary><p><span class="partia konf">Konfederacja</span> opisuje dwa współtworzące ją nurty. Powstanie oddzielnego koła <span class="partia korona">Korony</span> pokazuje, jak wspólne środowisko może rozdzielić się w parlamencie.</p><p><a href="https://konfederacja.pl/o-konfederacji/">Skład <span class="partia konf">Konfederacji</span> · strona ugrupowania</a> &nbsp;·&nbsp; <a href="https://radio.lublin.pl/2025/06/posel-z-zamojszczyzny-dolaczyl-do-grzegorza-brauna-konfederacja-korony-polskiej-tworzy-kolo-w-sejmie/">Powstanie koła <span class="partia korona">Korony</span> · Radio Lublin</a></p></details>
+<a class="next" href="#w09">Dalej &nbsp; / &nbsp; <span class="partia palac">Blok Prezydencki</span> ›</a>
+</article>
+<article id="w09">
+<div class="kicker"><span>09 &nbsp; / &nbsp; Komitet pod patronatem Pałacu</span><a href="#top">Spis wydarzeń ↑</a></div>
+<h2><span class="partia palac">Blok Prezydencki</span></h2>
+<p class="who">Ludzie Nawrockiego · działacze <span class="partia pis">PiS</span> · bezpartyjni wójtowie</p>
+<p>Po zerwaniu drugiego porozumienia w sprawie Rady Pracy przedstawiciele załóg zgadzają się na osobiste poręczenie Nawrockiego. Kilka tygodni później pierwsi kandydaci drukują na plakatach jego list do stoczniowców.</p>
+<h3>Podpis prezydenta</h3>
+<p>Początkowo Pałac sumiennie prostował każdą wiadomość o powstaniu stronnictwa prezydenckiego. Zajęło mu to prawie dwa miesiące. W tym czasie wybrano już władze w jedenastu województwach.</p>
+<p>Podczas pierwszego zjazdu na mównicę weszła kobieta z drugiej zmiany. Poprosiła prezydenta, żeby wyjaśnił, czy słowo dane jej w Gdańsku obowiązuje również kandydata, który właśnie zapowiedział zamknięcie jej zakładu. Nawrocki poprosił, żeby oboje zostali po zebraniu. Nie zgodziła się. Poręczenia też udzielił przy ludziach.</p>
+<details class="cause"><summary>Skąd prezydent weźmie ludzi w powiatach?</summary><p>Pełnomocnikom Nawrockiego dwukrotnie udało się zebrać przy jednym stole dyrekcje i załogi. Po odmowie naszych negocjatorów to właśnie do nich trafiają następne prośby o pomoc. W jednym powiecie biuro od pół roku utrzymuje się ze składek ludzi, którzy do niego przychodzą. W drugim wszystko organizuje starosta <span class="partia pis">PiS</span>. Pierwsze może wystawić kandydata przeciw staroście. Drugie po jego odmowie przestaje odbierać telefony.</p><a href="10-Stan-klubu.html#f3">Co zrobili nasi w <span class="partia ko">KO</span>? ›</a></details>
+<details><summary>Czyje słowo wiąże kandydatów?</summary><p>Jeżeli prezydent publicznie cofnie poparcie kandydatowi, <span class="partia palac">Blok Prezydencki</span> staje się realnym konkurentem <span class="partia pis">PiS</span> w powiatach. Zarazem każdy kolejny spór pracowniczy ląduje na jego biurku. Jeśli odmówi, działacze muszą przyjąć własny program albo wrócić do dawnych klubów. Stoczniowcy są gotowi rozmawiać z nami po raz ostatni.</p></details>
+<details class="history"><summary>Polski precedens i źródła</summary><p>Jednym z polskich precedensów budowania komitetu wokół urzędującego prezydenta był <span class="partia palac">BBWR</span> Lecha Wałęsy w 1993 r. Scena z Nawrockim jest fikcją.</p><p><a href="https://www.rp.pl/polityka/art43182361-powstanie-partia-karola-nawrockiego-chca-tego-wyborcy-opozycji">Polskie inicjatywy prezydenckie · Rzeczpospolita</a></p></details>
+<a class="next" href="#w10">Dalej &nbsp; / &nbsp; <span class="partia obyw">Ruch Obywatelski</span> ›</a>
+</article>
+<article id="w10">
+<div class="kicker"><span>10 &nbsp; / &nbsp; Przemiana partii gracza</span><a href="#top">Spis wydarzeń ↑</a></div>
+<h2><span class="partia obyw">Ruch Obywatelski</span></h2>
+<p class="who"><span class="partia ko">KO</span> · komitety obrony wyborów · samorządowcy</p>
+<figure><img alt="Donald Tusk, 2025" src="fotografie/tusk.jpg"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Donald_Tusk_2025.jpg">Donald Tusk, 2025 · Gov.pl</a> · <a href="https://creativecommons.org/licenses/by/3.0/pl/">CC BY 3.0 PL</a></figcaption></figure>
+<p>Po porażce w sprawie wyborów koła podwarszawskie odbierają zarządowi prawo poprawiania list. Samorządowcy zgłaszają wniosek o rozszerzenie prawyborów na całą Polskę. Liberałowie zgodzą się, jeżeli każdy członek partii będzie mógł kandydować bez zgody miejscowego zarządu.</p>
+<h3>Donald Tusk prosi o kartę do głosowania</h3>
+<p>Od rana na galerii siedzieli ludzie, którzy przez ostatnie dwie kampanie pilnowali nam urn. Delegatka z Siedlec zaproponowała dopuszczenie ich do głosu. Przyjęliśmy wniosek przez aklamację. Wtedy okazało się, że miała na myśli także głosowanie.</p>
+<p>Pierwsza zaprotestowała przewodnicząca koła spod Warszawy. Wyliczyła, ile lat płaci składki, od ilu lat wynajmuje lokal na własne nazwisko i ile razy tłumaczyła się za nas przed sąsiadami. Następnie zapytała siedzących na galerii, kto z nich gotów jest od jutra wziąć połowę dyżurów w biurze. Las rąk.</p>
+<details class="cause"><summary>Dlaczego członkowie kół oddadzą część swoich praw?</summary><p>W jednym kole prowadzono próbnie przez pół roku dwie księgi dyżurów. Po lewej zapisali się członkowie partii. Po prawej ludzie z komitetu pilnującego urn. Kiedy skarbniczka zachorowała, przez siedem tygodni wszystkie dyżury po obu stronach wypełniała jedna kobieta. Nie miała prawa głosować nad wyborem skarbniczki. Na zjeździe o zmianę statutu wniosła sama skarbniczka.</p><a href="10-Stan-klubu.html#f1">Co zrobili nasi w <span class="partia ko">KO</span>? ›</a></details>
+<details><summary>Kto odtąd wybiera kandydatów <span class="partia ko">KO</span>?</summary><p>Przyjmujemy imienne deklaracje stałych obowiązków. Komitety dostają prawa kół, a <span class="partia ko">KO</span> przekształca się w <span class="partia obyw">Ruch Obywatelski</span>. Zachowujemy klub i przywódcę. Przy układaniu następnej listy po raz pierwszy nie możemy obiecać miejsca nawet Donaldowi. Jeżeli odmówimy, komitety mogą zasilić samorządowców. W obu wariantach Donald wraca wieczorem na to samo zebranie. Obiecał wziąć dyżur.</p></details>
+<details class="history"><summary>Polski precedens i źródła</summary><p>W 2020 r. Rafał Trzaskowski zainaugurował ruch „Wspólna Polska”. Fikcyjna scena stawia pytanie, kiedy taki ruch mógłby przejąć odpowiedzialność za istniejącą partię.</p><p><a href="https://www.rp.pl/polityka/art8789321-rafal-trzaskowski-wystartowal-z-ruchem-wspolna-polska">Inauguracja ruchu · Rzeczpospolita</a></p></details>
+<a class="next" href="#top">Wróć do spisu ↑</a>
+</article>
+<a class="next" href="10-Stan-klubu.html">W klubie <span class="partia ko">KO</span> &nbsp; / &nbsp; Granice lojalności ›</a>
+<section class="notes" id="uwagi"><h3>Co może się zdarzyć w jednej kampanii?</h3>
+<p>To dziesięć fikcyjnych wariantów. Dla każdej sceny punktem wyjścia jest ten sam podział 460 mandatów z <a href="07-Dwa-czwarte-czerwca.html#s9">głosowania 4 czerwca</a>. Składy klubów w 2027 roku są założeniem scenariusza. Datowane zdjęcia oraz opisy pod hasłem „Polski precedens i źródła” dotyczą rzeczywistych wydarzeń.</p>
+<p>Warianty 01 i 04 dotyczą tych samych trzynastu posłów <span class="partia pis">PiS</span>. Wariant 03 wymaga utrzymania się klubu z wariantu 02. Kandydatów do Senatu z wariantów 03 i 06 trzeba uzgodnić osobno w każdym wspólnym okręgu. Przed wyborami samo zawarcie paktu nie zmienia składu Sejmu.</p>
+<p>O tym, czyje poręczenie wystarczy do zawarcia umowy, decydują doświadczenia z <a href="08-Ostatnie-cztery-glosy.html">poprzednich rokowań</a>. Przywódcy pozostałych partii mogą dogadać się bez nas.</p></section>
+</main></div><footer><span><span class="partia ko">Koalicja Obywatelska</span> &nbsp; / &nbsp; Sceny robocze 09</span><a href="#top">Początek ↑</a></footer></body></html>

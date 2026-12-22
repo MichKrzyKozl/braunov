@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Braunov · Partie i porozumienia</title>
+<style>
+@font-face{font-family:Minion;src:local("Minion Pro"),local("MinionPro-Regular")}
+*{box-sizing:border-box}
+:root{color-scheme:dark;--gold:#ffce89;--line:#877960}
+body{margin:0 auto;padding:26px 30px 42px;max-width:1220px;background:#0e1627;color:#faf1df;font:19px/1.32 Minion,"Minion Pro",Georgia,serif}
+header{margin-bottom:20px;border-bottom:1px solid var(--line);padding-bottom:17px}
+nav,.line{display:flex;align-items:baseline;justify-content:space-between;gap:6px 12px;flex-wrap:wrap;font:13px/1.35 "Segoe UI",sans-serif}
+nav span,.line>span{text-transform:uppercase;letter-spacing:.09em;font-size:12px;font-weight:600}
+nav span{color:var(--gold)}
+a{color:var(--gold);text-decoration:none}
+a:hover,a:focus-visible{text-decoration:underline;text-underline-offset:3px}
+h1,h2{font-weight:500;line-height:1.12;margin:9px 0 0}
+h1{font-size:clamp(34px,4.2vw,52px)}
+h2{font-size:clamp(26px,2.4vw,32px)}
+main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+article{break-inside:avoid;padding:17px 22px 19px;background:#13233d;border:1px solid #37465f;border-top-color:var(--line);scroll-margin-top:14px}
+article:target{outline:2px solid var(--gold)}
+.line{color:#c1cada}
+ul{margin:12px 0 0;padding-left:1.03em}
+li{padding-left:3px}
+.choice{font:600 13px "Segoe UI",sans-serif;white-space:nowrap;margin-right:.22em}
+li+li{margin-top:7px}
+li::marker{color:var(--gold);font-size:.84em}
+@media(max-width:850px){main{grid-template-columns:1fr}body{max-width:690px;padding:20px 14px}article{padding:16px}nav{gap:9px}body{font-size:18px}}
+@media print{body{font-size:11pt;padding:0}main{display:block}article{margin:0 0 10pt;padding:10pt}*{color:black!important;background:white!important}h2{font-size:16pt}h1{font-size:23pt}li::marker{color:black}}
+article p{margin:10px 0}section{margin:22px 0;padding:16px;background:#13233d}</style>
+<style id="barwy">
+.partia{font-weight:600;letter-spacing:normal}
+.partia.pis{color:#58a7ff}
+.partia.ko{color:#ff9348}
+.partia.psl{color:#66d574}
+.partia.pl2050{color:#ffe354}
+.partia.lewica{color:#ff656f}
+.partia.sld{color:#ff5355}
+.partia.wiosna{color:#fa89be}
+.partia.razem{color:#ed83cf}
+.partia.korona{color:#efb641}
+.partia.konf{color:#939fff}
+.partia.rn{color:#92c4b5}
+.partia.nn{color:#49d6e5}
+.partia.solid{color:#ff827b}
+.partia.rp{color:#5ad6bd}
+.partia.cent{color:#b9da7a}
+.partia.td{color:#c7e450}
+.partia.sam{color:#66e3c7}
+.partia.gd{color:#ffb796}
+.partia.praca{color:#e99dfb}
+.partia.chd{color:#9bdeae}
+.partia.lid{color:#ff889a}
+.partia.postep{color:#ff83b0}
+.partia.nar{color:#e3ce88}
+.partia.palac{color:#a6bef8}
+.partia.obyw{color:#ffa673}
+.partia.zl{color:#fa698e}
+.partia.wd{color:#67d9ff}
+</style>
+<style>.booknav{display:flex;flex-wrap:wrap;gap:8px 18px;font:14px/1.45 "Segoe UI",sans-serif;max-width:1164px;margin:0 auto 18px;padding:12px 0;border-bottom:1px solid #877960}.booknav a{color:#ddd9cc;text-decoration:none}.booknav a:first-child,.booknav a[aria-current]{color:#ffce89;font-weight:bold}.booknav a:hover{text-decoration:underline}@media(max-width:1200px){.booknav{padding:12px}}</style></head>
+<body><div class="booknav"><a href="00-START.html">Braunov</a><a href="01-Scenariusz.html">Scenariusz</a><a href="02-Kampania.html">Kalendarz</a><a aria-current="page" href="03-Partie.html">Partie</a><a href="09-Drogi-partii.html">Drogi partii</a><a href="04-Mechaniki.html">Mechaniki</a><a href="05-Osiagniecia.html">Osiągnięcia</a><a href="06-Epilogi.html">Epilogi</a><a href="07-Wielkie-sceny.html">Wielkie sceny</a><a href="08-Sejm.html">Sejm</a></div>
+<header>
+<nav><span>Braunov　/　8 klubów · 12 przemian</span><a href="02-Kampania.html">← Plan wydarzeń</a><a href="02-Kampania.html#proba">Porównaj decyzje ↗</a></nav>
+<h1>Partie i porozumienia</h1>
+<p><a href="09-Drogi-partii.html">Zmiany władz i rozłamy · pięć schematów →</a></p></header>
+<p>Fikcyjny Sejm po wyborach 2027 · 460 mandatów. Pięć klubów dotychczasowej większości ma 218 miejsc. <a href="#nowe">Przejdź do warunków przemian ↓</a></p><main><article><div class="line"><span>145 mandatów</span><a href="02-Kampania.html#K04">K04 ↗</a></div><h2><span class="partia ko">Koalicja Obywatelska</span></h2><p>Broni wolnych wyborów i samorządności. Utrzymanie wiarygodności wobec powiatów może nas kosztować okazję do szybkiego powrotu do władzy.</p><p><a href="#w01"><span class="partia gd">Porozumienie Gdańskie</span></a> · <a href="#w04"><span class="partia chd">Chrześcijańska Demokracja</span></a> · <a href="#w07"><span class="partia postep">Partia Postępu</span></a> · <a href="#w10"><span class="partia obyw">Ruch Obywatelski</span></a> · <a href="#w11"><span class="partia zl">Zjednoczona Lewica</span></a></p></article><article><div class="line"><span>134 mandatów</span><a href="02-Kampania.html#K06">K06 ↗</a></div><h2><span class="partia pis">Prawo i Sprawiedliwość</span></h2><p>Prezes broni jedności prawicy. 111 posłów popiera gabinet, a 23 się wstrzymuje. Pracownicy przemysłu i obrońcy silnego państwa inaczej oceniają cenę porozumienia z Braunem.</p><p><a href="#w01"><span class="partia gd">Porozumienie Gdańskie</span></a> · <a href="#w02"><span class="partia rp">Rozwój Plus</span></a> · <a href="#w04"><span class="partia chd">Chrześcijańska Demokracja</span></a> · <a href="#w09"><span class="partia palac">Blok Prezydencki</span></a></p></article><article><div class="line"><span>56 mandatów</span><a href="02-Kampania.html#P11">P11 ↗</a></div><h2><span class="partia konf">Konfederacja</span></h2><p><span class="partia rn">Narodowcy</span> Bosaka chcą reprezentacji zawodów. <span class="partia nn">Nowa Nadzieja</span> Mentzena broni prawa przedsiębiorcy do pozostania poza izbą. Spór dzieli klub na 26 i 30 osób.</p><p><a href="#w08"><span class="partia nar">Unia Narodowa</span></a></p></article><article><div class="line"><span>52 mandatów</span><a href="02-Kampania.html#M01">M01 ↗</a></div><h2><span class="partia korona">Konfederacja Korony Polskiej</span></h2><p>Braun chce oprzeć państwo na rodzinach, parafiach i zawodach. Problem zaczyna się, kiedy wspólnoty wybierają jego przeciwników.</p><p><a href="#w08"><span class="partia nar">Unia Narodowa</span></a></p></article><article><div class="line"><span>25 mandatów</span><a href="02-Kampania.html#P08">P08 ↗</a></div><h2><span class="partia lewica">Nowa Lewica</span></h2><p>Dawne <span class="partia sld">SLD</span> i <span class="partia wiosna">Wiosna</span> bronią świeckiej szkoły i równego dostępu do instytucji. Ceną zjednoczenia z <span class="partia razem">Razem</span> jest oddanie części nominacji załogom.</p><p><a href="#w07"><span class="partia postep">Partia Postępu</span></a> · <a href="#w11"><span class="partia zl">Zjednoczona Lewica</span></a></p></article><article><div class="line"><span>20 mandatów</span><a href="02-Kampania.html#K05">K05 ↗</a></div><h2><span class="partia psl">Polskie Stronnictwo Ludowe</span></h2><p>Samodzielność gmin ma chronić wieś przed centrum. Czy <span class="partia psl">ludowcy</span> wystąpią przeciw własnemu wójtowi, gdy zamknie lokal swoim krytykom?</p><p><a href="#w04"><span class="partia chd">Chrześcijańska Demokracja</span></a> · <a href="#w05"><span class="partia td">Trzecia Droga</span></a></p></article><article><div class="line"><span>14 mandatów</span><a href="02-Kampania.html#W01">W01 ↗</a></div><h2><span class="partia pl2050">Polska 2050</span></h2><p>Wolontariusze oczekują, że upoważnienia ich kół przetrwają negocjacje posłów. <span class="partia ko">KO</span> może tę zasadę uznać albo pozyskać ludzi kosztem organizacji.</p><p><a href="#w05"><span class="partia td">Trzecia Droga</span></a> · <a href="#w06"><span class="partia sam">Samorządna Rzeczpospolita</span></a> · <a href="#w12"><span class="partia wd">Wolni Demokraci</span></a></p></article><article><div class="line"><span>14 mandatów</span><a href="02-Kampania.html#L03">L03 ↗</a></div><h2><span class="partia razem">Razem</span></h2><p>Walczy o mandat także dla zatrudnionych przez podwykonawcę. Współpraca z kolejarzami może doprowadzić do porozumienia z częścią dawnego <span class="partia pis">PiS</span>.</p><p><a href="#w01"><span class="partia gd">Porozumienie Gdańskie</span></a> · <a href="#w03"><span class="partia praca">Polska Pracująca</span></a> · <a href="#w11"><span class="partia zl">Zjednoczona Lewica</span></a></p></article></main><section><h2>Pozostałe środowiska</h2><p><span class="partia cent">Centrum dla Polski</span> uczestniczy w rokowaniach łódzkich. <span class="partia rn">Ruch Narodowy</span> i <span class="partia nn">Nowa Nadzieja</span> rozpoczynają grę w <span class="partia konf">Konfederacji</span>. Dawne <span class="partia sld">SLD</span> i <span class="partia wiosna">Wiosna</span> działają w <span class="partia lewica">Nowej Lewicy</span>. Nie dodajemy im osobnych mandatów.</p><p><a href="04-Mechaniki.html#klub">Frakcje KO</a> · <a href="08-Sejm.html">Trzy alternatywne Sejmy</a></p></section><h2 id="nowe">Dwanaście możliwych przemian</h2><p>Każdy wpis określa formę współpracy. Pakt senacki i wspólna lista nie zmieniają liczebności obecnych klubów.</p><main>
+<article id="w01">
+<div class="line"><span>01　/　Pakt trzech klubów</span><a href="02-Kampania.html#L11" title="Przejdź do wydarzenia L11">VII 2028 · L11 ↗</a></div>
+<h2><span class="partia gd">Porozumienie Gdańskie</span></h2>
+<ul>
+<li>Załogi powtarzają głosowanie z udziałem nocnej zmiany i pracowników podwykonawców.</li>
+<li><a class="choice" href="02-Kampania.html#K07" title="Przejdź do decyzji gracza">KO · K07 ↗</a> <span class="partia ko">KO</span> gwarantuje swobodny wybór delegatów także po Kongresie i dotrzymuje umowy z załogami.</li>
+<li><a class="choice" href="02-Kampania.html#K11" title="Przejdź do decyzji gracza">KO · K11 ↗</a> Sygnatariusze zgadzają się odroczyć głosowanie o 14 dni na wniosek Rady Pracy.</li>
+<li>Załogi zatwierdzają porozumienie. W opozycji delegaci potrzebują jawnego upoważnienia.</li>
+<li>Podpisy składają posłowie <span class="partia ko">KO</span>, <span class="partia pis">PiS</span> i <span class="partia razem">Razem</span>. W pierwotnej kadencji odpowiednio 9, 13 i 14 osób.</li>
+</ul>
+</article>
+
+<article id="w02">
+<div class="line"><span>02　/　Rozłam w <span class="partia pis">PiS</span></span><a href="02-Kampania.html#L14" title="Przejdź do wydarzenia L14">VIII 2028 · L14 ↗</a></div>
+<h2><span class="partia rp">Rozwój Plus</span></h2>
+<ul>
+<li><a class="choice" href="02-Kampania.html#L13" title="Przejdź do decyzji gracza">KO · L13 ↗</a> <span class="partia ko">KO</span> odkłada restrukturyzację i popiera fundusz Morawieckiego, zapewniając mu brakujące głosy.</li>
+<li>Kaczyński odmawia obrony funduszu ratunkowego dla przemysłu.</li>
+<li>Grupa Morawieckiego opuszcza klub <span class="partia pis">PiS</span>. W pierwotnej kadencji odchodzi 24 posłów.</li>
+<li>Załoga huty popiera samodzielny start grupy i powierza jej swój sztandar.</li>
+</ul>
+</article>
+
+<article id="w03">
+<div class="line"><span>03　/　Pakt senacki</span><a href="02-Kampania.html#P15" title="Przejdź do wydarzenia P15">Wiosna 2029 · P15 ↗</a></div>
+<h2><span class="partia praca">Polska Pracująca</span></h2>
+<ul>
+<li>Powstaje <span class="partia rp">Rozwój Plus</span> z poparciem załogi huty.</li>
+<li><a class="choice" href="02-Kampania.html#P01" title="Przejdź do decyzji gracza">KO · P01 ↗</a> Radni <span class="partia ko">KO</span> poręczają stałe połączenie kolejowe zamiast przewozu tylko dla szpitala.</li>
+<li>Poseł <span class="partia rp">Rozwoju Plus</span> popiera gwarancję nocnego połączenia. Pociąg wraca na trasę.</li>
+<li>Ministerstwo zatwierdza rozkład i zobowiązuje się uzgadniać zmiany z załogą.</li>
+<li>Kolejarze, lokalne <span class="partia razem">Razem</span> i <span class="partia rp">Rozwój Plus</span> uzgadniają po jednym kandydacie w trzech okręgach senackich.</li>
+</ul>
+</article>
+
+<article id="w04">
+<div class="line"><span>04　/　Nowy klub</span><a href="02-Kampania.html#P06" title="Przejdź do wydarzenia P06">XI 2028 · P06 ↗</a></div>
+<h2><span class="partia chd">Chrześcijańska Demokracja</span></h2>
+<ul>
+<li><a class="choice" href="02-Kampania.html#K11" title="Przejdź do decyzji gracza">KO · K11 ↗</a> <a class="choice" href="02-Kampania.html#L07" title="Przejdź do decyzji gracza">KO · L07 ↗</a> <a class="choice" href="02-Kampania.html#L13" title="Przejdź do decyzji gracza">KO · L13 ↗</a> <span class="partia ko">KO</span> łamie wcześniejszą gwarancję dla załóg. Trzynastu posłów <span class="partia pis">PiS</span> przestaje być nią związanych.</li>
+<li><a class="choice" href="02-Kampania.html#P03" title="Przejdź do decyzji gracza">KO · P03 ↗</a> <a class="choice" href="02-Kampania.html#N02" title="Przejdź do decyzji gracza">KO · N02 ↗</a> <span class="partia ko">KO</span> dwukrotnie odmawia konserwatystom mediacji i nie przywraca im mandatu. Pięcioro odchodzi z klubu.</li>
+<li>Założyciele bronią prawa świeckiej delegatki do udziału w obradach i znoszą wymóg wyznania.</li>
+<li><span class="partia psl">PSL</span> udostępnia lokalne struktury w zamian za gwarancję samodzielności gmin.</li>
+</ul>
+</article>
+
+<article id="w05">
+<div class="line"><span>05　/　Wspólne listy</span><a href="02-Kampania.html#P12" title="Przejdź do wydarzenia P12">III 2029 · P12 ↗</a></div>
+<h2><span class="partia td">Trzecia Droga</span></h2>
+<ul>
+<li><a class="choice" href="02-Kampania.html#W01">KO · W01 ↗</a> <span class="partia ko">KO</span> respektuje prawo kół do wskazania kandydatów zamiast podpisywać imienne umowy.</li>
+<li><a class="choice" href="02-Kampania.html#L04" title="Przejdź do decyzji gracza">KO · L04 ↗</a> <span class="partia ko">KO</span> oddaje swój czas antenowy na wspólny dyżur <span class="partia psl">PSL</span> i <span class="partia pl2050">Polski 2050</span>. Obie partie podpisują gwarancję emisji.</li>
+<li><span class="partia pl2050">Polska 2050</span> broni koła gospodyń związanego z <span class="partia psl">PSL</span>.</li>
+<li><span class="partia psl">PSL</span> zapewnia stowarzyszeniu kontrolującemu wydatki gminy dostęp do lokalu mimo sprzeciwu własnego wójta.</li>
+<li>Obie partie wymagają osobnej większości w każdej organizacji dla kandydatów na pierwsze miejsca.</li>
+<li>Oba zjazdy zatwierdzają wspólne listy w oddzielnych głosowaniach.</li>
+</ul>
+</article>
+
+<article id="w06">
+<div class="line"><span>06　/　Sieć komitetów</span><a href="02-Kampania.html#P14" title="Przejdź do wydarzenia P14">IV 2029 · P14 ↗</a></div>
+<h2><span class="partia sam">Samorządna Rzeczpospolita</span></h2>
+<ul>
+<li>Lekarka wygrywa lokalne prawybory do Senatu z kandydatem Trzaskowskiego.</li>
+<li><a class="choice" href="02-Kampania.html#P13" title="Przejdź do decyzji gracza">KO · P13 ↗</a> Po decyzji <span class="partia ko">KO</span> lekarka zachowuje własny sztab. Startuje z poparciem <span class="partia ko">KO</span> albo przeciw kandydatowi centrali.</li>
+<li>Samorządowcy uznają wynik bez prawa do zmiany kandydata przez centralę.</li>
+<li>Do komitetów miejskich dołączają konserwatywni wójtowie.</li>
+<li>Uczestnicy zapewniają finansowanie wspólnego biura.</li>
+</ul>
+</article>
+
+<article id="w07">
+<div class="line"><span>07　/　Nowa partia</span><a href="02-Kampania.html#P09" title="Przejdź do wydarzenia P09">I 2029 · P09 ↗</a></div>
+<h2><span class="partia postep">Partia Postępu</span></h2>
+<ul>
+<li><span class="partia zl">Zjednoczona Lewica</span> nie powstaje. <span class="partia lewica">Nowa Lewica</span> pozostaje samodzielna przed kongresem w Łodzi.</li>
+<li><a class="choice" href="02-Kampania.html#P05" title="Przejdź do decyzji gracza">KO · P05 ↗</a> <a class="choice" href="02-Kampania.html#N02" title="Przejdź do decyzji gracza">KO · N02 ↗</a> <span class="partia ko">KO</span> popiera pełną amnestię i ponownie odkłada wysłuchania osób wykluczonych.</li>
+<li>Dawne <span class="partia sld">SLD</span> broni świeckości szkoły w negocjacjach z <span class="partia psl">PSL</span>.</li>
+<li><span class="partia wiosna">Wiosna</span> i progresywiści z <span class="partia ko">KO</span> popierają prawo załogi do wykupu zakładu.</li>
+<li><span class="partia cent">Centrum</span> ujawnia autorów odmów, w tym własnego działacza.</li>
+<li>Partnerzy podpisują wszystkie trzy poprawki w Łodzi i uzyskują upoważnienia swoich kół na kongres.</li>
+</ul>
+</article>
+
+<article id="w08">
+<div class="line"><span>08　/　Połączenie ugrupowań</span><a href="02-Kampania.html#P11" title="Przejdź do wydarzenia P11">II 2029 · P11 ↗</a></div>
+<h2><span class="partia nar">Unia Narodowa</span></h2>
+<ul>
+<li><a class="choice" href="02-Kampania.html#M01" title="Przejdź do decyzji gracza">KO · M01 ↗</a> Prawnicy <span class="partia ko">KO</span> składają odwołanie w imieniu delegata z Siedlec. Bosak otrzymuje kopię rozstrzygnięcia.</li>
+<li>Braun uznaje wybór cechu w Siedlcach, a następnie drugą przegraną własnego kandydata.</li>
+<li><span class="partia korona">Korona</span> zgadza się na wybór wszystkich delegatów przez zrzeszenia.</li>
+<li>Mentzen odrzuca obowiązkowe członkostwo w izbach gospodarczych.</li>
+<li><span class="partia rn">Narodowcy</span> Bosaka opuszczają wspólny klub z Mentzenem i przyjmują z <span class="partia korona">Koroną</span> wspólny statut.</li>
+</ul>
+</article>
+
+<article id="w09">
+<div class="line"><span>09　/　Zaplecze wyborcze</span><a href="02-Kampania.html#P22" title="Przejdź do wydarzenia P22">I 2030 · P22 ↗</a></div>
+<h2><span class="partia palac">Blok Prezydencki</span></h2>
+<ul>
+<li>Pałac doprowadza do wykonania ugody pracowniczej. Załoga otrzymuje wypłaty lub wraca nocny kurs.</li>
+<li><a class="choice" href="02-Kampania.html#P21" title="Przejdź do decyzji gracza">KO · P21 ↗</a> Radni <span class="partia ko">KO</span> popierają mediację Nawrockiego w sprawie radia. Rozgłośnia nadaje audycję przeciwników prezydenta.</li>
+<li>Działacze powiatowi samodzielnie finansują biuro.</li>
+<li>Nawrocki publicznie cofa poparcie kandydatowi, który złamał obietnicę daną robotnikom.</li>
+</ul>
+</article>
+
+<article id="w10">
+<div class="line"><span>10　/　Przekształcenie <span class="partia ko">KO</span></span><a href="02-Kampania.html#P19" title="Przejdź do wydarzenia P19">IX 2029 · P19 ↗</a></div>
+<h2><span class="partia obyw">Ruch Obywatelski</span></h2>
+<ul>
+<li>Po wyborach samorządowych <span class="partia ko">KO</span> nie współrządzi w co najmniej dwóch z trzech miejsc objętych kampanią.</li>
+<li><a class="choice" href="02-Kampania.html#P17" title="Przejdź do decyzji gracza">KO · P17 ↗</a> <span class="partia ko">KO</span> poddaje zasady nominacji pod wiążące głosowanie delegatów.</li>
+<li>Komitety dokumentują dyżury i przejmują stałe obowiązki w biurach.</li>
+<li>Zjazd przyznaje komitetom prawa kół, w tym głos dla działaczy bez legitymacji.</li>
+<li><span class="partia ko">KO</span> przyjmuje statut z otwartymi prawyborami bez prawa centrali do poprawiania list.</li>
+</ul>
+</article>
+
+<article id="w11">
+<div class="line"><span>11　/　Zjednoczenie partii</span><a href="02-Kampania.html#J03" title="Przejdź do wydarzenia J03">I 2029 · J03 ↗</a></div>
+<h2><span class="partia zl">Zjednoczona Lewica</span></h2>
+<ul>
+<li><a class="choice" href="02-Kampania.html#K07" title="Przejdź do decyzji gracza">KO · K07 ↗</a> <span class="partia ko">KO</span> gwarantuje swobodny wybór delegatów także po Kongresie. Nocna zmiana zdobywa mandat.</li>
+<li><a class="choice" href="02-Kampania.html#L13" title="Przejdź do decyzji gracza">KO · L13 ↗</a> <span class="partia ko">KO</span> forsuje natychmiastową restrukturyzację. Delegatka łączy hutników i górników we wspólnym proteście.</li>
+<li><span class="partia lewica">Nowa Lewica</span> przekazuje załogom prawo nominacji w okręgach przemysłowych. <span class="partia razem">Razem</span> godzi się na udział w rządzie pod warunkiem współdecydowania pracowników.</li>
+<li>Obie partie przyjmują jeden statut. <span class="partia postep">Partia Postępu</span> nie powstaje.</li>
+<li><a class="choice" href="02-Kampania.html#P05" title="Przejdź do decyzji gracza">KO · P05 ↗</a> <a class="choice" href="02-Kampania.html#N02" title="Przejdź do decyzji gracza">KO · N02 ↗</a> Opcjonalnie dołączają progresywiści z <span class="partia ko">KO</span>, tylko po pełnej amnestii i ponownym odłożeniu wysłuchań.</li>
+</ul>
+</article>
+
+<article id="w12">
+<div class="line"><span>12　/　Następcy części <span class="partia pl2050">Polski 2050</span></span><a href="02-Kampania.html#W03" title="Przejdź do wydarzenia W03">IV 2029 · W03 ↗</a></div>
+<h2><span class="partia wd">Wolni Demokraci</span></h2>
+<ul>
+<li><a class="choice" href="02-Kampania.html#M01" title="Przejdź do decyzji gracza">KO · M01 ↗</a> <span class="partia ko">KO</span> składa odwołanie w sprawie delegata z Siedlec. Powstaje <span class="partia nar">Unia Narodowa</span>, która żąda obowiązkowych izb gospodarczych.</li>
+<li><a class="choice" href="02-Kampania.html#W01" title="Przejdź do decyzji gracza">KO · W01 ↗</a> <span class="partia ko">KO</span> podpisuje umowy z kandydatami poza strukturami kół. <span class="partia pl2050">Polska 2050</span> się rozpada, a <span class="partia td">Trzecia Droga</span> nie powstaje.</li>
+<li>Miejscy wolontariusze i przedsiębiorcy łączą poradnie. Przyjmują program dobrowolności zrzeszeń, praw obywatelskich i świeckiego państwa.</li>
+<li><a class="choice" href="02-Kampania.html#L04" title="Przejdź do decyzji gracza">KO · L04 ↗</a> Po wspólnym dyżurze koła gminne trafiają do <span class="partia psl">PSL</span>. Bez dyżuru szukają miejsca u samorządowców. Żaden wariant nie blokuje powstania partii.</li>
+</ul>
+</article>
+</main>
+</body>
+</html>

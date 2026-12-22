@@ -2,7 +2,15 @@
 
 ## Kierunek wskazany przez użytkownika
 
-- Perspektywa KO zastąpiła wersję z Nową Lewicą. Tekst po polsku. Wcześniejsza prośba o angielski jest nieaktualna.
+- Gramy o wynik walki o demokrację. Spory w KO zmieniają zdolność do prowadzenia tej walki. Powyborczą wizję kraju zostawiamy epilogom.
+- Od redakcji II wspólną osią są M02, P16, P21, P26 i F01. Po utracie urzędu Braun działa przez organizacje. W P21 zachowaj trzy istniejące możliwości i sprawdzenie P22. Nie twórz dodatkowej tury ani nowej waluty.
+
+- **Dynamiczne partie.** Na zjeździe, po wyborach lub po złamaniu umowy sprawdź, kto reprezentuje partię, jaki program zwyciężył i do czego delegaci upoważnili negocjatora. Zmiana lidera i programu może zajść pod tą samą nazwą. Zwycięzca może stracić wpływy przy następnej próbie. Każda istotna przemiana musi zmienić przynajmniej jedną późniejszą możliwość. Dla małych ugrupowań wystarczy pojedynczy spór o mandat. [Próba ośmiu klubów](16-Drogi-partii.html).
+
+- **Zero losowości w całej grze.** Ten sam stan początkowy i te same decyzje muszą zawsze dać te same wydarzenia, reakcje, wyniki wyborów, rozłamy i osiągnięcia. Remisy rozstrzygamy jawną zasadą właściwą dla sceny. Brakujący warunek to luka w planie, nigdy pretekst do losowania.
+- **KO zmienia inne partie także pośrednio.** Przy każdej przemianie wskaż wcześniejszą decyzję gracza, reakcję innego środowiska i późniejszą cenę. Zapisz też, co stałoby się po innej decyzji. Przykład z Siedlec pokazuje, jak obrona praw przeciwnika daje mu precedens potrzebny do zjednoczenia. Nie dokładamy osobnego przycisku tworzącego cudzą partię. Własne przekonania i zobowiązania innych partii przesądzają, jak wykorzystają sytuację.
+
+- Gracz prowadzi KO. Pisz po polsku.
 - Władzę przejmuje Braun. Stawką są losy demokracji. Realizm jest umowny. Ustawa sektorowa może objaśniać czyjś wybór, ale nie powinna napędzać całego scenariusza.
 - Najpierw tło, pierwsze decyzje nowego rządu, samodzielne reakcje prezydenta, innych partii i ich zaplecza. Stopniowo poznajemy własny obóz. Otwarta walka z rządem przychodzi później.
 - Inspiracją jest filmowy rytm sceny „The First Week” z moda z perspektywą DNVP, opisanej i przytoczonej przez użytkownika. Fragmenty przysięgi przeplatają się z wydarzeniami kolejnych dni. W Polsce przysięga premier przed prezydentem. Nie przenosimy postaci ani tekstu z niemieckiej fabuły.
@@ -14,13 +22,13 @@
 - Frakcje działają równocześnie. Gracz podejmuje decyzje w imieniu całej partii. Nie zmuszaj gracza do wyboru między pracami, które można wykonać jednocześnie. Wcześniejsze decyzje mają budować lub osłabiać gotowość do konkretnego ustępstwa.
 - Zakończeń ma być więcej niż sześć. Potrzeba kilku wyraźnie złych wyników po porażce Brauna. Na tym etapie finały mogą być niezależne od przebiegu partii.
 - Obecnie bez schematu blokowego. Użytkownik ceni zwięzłość, obrazowe sceny i mało objaśnień. W dokumentach ciemny motyw i Minion Pro.
-- Pierwotny format ewentualnego mockupu to statyczny HTML i CSS. Jeśli autor wróci do oprawy, preferuje prawdziwe fotografie polskiej polityki. Nie generować grafik ani nagrań. Muzykę można zaproponować, ale niczego nie włączać samoczynnie. Do bieżącego tekstu nie dodawano zdjęć ani nagrań.
+- Ciemny HTML, Minion Pro i prawdziwe fotografie. Do dokumentacji nie dodawaj nowych grafik ani nagrań.
 
 ## Rozwiązania robocze, które nadal można zmienić
 
 Tytuł „Pierwszy tydzień”, daty scen, mandaty i wypowiedzi poza rotą oraz podpisanymi fragmentami autentycznych przemówień są autorską fikcją. To samo dotyczy Kongresu Narodu, Izby Wspólnot, oferty trzynastu i roboczych nazw środowisk. Scenariusz nie opisuje rzeczywistych planów osób ani ugrupowań.
 
-Pierwsza osoba liczby mnogiej oznacza klub KO. Kamera wraca do przysięgi z piątku. Jej ostatnie słowa słyszymy z telewizyjnej powtórki w czwartek. Spotkanie z człowiekiem ze sztandarem i okrzyk „Wreszcie!” wracają w epilogach. W kolejnych scenach warto zachować kilka takich powracających szczegółów.
+Pierwsza osoba liczby mnogiej oznacza klub KO. W [demie](Przysiega.html) nazwisko premiera pada dopiero po ostatnich słowach przysięgi 13 grudnia. Telefon z 23 grudnia kończymy przed nazwiskiem proponowanego następcy. Człowiek ze sztandarem i okrzyk „Wreszcie!” wracają w epilogach.
 
 ### Pięć frakcji KO i grupa z Wybrzeża
 
@@ -56,7 +64,7 @@ Poniższe przykłady to pomysły dla fikcyjnej kampanii. W każdej partii trwa s
 | Nowa Lewica | Starsza działaczka SLD zna na pamięć fragmenty Konstytucji, za którą agitowała w 1997 r. Młodsza koleżanka z Wiosny prosi, by poczekały z podpisem, aż pierwsze wykluczone stowarzyszenie naprawdę wystąpi w radiu. Obie godzą się oddać na to czas własnej partii. |
 | Razem | Organizatorzy chcą jak najszybciej dać załogom wspólny głos. Pracownice podwykonawcy odkrywają, że napisana przez organizatorów ordynacja pomija je przy wyborach w zakładzie. Czy zdążą ją poprawić, zanim Sejm się rozejdzie? |
 | PSL | Ludowcy bronią prawa mieszkańców do rządzenia u siebie. Wójt chce powierzyć decyzję wybranej radzie. Koło z sąsiedniej wsi pamięta, ile razy większość w radzie uciszyła mniejsze sołectwa. |
-| Polska 2050 | Część ruchu gotowa jest zaufać obywatelom wyłonionym w losowaniu. Dawni wolontariusze chcą otwartych zebrań, na które każdy może przyjść i zażądać odpowiedzi. Kto odpowiada za tych, którzy nie przyszli? |
+| Polska 2050 | Kto reprezentuje powiat, posłanka z własnym poparciem czy delegat wybrany przez koło? Umowy KO z kandydatami mogą odebrać kołom zaplecze. O dalszej drodze wolontariuszy przesądzą wcześniejsze spory o antenę i obowiązkowe izby gospodarcze. |
 | PiS | Prezes pamięta, ile kosztowało jego obóz uznanie prawa przeciwnika do rządzenia. Ludzie z dawnej Solidarności pamiętają, kto im tłumaczył, że bez siły zorganizowanych załóg w państwie zawsze będzie rządził silniejszy. Był to ten sam prezes. |
 | Konfederacja | Narodowcy chcą, by polskie izby gospodarcze miały trwały wpływ na państwo. Wolnościowcy są gotowi poświęcić ten wpływ, jeśli przedsiębiorca nie będzie mógł odmówić izbie prawa do występowania w jego imieniu. |
 | Korona | Braun broni samodzielności rodzin, parafii i zrzeszeń wobec zmiennych większości. Katoliccy związkowcy traktują tę naukę poważnie i odwołują delegata wyznaczonego przez jego wojewodę. Co zrobi Braun, gdy odwołają w ten sposób jego najwierniejszego współpracownika? |

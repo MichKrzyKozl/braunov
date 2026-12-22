@@ -1,46 +1,22 @@
 # Pierwszy tydzień · Koalicja Obywatelska
 
-## Pierwszy tydzień | 17 – 19 grudnia 2027 | Pałac Prezydencki   /   Warszawa
+**Redakcja II** · [Niedziela bez partii](17-Scenariusz.html) · [Porównanie wersji](17-Zmiany.html)
 
-### 17 grudnia   ·   Piątek
+## 13 grudnia 2027 · Pałac Prezydencki
 
-> „Obejmując urząd Prezesa Rady Ministrów…”
+[Przysięga — tekst i kolejność ujęć](Przysiega.html)
 
-Ktoś w ostatnim rzędzie nie wytrzymał. Braun zdążył powiedzieć zaledwie pięć słów, gdy po sali rozeszło się donośne „Wreszcie!”. Kilka osób się roześmiało. Prezydent nie.
+W wieczornym wydaniu puścili przysięgę jeszcze raz. Dopiero wtedy usłyszeliśmy, jak ktoś w ostatnim rzędzie woła „Wreszcie!”. W klubie oglądaliśmy transmisję bez dźwięku.
 
-Usłyszeliśmy to dopiero w wieczornych wiadomościach. W pokoju naszego klubu telewizor był wyciszony. Po dwóch miesiącach patrzenia, jak kolejni kandydaci próbują utworzyć rząd, nikt już nie prosił o dźwięk.
-
-### Tego samego dnia   ·   Sejm
-
-> „…uroczyście przysięgam…”
-
-Wybory wygraliśmy w październiku. Morawieckiemu zabrakło głosów Korony, Tuskowi trzynastu głosów do większości. Przy trzeciej próbie wystarczyło mieć o jeden głos więcej od przeciwnika.
+## 14 grudnia · Sejm
 
 Na tablicy zapaliło się 219 zielonych świateł i 218 czerwonych. Dwudziestu trzech posłów PiS wstrzymało się od głosu. Cały nasz klub patrzył na dwudziestu trzech. Dopiero wieczorem zaczęliśmy się zastanawiać nad pozostałymi stu jedenastoma.
 
-### 18 i 19 grudnia   ·   Weekend
-
-> „…że dochowam wierności…”
-
-W sobotę Kaczyński zapewnił, że po uchwaleniu budżetu Braun odda urząd. W niedzielę zadzwonił do nas szef jednego z powiatowych kół PiS na Podkarpaciu.
-
-Chciał wiedzieć, czy w naszym biurze można jeszcze wynająć salę na zebranie. W jego własnym trwało zbieranie podpisów za usunięciem prezesa.
-
-– Którego prezesa? – zapytaliśmy.
-
-## Ci, którzy zostali | 20 – 22 grudnia 2027 | Klub Koalicji Obywatelskiej   /   Sejm
-
-### 20 grudnia   ·   Poniedziałek
-
-> „…postanowieniom Konstytucji i innym prawom Rzeczypospolitej Polskiej…”
+## 15–19 grudnia · Ci, którzy zostali
 
 Karol Nawrocki zapowiedział, że 3 maja otworzy doradczy Kongres Narodu. Po południu premier rozdał dziennikarzom projekt nowej konstytucji. W miejscu Senatu widniała Izba Wspólnot. O tym, które organizacje mają prawo w niej zasiadać, miał zdecydować pierwszy Kongres.
 
 Z Pałacu zadzwoniono do Sikorskiego z prośbą o egzemplarz. Wysłaliśmy go przez kierowcę. Po godzinie poproszono o drugi, tym razem z załącznikami.
-
-### 21 grudnia   ·   Wtorek
-
-> „…a dobro Ojczyzny…”
 
 Tusk zażądał nowych wyborów. Nasz wniosek poparło pięć klubów opozycji. Jeszcze mówił, kiedy w sekretariacie pojawiła się pierwsza delegacja prezydentów miast. Trzaskowski przywiózł wykaz sal, drukarni i ludzi gotowych znów zasiąść w komisjach.
 
@@ -48,21 +24,25 @@ Na końcu leżała uchwała warszawskiego koła KO. Ci sami ludzie, którzy w pa
 
 Tusk przeczytał uchwałę. Zapytał, czy w innych miastach też już głosowano.
 
-### 22 grudnia   ·   Środa
+W sobotę Kaczyński zapewnił, że po uchwaleniu budżetu Braun odda urząd. W niedzielę zadzwonił do nas szef jednego z powiatowych kół PiS na Podkarpaciu.
 
-> „…oraz pomyślność obywateli…”
+Chciał wiedzieć, czy w naszym biurze można jeszcze wynająć salę na zebranie. W jego własnym trwało zbieranie podpisów za usunięciem prezesa.
+
+– Którego prezesa? – zapytaliśmy.
+
+## 20–22 grudnia · Pierwsze audiencje
+
+[Delegacje, zaproszenia i pierwsze bony skarbowe](12-Plan-wydarzen.html#D01)
 
 Posłanki Lewicy przyniosły nam listę stowarzyszeń skreślonych przez wojewodów. Razem miało drugą. Dwa nazwiska się powtarzały. Oba należały do działaczy „Solidarności”.
 
 Jeden z nich czekał na korytarzu. Przez piętnaście lat przywoził ludzi na demonstracje przeciwko nam. Spytał, czy wolno mu wejść ze sztandarem.
 
-## Ostatnie słowo | 23 grudnia 2027 | Dzień siódmy   /   Czwartek
+## Ostatnie słowo | 23 grudnia 2027 | Czwartek
 
 ### Godzina 08.10   ·   Nowogrodzka
 
-> „…będą dla mnie zawsze najwyższym nakazem.”
-
-Rankiem w internecie ukazał się projekt wspólnych list Korony i Konfederacji. Mentzen dostał wielkie miasta. Bosak układał wschód kraju. Na pierwszych miejscach w trzydziestu okręgach rozpoznaliśmy ludzi, którzy w piątek głosowali za rządem jako posłowie PiS.
+Rankiem w internecie ukazał się projekt wspólnych list Korony i Konfederacji. Mentzen dostał wielkie miasta. Bosak układał wschód kraju. Na pierwszych miejscach w trzydziestu okręgach rozpoznaliśmy ludzi, którzy we wtorek głosowali za rządem jako posłowie PiS.
 
 Po raz pierwszy od przegranych wyborów Jarosław Kaczyński poprosił o rozmowę z Donaldem Tuskiem.
 
@@ -70,7 +50,7 @@ Po raz pierwszy od przegranych wyborów Jarosław Kaczyński poprosił o rozmow�
 
 > „Tak mi dopomóż Bóg.”
 
-Przy tych słowach w piątek Braun odwrócił głowę w stronę prezydenta. Teraz telewizja puściła ten fragment jeszcze raz. Potem na ekranie pojawił się ten sam człowiek, w gabinecie premiera, już bez Nawrockiego.
+Przy tych słowach w poniedziałek Braun odwrócił głowę w stronę prezydenta. Teraz telewizja puściła ten fragment jeszcze raz. Potem na ekranie pojawił się ten sam człowiek, w gabinecie premiera, już bez Nawrockiego.
 
 Premier wezwał swoich posłów do poparcia naszego wniosku o skrócenie kadencji Sejmu.
 
@@ -89,6 +69,8 @@ Donald podniósł słuchawkę. Przez dłuższą chwilę słuchał. Potem włącz
 – Słyszałem, Jarku. Powtórz nazwisko premiera.
 
 # Epilogi
+
+Dwanaście wariantów. [Warunki w planie kampanii](12-Plan-wydarzen.html#koniec).
 
 ## I | Jeszcze Polska nie zginęła | Warszawa   /   Noc wyborcza
 

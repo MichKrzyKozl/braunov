@@ -2,11 +2,11 @@
 Plan produkcji · Koalicja Obywatelska · Polska 2027–2032
 
 ## 01 Pisanie scenariusza
-Otwórz [Pierwszy tydzień](01-Scenariusz.md). Na pierwszym posiedzeniu wykonaj S01–S06. Pierwszy tekst do napisania to dzień po telefonie, w którym KO może odrzucić propozycję Kaczyńskiego.
+Otwórz [Pierwszy tydzień](01-Scenariusz.md). Na pierwszym posiedzeniu wykonaj S01–S06. Przygotuj dwie wersje deklaracji z 27 grudnia po telefonie Kaczyńskiego.
 
 - [ ] **S01** Zapisz pytanie kampanii. Jak daleko wolno nam się posunąć, żeby następne wybory można było jeszcze przegrać? Sprawdź, czy przynajmniej dwa finały dają na nie przeciwne, uczciwe odpowiedzi.
 - [ ] **S02** Ustal, kim jest „my”. Gracz prowadzi KO również po zmianie przewodniczącego. Przy każdym rozłamie zaznacz, kto zachowuje klub, kto koła, a za kim idzie gracz.
-- [ ] **S03** Oddziel fakty otwarcia od ruchomych elementów. W 2027 roku Braun obejmuje urząd, Nawrocki jest prezydentem, KO ma 145 mandatów. Nazwisko kandydata z rozmowy pozostaje tajemnicą do następnej sceny.
+- [ ] **S03** Oddziel fakty otwarcia od ruchomych elementów. W 2027 roku Braun obejmuje urząd, Nawrocki jest prezydentem, KO ma 145 mandatów. Nazwisko kandydata z rozmowy pozostaje tajemnicą do styczniowego głosowania.
 - [ ] **S04** Napisz pół strony o tym, dlaczego prawica wybrała właśnie Brauna. Daj osobny powód posłowi PiS, który głosował za, i temu, który się wstrzymał. Pokaż, co każdy z nich spodziewa się uzyskać do uchwalenia budżetu.
 - [ ] **S05** Rozpisz pierwsze posunięcia premiera pod nieobecność gracza. Projekt Izby Wspólnot, selekcja stowarzyszeń i poparcie szybkich wyborów mają służyć jednemu zamysłowi. Wyjaśnij, czym Braun może przekonać kogoś spoza Korony.
 - [ ] **S06** Ułóż prywatny kalendarz prezydenta. Co zamierzał osiągnąć, zwołując Kongres? O czym dowiaduje się z telewizji? Kiedy po raz pierwszy jest mu wygodniej pomóc przeciwnikom premiera?
@@ -24,14 +24,14 @@ Daty po czerwcu są propozycją. Gdy nastąpią wcześniejsze wybory, przesuń s
 
 | Akt | Przebieg | Pytanie otwarte na końcu |
 |---|---|---|
-| I · 17–23 XII 2027 | Przysięga, pierwsze ruchy rządu, powrót do klubu, telefon | Czy wolno nam odmówić wyborów, których sami żądaliśmy? |
+| I · 13–23 XII 2027 | Przysięga, pierwsze ruchy rządu, powrót do klubu, telefon | Czy wolno nam odmówić wyborów, których sami żądaliśmy? |
 | II · Zima 2027/28 | Rozmowy z PSL i PiS, praca w terenie, pierwsze mandaty do negocjacji | Czy ktoś poza prezesami dochowa umowy? |
 | III · Wiosna 2028 | Spór o reprezentację, Kongres, dwie trybuny i głosowanie | Czyj głos przesądził o losie rządu? |
 | IV · Lato 2028 | Rząd ludowca albo ofensywa Brauna. Alternatywnie kampania po skróceniu kadencji | Kto będzie ustalał reguły następnych wyborów? |
 | V · 2028–2030 | Przebudowa partii, walka o Senat, wyścig prezydencki | Czy zwycięstwo w jednym ośrodku władzy ocali pozostałe? |
 | VI · Do 2032 | Rozstrzygnięcie ustrojowe i kolejne przekazanie władzy | Czy przegrani uznają rezultat i czy mogą legalnie wrócić? |
 
-- [ ] **S13** Podziel [prolog](Pierwszy-tydzien.html) na trzy krótkie sekwencje. Zachowaj pełną rotę przysięgi podzieloną między ujęcia. Nie każ klikać po każdym zdaniu.
+- [ ] **S13** Sprawdź [prolog](Przysiega.html) w wersji z 13 grudnia. Zachowaj pełną rotę przysięgi podzieloną między ujęcia. Nie każ klikać po każdym zdaniu.
 - [ ] **S14** Wstaw zebranie zespołu. Pokaż, skąd KO dostaje informacje z powiatów, Pałacu i zakładów. Otwórz wszystkie trzy kontakty, o ile gracz nie zniszczył wcześniej któregoś z nich.
 - [ ] **S15** Rozpisz trzy różne konsekwencje telefonu. Zgoda na wspólną deklarację daje zobowiązanie prezesa, osobne wystąpienia otwierają rozmowy z regionami, odmowa ujawnienia kandydata zatrzymuje formalny wniosek.
 - [ ] **S16** Daj Braunowi sukces przed pierwszym poważnym kontratakiem. Niech część organizacji dobrowolnie poprze Kongres, choć ich dawni faworyci z PiS zostali pominięci.
@@ -67,13 +67,13 @@ Dla każdego środowiska napisz krótką scenę, w której postępuje zgodnie z 
 > Gotowe, kiedy po skreśleniu wszystkich poleceń gracza nadal wiadomo, kto zwołuje Kongres, kto chce go przejąć, kto organizuje protest i kto wycofuje podpis.
 
 ## 04 Pierwsza grywalna historia
-Wycinek zaczyna się 17 grudnia 2027, a kończy rankiem 5 czerwca 2028. W tej wersji PSL zawsze wstrzymuje się w styczniu, kandydatem jest Kosiniak-Kamysz, pozostałe cztery kluby opozycji zapewniają 73 głosy. To jawne uproszczenia do próby. Docelowe negocjacje z każdym klubem dojdą później.
+Wycinek zaczyna się 13 grudnia 2027, a kończy rankiem 5 czerwca 2028. W tej wersji PSL zawsze wstrzymuje się w styczniu, kandydatem jest Kosiniak-Kamysz, pozostałe cztery kluby opozycji zapewniają 73 głosy. To jawne uproszczenia do próby. Docelowe negocjacje z każdym klubem dojdą później.
 
 ### Kolejka 16 kart
 | Karta | Kiedy i co widać | Co musi zrobić autor |
 |---|---|---|
-| K01 | 17–19 XII · Pierwszy tydzień | Zmontować przysięgę i 219–218–23. Ustalić głos z ostatniego rzędu. |
-| K02 | 20–22 XII · Ci, którzy zostali | Pokazać trzy kontakty i projekt Izby. Wpuścić człowieka ze sztandarem. |
+| K01 | 13–14 XII · Pierwszy tydzień | Zmontować przysięgę i 219–218–23. Ustalić głos z ostatniego rzędu. |
+| K02 | 15–19 XII · Ci, którzy zostali | Pokazać trzy kontakty i projekt Izby. Wpuścić człowieka ze sztandarem. |
 | K03 | 23 XII · Ostatnie słowo | Pokazać listy prawicy, 326 potencjalnych głosów i przerwać telefon przed nazwiskiem. |
 | K04 | 27 XII · Rząd ma już opozycję | Dać graczowi zdecydować, czy obieca w kołach wybory zaraz po zmianie premiera, czy najpierw wykonanie umów społecznych. Wróci na K14 i K16. |
 | K05 | 12 I · Jeden głos | Pokazać 306, ujawnić nazwisko kandydata i powód zachowania PSL. |
@@ -111,7 +111,7 @@ Obdzwoniliśmy już wszystkich. W dwunastu powiatach przewoźnik zgodził się z
 > Gotowe, kiedy da się przejść komplet 16 kart na papierze, zagrać po raz drugi inaczej i zobaczyć zmianę na tablicy bez dopisywania dialogu w czasie próby.
 
 ## 05 Przemiany partii
-Dla każdego z [dziesięciu wydarzeń](09-Zmiana-miejsc.html) dopisz cztery momenty. Najpierw powód do spotkania, następnie pierwsze wspólne ryzyko, potem decyzję organizacyjną i wreszcie cenę, którą trzeba zapłacić już po sukcesie.
+Dla każdego z [dwunastu ugrupowań](13-Warunki-powstania.html) dopisz cztery momenty. Najpierw powód do spotkania, następnie pierwsze wspólne ryzyko, potem decyzję organizacyjną i wreszcie cenę, którą trzeba zapłacić już po sukcesie.
 
 - [ ] **S45** Porozumienie Gdańskie. Niech sygnatariusze raz obronią cudzą załogę kosztem własnego projektu. Na tym etapie 36 osób wciąż należy do trzech klubów.
 - [ ] **S46** Rozwój Plus. Najpierw uzgodnij warunek Mentzena, potem pokaż spór o fundusz i reakcję huty. Odejmij 24 od PiS tylko po rzeczywistym wyjściu z klubu. Sprawdź, czy podąży za nimi choć jeden powiat.
@@ -209,7 +209,7 @@ W K04 przyrzekamy pierwszeństwo wyborom albo porozumieniom społecznym. W K14 d
 - [ ] **M05** Jeżeli później potrzeba liczby, wprowadź ją tylko dla konkretnego testu, np. liczby powiatów, które zatwierdziły pakt. Najpierw napisz dwie wersje wydarzenia dla wyniku poniżej i powyżej granicy.
 - [ ] **M06** Każdemu polu w zapisie przypisz pierwsze użycie i ostatnią kartę, która go potrzebuje. Usuń pole, jeśli da się je wyliczyć z odpowiedzi albo nigdy nie zmienia decyzji, tekstu czy wyniku.
 
-> Gotowe, kiedy tę samą historię można dwukrotnie rozliczyć z jednej kartki. Do pierwszego testu nie dokładamy losowości, sondaży, waluty akcji ani pełnej symulacji wyborów.
+> Gotowe, kiedy tę samą historię można dwukrotnie rozliczyć z jednej kartki. Cała kampania działa bez losowości. Do pierwszego testu nie dokładamy sondaży, waluty akcji ani pełnej symulacji wyborów.
 
 ## 08 Próba przy stole
 Przygotuj szesnaście kartek, sześć kratek na odpowiedzi i zakrytą kartę z wynikami. Osoba prowadząca czyta reakcje pozostałych partii dokładnie według warunków.
@@ -324,7 +324,7 @@ To kolejność dla jednej osoby pracującej z kolejnymi współautorami. Jedna s
 ### Co odłożyć, gdy zakres zaczyna rosnąć
 - **Chronić.** Prolog, sześć decyzji, samodzielny ruch innej partii, dwa poranki, dostępny interfejs, test liczenia i działający zapis przed przekazaniem dema.
 - **Przesunąć.** Symulację wszystkich okręgów, każdą możliwą fuzję, osobne portrety każdego posła, poziomy trudności i dodatkowe wiadomości po epilogu.
-- **Usunąć z pierwszej wersji.** Sześć uniwersalnych parametrów dla każdego ugrupowania, losowanie niezbędnych scen, osobną walutę na każdą czynność i powtarzalne klikanie obowiązków bez kosztu politycznego.
+- **Usunąć z pierwszej wersji.** Sześć uniwersalnych parametrów dla każdego ugrupowania, osobną walutę na każdą czynność i powtarzalne klikanie obowiązków bez kosztu politycznego.
 
 ### Pierwsze zlecenie dla scenarzysty
 Otwórz [źródło prologu](01-Scenariusz.md), [rozdział 07](07-Dwa-czwarte-czerwca.json) i [Granice lojalności](10-Stan-klubu.html). Wykonaj S01–S12. Zapisz wyniki w nowym pliku roboczym. Dla K04 przygotuj dwie wersje po 120–180 słów i po jednym zdaniu, które wróci rano 5 czerwca. Sprawdź, czy w obu wersjach PSL ma ten sam zrozumiały powód do wstrzymania się. Nie rozstrzygaj przy okazji pozostałych epilogów.

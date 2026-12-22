@@ -1,0 +1,177 @@
+@font-face {
+  font-family: Minion;
+  src: local("Minion Pro"), local("MinionPro-Regular");
+}
+* { box-sizing: border-box }
+body {
+  --panel: rgba(15,29,59,.95);
+  --line: #a49578;
+  --accent: #ffce89;
+  --muted: #c3c6d1;
+  --ink: #fffaf0;
+  margin: 0 auto;
+  padding: 3vh 2vw;
+  max-width: 1260px;
+  color: var(--ink);
+  background: #141928;
+  font: 20px/1.3 Minion,"Minion Pro",Georgia,serif;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: center/cover url("fotografie/sejm-chamber.jpg");
+  filter: grayscale(1) brightness(.66);
+}
+header,footer {
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto;
+  text-align: center;
+  background: var(--panel);
+  padding: .4em 1em;
+  font-size: .88em;
+}
+header b { color: var(--accent); margin-right: 1em }
+footer { font-size: .68em; color: var(--muted) }
+.layout {
+  display: grid;
+  grid-template-columns: 21% 56% 23%;
+  align-items: start;
+}
+aside,main {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  padding: 1em;
+  box-shadow: 0 5px 16px #0005;
+}
+aside { text-align: center; font-size: .86em }
+main { min-width: 0; padding: 0 }
+article { display: none; padding: 1.15em 1.45em; outline: none; scroll-margin-top: 12vh }
+article:target, main:not(:has(:target)) #s1 { display: flow-root }
+h1,h2 { text-align: center; line-height: 1.12; font-variant: small-caps; letter-spacing: .035em }
+h1 { margin: 0 0 .65em; font-size: 1.56em }
+h2 { font-size: 1.17em; margin: 1em 0 .55em }
+aside h2 { border-block: 1px solid var(--line); padding: .28em 0 }
+aside h2:first-child { margin-top: 0 }
+.club img { width: 58%; display: block; margin: .7em auto; border: 2px solid #090c14; filter: grayscale(1) }
+small { display: block; margin: .45em 0 }
+aside p { margin: .4em 0 }
+aside small:last-child { color: var(--muted); font-size: .73em; margin-top: 1.8em }
+.bar { display: flex; gap: 1px; height: .8em; margin: 1.2em 0 .7em }
+.bar span { background: currentColor }
+table { width: 100%; text-align: left; border-collapse: collapse }
+td { padding: .12em 0 }
+td:last-child { text-align: right }
+tfoot { border-top: 1px solid var(--line) }
+tfoot td { padding-top: .5em }
+.seats strong { color: var(--accent) }
+figure { margin: 0 0 .8em }
+figure img { width: 100%; height: clamp(165px,29vh,310px); object-fit: cover; display: block; border: 3px solid #080a0e; filter: grayscale(1) }
+#s2 img,#s8 img { object-position: 50% 32% }
+figcaption { font-size: .65em; margin-top: .35em; color: var(--muted); text-align: center }
+figcaption br { display: none }
+figcaption a:first-child::after { content: " · " }
+a { color: inherit; text-underline-offset: .15em }
+article p { margin: .65em 0; text-indent: 1.3em }
+.oath {
+  display: block;
+  clear: both;
+  margin-top: 1em;
+  padding: .47em .62em;
+  text-decoration: none;
+  border: 1px solid var(--line);
+  background: #ffffff0b;
+}
+.oath:hover,.oath:focus-visible { background: var(--ink); color: var(--panel); outline: 2px solid var(--accent) }
+#s9 img { height: min(45vh,420px); object-fit: contain; background: #11141b; filter: none }
+#s9 h2 { background: #9c1724; color: white; padding: .55em; letter-spacing: 0; font: bold 1.1em/1.2 Arial,sans-serif; text-transform: uppercase }
+.ko { color:#ff9348 }
+.pis { color:#58a7ff }
+.psl { color:#74e789 }
+.pl { color:#ffe354 }
+.rn { color:#92d8b5 }
+.nn { color:#49d6e5 }
+.kkp { color:#ffc651 }
+.nl { color:#ff8286 }
+.konf { color:#abb4ff }
+.razem { color:#ff99d9 }
+
+/* Matowy papier i tabela podziału mandatów. */
+.wybory {
+  --panel:#534c41;
+  --ink:#fff9ea;
+  --muted:#e3ddcf;
+  --line:#b6a78b;
+  max-width: 1140px;
+}
+.wybory::before { filter: sepia(.7) brightness(.85) }
+.wybory .layout { gap: 1.2%; grid-template-columns: 26% 50% 21.6% }
+.wybory aside,.wybory main { border: 0 }
+.wybory h1 { font-size: 1.3em; text-transform: uppercase }
+.wybory figure { float: left; width: 46%; margin: 0 .9em .5em 0 }
+.wybory figure img { height: 190px; filter: grayscale(1) sepia(.25); border: 1px solid #d5c9b0 }
+.wybory .club img { width: 85% }
+.wybory .seats td:first-child::before { content:""; display:inline-block; background: currentColor; width:.65em; height:.65em; margin-right:.45em }
+.wybory .bar { height: 1.5em }
+.wybory .oath { border-style: dotted }
+.wybory #s9 figure { float:none; width:100% }
+
+/* Jednoszpaltowy dziennik. */
+.gazeta {
+  --ink:#291f14;
+  --panel:#fbf6ed;
+  --muted:#605244;
+  --line:#93816c;
+  --accent:#9a470b;
+  max-width: 790px;
+  font-size: 22px;
+}
+.gazeta::before { filter: sepia(.65) brightness(.4) }
+.gazeta .layout { display:block }
+.gazeta header { width:100%; border-top:5px double; padding:.7em }
+.gazeta h1 { font-size: 1.85em; letter-spacing: 0; font-variant:normal; border-bottom: 3px double; padding-bottom:.3em }
+.gazeta figure { width: 41%; float:right; margin:0 0 .75em 1.15em }
+.gazeta figure img { height: 215px; border:0 }
+.gazeta article p:first-of-type { text-indent:0 }
+.gazeta article p:first-of-type::first-letter { float:left; font-size:3.2em; line-height:.86; margin:.05em .07em 0 0 }
+.gazeta .oath { border:0; border-top:1px solid var(--line); font-style:italic; font-weight:bold; text-align:center; padding-top:.85em }
+.gazeta .ko { color:#aa4400 }
+.gazeta .pis { color:#124a91 }
+.gazeta .pl { color:#866000 }
+.gazeta .psl,.gazeta .rn { color:#226535 }
+.gazeta .nn { color:#00667a }
+.gazeta .kkp { color:#84500b }
+.gazeta #s9 h2 { clear:both }
+
+/* Fotografia pod tekstem i wydzielona przysięga. */
+.kronika {
+  max-width: 975px;
+  --panel:#0e1a34;
+  --line:#ad9371;
+  font-size:22px;
+  padding-top: 8vh;
+}
+.kronika .layout { grid-template-columns: 27% 73% }
+.kronika article { position:relative; isolation:isolate; min-height: 510px; padding: 1.7em 1.7em 4.5em }
+.kronika figure { margin:0 }
+.kronika figure img { position:absolute; inset:0; height:100%; z-index:-1; opacity:.17; border:0 }
+.kronika figcaption { position:absolute; bottom:1.3em; left:5%; width:90% }
+.kronika .oath { margin-top:1.45em; border:0; border-left:3px solid var(--line); font-size:1.15em; padding:.75em 1em; font-style:italic }
+.kronika #s9 img { position:static; height:300px; opacity:1; z-index:auto }
+@media(max-width:900px) {
+  body { padding:1em 3vw; font-size:18px }
+  .layout,.wybory .layout,.kronika .layout { display:flex; flex-wrap:wrap }
+  main { width:100%; order:-1 }
+  aside { flex:1; min-width: 205px }
+  .club img,.wybory .club img { max-width: 115px }
+  .kronika,.gazeta { font-size:19px; padding-top:1em }
+  article,.kronika article { padding:1em }
+  .kronika article { padding-bottom:5em }
+  header b { display:block; margin:0 }
+  .gazeta figure,.wybory figure { float:none; width:100%; margin:0 0 .75em }
+  figcaption br { display:block }
+  figcaption a:first-child::after { content:"" }
+}
+

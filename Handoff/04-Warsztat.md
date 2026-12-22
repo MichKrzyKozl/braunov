@@ -1,13 +1,13 @@
 # Warsztat i źródła
 
-## Pliki i budowa
+## Edycja
 
-Edytuj UTF-8 w `01-Scenariusz.md` oraz `05-Sceny-archiwalne.md`. Nie zmieniaj ręcznie wynikowej wersji HTML. W skryptach roboczych nagłówki zaczynające się od dwóch krzyżyków rozdzielają strony lub epilogi, a pionowe kreski oddzielają pola. W pierwszym pliku trzy części zawierają po trzy momenty, potem jest dwanaście epilogów. Drugi plik ma cztery sceny z cytatem i odsyłaczem przy każdym z nich. Skrypt jest skrojony pod ten układ. Przy zmianie liczby części zmień także paginację, odnośniki i asercje.
-
-- Do czytania nie trzeba niczego instalować. HTML działa lokalnie i nie odtwarza dźwięku. Używa Minion Pro, jeśli przeglądarka widzi ten krój, w przeciwnym razie Georgii lub systemowego kroju szeryfowego. W PDF osadzono podzbiór Minion Pro Regular.
-- Z folderu `Handoff` uruchom `python zbuduj.py` dla samego HTML. Python 3.12 sprawdzony, do HTML wystarcza standardowa biblioteka.
-- Dla PDF potrzebne są reportlab, pymupdf 1.26.7, fonttools 4.69.1 i lokalny MinionPro-Regular.otf. Polecenie `python zbuduj.py --font "ścieżka/do/MinionPro-Regular.otf"` tworzy też HTML. Skrypt domyślnie zapisuje PDF w `../output/pdf/Pierwszy-tydzien-KO.pdf`. Po zmianach odśwież kopię PDF w tym folderze i spakowane archiwum. Na komputerze autora plik fontu był w `C:/Program Files/Adobe/Adobe Media Encoder 2027/pdfl/Fonts/`. Nie dołączono luźnego pliku OTF.
-- Sprawdzaj tekst, polskie znaki, zakładki, źródła i render stron po zmianach. Widok druku ma 11 stron. Na stronach 1–3 jest otwarcie, na 4–7 sceny, na 8–11 finały. Kolory tła, tekstu i akcentu to odpowiednio `#12191f`, `#f2eada` i `#ffb475`.
+- [Przysięga](Przysiega.html) jest źródłem otwarcia. Dalszy tekst i finały są w [scenariuszu](01-Scenariusz.md). Dawny generator `zbuduj.py` obsługuje wyłącznie archiwalną wersję.
+- Ze źródła [rozdziału 07](07-Dwa-czwarte-czerwca.json) korzysta `zbuduj_07.py`. Metryki zdjęć pozostają w JSON. Zachowaj katalog `fotografie` przy HTML.
+- Po zmianie [planu produkcji](11-Plan-produkcji.md) uruchom w Handoff polecenie `python zbuduj_11.py`. Generator sprawdza rachunek 64 układów pierwszej próby.
+- Rozdziały 08–10 i 12–15 edytuj bezpośrednio w HTML. Paletę przechowuje `barwy.py`. Po zmianie nazw sprawdź ich kontekst oraz odsyłacze do kart.
+- Demo do wysłania powstaje w katalogu głównym przez `node Handoff/warianty.mjs "plik.mp3" "output/demo" --demo`. Skrypt korzysta z szablonu sceny, `warianty.css`, zdjęć i dostarczonego nagrania. Pliki źródłowe zostają bez zmian.
+- Przeglądarka korzysta z lokalnego Minion Pro lub kroju zastępczego. Pisząc scenę z cytatem, zachowaj źródło i odróżnij tekst archiwalny od fikcji.
 
 ## Cytaty i kontekst
 
@@ -20,6 +20,7 @@ Każda z dodatkowych scen używa jednego autentycznego fragmentu. Reszta dialog�
 3. [Jan Olszewski, Sejm, noc z 4 na 5 czerwca 1992, wystawa IPN](https://ipn.gov.pl/download/1/1197795/WystawaJanOlszewskimniejsza.pdf#page=13). Dwa telewizory, ta sama sala sejmowa, inne zagrożenie.
 4. [Tadeusz Mazowiecki, 24 sierpnia 1989, materiał ZPE](https://zpe.gov.pl/watek/LP77FEC3BV/0/a/powstanie-iii-rp/D4CN47XJE). Odpowiedzialność za własne decyzje nowej ekipy. W tekście przemówienia jest „linia”, w obiegu potocznym często pojawia się „kreska”.
 
-## Kierunek dźwiękowy do rozważenia
 
-[Andrzej Korzyński, Wielki układ](https://korzynski.bandcamp.com/album/wielki-uk-ad-1976) oraz [Hania Rani, Music for Film and Theatre](https://haniarani.bandcamp.com/album/music-for-film-and-theatre) to poprzednio znalezione punkty odniesienia. „Czołówka” pasuje do liczenia mandatów, „Ghosts” do oczekiwania na rotę, „Waiting” do oczekiwania na odzew z Pałacu. Cisza pod słowami przysięgi, archiwalnym głosem i rozmową telefoniczną. Dobór pozostaje propozycją. Żadnej muzyki nie wbudowano.
+## Redakcja II
+
+Sceny edytuj w 17-Scenariusz.txt. Znaczniki i komenda są w zbuduj_17.cjs. Uruchom `node Handoff/zbuduj_17.cjs` z folderu projektu. Generator czyta kalendarz i epilogi. Wykrywa odwróconą kolejność kart i powrotów. Do odświeżenia porównania używa kopii Archiwum/Przed-redakcja-II. Bez tej kopii pozostawia porównanie bez zmian. Przy dodawaniu scen zaktualizuj też odsyłacze kalendarza.

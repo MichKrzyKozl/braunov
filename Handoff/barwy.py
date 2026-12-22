@@ -29,6 +29,8 @@ PARTIE = {
     'nar': ('#e3ce88','Unia Narodowa|Unii Narodowej|Unię Narodową'),
     'palac': ('#a6bef8','Blok Prezydencki|Bloku Prezydenckiego|Blokiem Prezydenckim|BBWR'),
     'obyw': ('#ffa673','Ruch Obywatelski|Ruchu Obywatelskiego'),
+    'zl': ('#fa698e','Zjednoczona Lewica|Zjednoczonej Lewicy|Zjednoczoną Lewicę|Zjednoczoną Lewicą'),
+    'wd': ('#67d9ff','Wolni Demokraci|Wolnych Demokratów|Wolnym Demokratom|Wolnymi Demokratami'),
 }
 forms={f:k for k,(_,a) in PARTIE.items() for f in a.split('|')}
 pattern=re.compile(r'(?<!\w)(?:'+'|'.join(map(re.escape,sorted(forms,key=len,reverse=True)))+r')(?!\w)')
