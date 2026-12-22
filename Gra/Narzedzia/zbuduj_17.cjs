@@ -1,14 +1,14 @@
 // Uruchom z katalogu projektu. Źródło scen w 17-Scenariusz.txt.
 // # akt, @ karta, ? wariant lub warunek, ! decyzja, ~ powrót skutku.
 const fs=require('node:fs'),path=require('node:path')
-process.chdir(path.join(__dirname,'..'))
+process.chdir(path.join(__dirname,'..','..'))
 const read=f=>fs.readFileSync(f,'utf8'), write=(f,v)=>fs.writeFileSync(f,v)
 const actors={ko:'KO|Koalicja Obywatelska',pis:'PiS',korona:'Korona|Korony|Koroną|Koronie',psl:'PSL',sld:'SLD',pl2050:'Polska 2050|Polska Otwarta|Polski 2050|Polskę 2050',lewica:'Nowa Lewica|Nowej Lewicy',razem:'Razem',td:'Trzecia Droga|Trzecią Drogę',nar:'Unia Narodowa|Unii Narodowej',zl:'Zjednoczona Lewica|Zjednoczoną Lewicę|Zjednoczonej Lewicy',konf:'Konfederacja|Konfederacji',wd:'Wolni Demokraci|Wolnych Demokratów',palac:'Blokiem Prezydenckim|Blok Prezydencki',obyw:'Ruch Obywatelski|Ruchu Obywatelskiego',rp:'Rozwój Plus|Rozwoju Plus',postep:'Partia Postępu'}
 const names=new Map(Object.entries(actors).flatMap(([k,v])=>v.split('|').map(p=>[p,k])))
 const re=new RegExp('(?<![\\p{L}\\d])('+[...names.keys()].join('|')+')(?![\\p{L}\\d])','gu')
 const fmt=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replace(re,m=>'<b class="partia '+names.get(m)+'">'+m+'</b>')
 const clean=s=>s.replace(/<[^>]*>/g,'').trim()
-const book=read('Handoff/17-Scenariusz.txt').trim().split(/\r?\n/)
+const book=read('Gra/Scenariusz/17-Scenariusz.txt').trim().split(/\r?\n/)
 const acts=[],story=new Map();let act,scene
 for(let line of book){
 if(!line.trim())continue
@@ -20,7 +20,7 @@ case '?':case '!':case '~':if(!b)throw Error(line);scene.parts.push([line[0],a,b
 default:scene.parts.push(['p',line])
 }}
 const decisions=[...story.values()].filter(s=>s.parts.some(p=>p[0]==='!'))
-const endings=read('Handoff/01-Scenariusz.md').split('# Epilogi').at(-1).split(/^## /m).slice(1)
+const endings=read('Gra/Scenariusz/01-Scenariusz.md').split('# Epilogi').at(-1).split(/^## /m).slice(1)
 if(endings.length!==12)throw Error('Epilogi')
 const diffs=[
 ['K04','Obietnica na piśmie','Wcześniej zapisano temat spotkania. Teraz gracz wybiera słowa, które zobaczy w witrynie. K14 decyduje, czy osoba z drugiego końca telefonu zna warunki umowy. Dwie obietnice razy dwa terminy publikacji.'],
@@ -38,8 +38,8 @@ const diffs=[
 ]
 const style=`*{box-sizing:border-box}body{background:#10151e;color:#efeada;margin:0;font:clamp(19px,1.5vw,23px)/1.52 "Minion Pro",Georgia,serif}main{width:min(94%,820px);margin:0 auto 6em}a{color:#f6cb90;text-underline-offset:.2em}nav,small,summary,.tag{font:600 14px/1.6 system-ui;letter-spacing:.035em}nav{display:flex;flex-wrap:wrap;gap:12px 24px;padding:20px 0;border-bottom:1px solid #49515d}header{padding:3rem 0 1.5rem}small,.tag{color:#e2b880}h1,h2,h3{font-weight:500;line-height:1.04;margin:.3em 0}h1{font-size:clamp(44px,7vw,80px)}h2{font-size:clamp(35px,5vw,57px)}h3{font-size:1.55em}p{margin:.75em 0}section{border-top:2px solid #aa8557;padding:2rem 0 0;margin-top:3rem}article{padding:1.65rem 0;border-bottom:1px solid #394150}article:target,section:target{border-top:3px solid #ffc889}aside,details{margin:.65em 0;padding:.6em 1em;background:#1a222f;border-left:2px solid #798aa3;font-size:.92em}details{color:#c6d1de}summary{cursor:pointer;color:#d4deeb}.choice{border-color:#f8bc73;background:#27231f}.choice strong{color:#ffd39e}aside p{margin:.3em 0}.partia{font-weight:600}.partia.razem{color:#ed91d5}.partia.konf{color:#a7b5ff}.toc{list-style:none;padding:0}.toc li{padding:.37em 0;border-bottom:1px solid #394150}.toc small{display:inline-block;width:3em}.split{display:grid;grid-template-columns:1fr 1fr;gap:20px}.split>div{background:#191f2a;padding:20px;font-size:.91em}.split>div+div{background:#1c2830}.split p{margin:.4em 0}.wide{width:min(94%,1110px)}.dim{color:#b7c3d4;font-size:.88em}article a{overflow-wrap:anywhere}@media(max-width:720px){.split{grid-template-columns:1fr}}@media print{body{background:white;color:black}nav{display:none}section{break-before:page}}`
 
-for(const dir of ['Handoff','Podglad']){
-const home=dir==='Handoff', plan=home?'12-Plan-wydarzen.html':'02-Kampania.html', start=home?'../START.html':'00-START.html',f=dir+'/'+plan,cal=read(f)
+for(const dir of ['Gra/Scenariusz','Mockupy/Podglad']){
+const home=dir==='Gra/Scenariusz', plan=home?'12-Plan-wydarzen.html':'02-Kampania.html', start=home?'../../START.html':'00-START.html',f=dir+'/'+plan,cal=read(f)
 const colors=cal.match(/\.partia\.[\w-]+\{[^}]+\}/g).join('')
 let map=new Map(),chapter=''
 for(let m of cal.matchAll(/<section class="chapter" id="akt([IV]+)"|<details class="event" id="(\w+)"[^>]*data-r="([^"]*)"[^>]*>(.*?)<\/details>/gs)){
@@ -81,7 +81,7 @@ flush();body+='<small><a href="#top">Wróć do spisu</a></small></section>'
 }
 body+='<section id="koniec"><small>EPILOGI　 /　 F19</small><h2>Ostatni rząd</h2><p><a href="'+plan+'#koniec">Warunki wyboru jednego finału</a></p>'+endings.map((e,j)=>{const [title,...pars]=e.trim().split(/\r?\n/).filter(Boolean);return '<details id="ep'+(j+1)+'"><summary>'+title.replaceAll('|',' · ')+'</summary>'+pars.map(x=>'<p>'+fmt(x)+'</p>').join('')+'</details>'}).join('')+'</section>'
 write(dir+'/17-Scenariusz.html',page('Niedziela bez partii',body.replace('<header>','<header id="top">')))
-const oldFile='Archiwum/Przed-redakcja-II/'+f
+const oldFile='Archiwum/Przed-redakcja-II/'+(home?'Handoff/':'Podglad/')+plan
 const old=fs.existsSync(oldFile)?read(oldFile):null
 if(old){
 let compare='<header><small>BRAUNOV　 /　 WERSJE I I II</small><h1>Co się zmieniło?</h1><p>'+story.size+' sceny w sześciu aktach. Pozostałe '+(106-story.size)+' karty są dostępne w skrócie. Nadal 38 kart decyzji KO, cztery przebiegi i dwanaście zakończeń.</p><p>Największa zmiana zaczyna się 3 maja. Braun może stracić gabinet, zachowując organizację zdolną urządzić własne głosowanie. W 2030 roku wprowadza zwycięzców na galerię, zanim ktokolwiek zmienił konstytucję.</p><p class="dim">Po lewej pełny dawny opis z kalendarza, po prawej fragment nowej wersji. Pod każdą parą znajduje się skutek dla kampanii. Źródłem lewej kolumny jest kopia sprzed redakcji II.</p></header>'

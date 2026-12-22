@@ -6,7 +6,7 @@ from collections import Counter
 import re
 from barwy import barwy
 
-root=Path(__file__).parent
+root=(Path(__file__).resolve().parent.parent / 'Scenariusz')
 src=root/'11-Plan-produkcji.md'
 doc=src.read_text(encoding='utf-8')
 tasks=re.findall(r'^- \[([ x])\] \*\*([A-Z]\d\d)\*\* ',doc,re.M)
@@ -98,7 +98,7 @@ out=['<!doctype html><html lang="pl"><head><meta charset="utf-8"><meta name="vie
      '<p>Najpierw napisz dwie wersje dnia po telefonie. Do pierwszej próby wystarczy sześć decyzji i kartka z głosami.</p></header>',
      '<div class="layout"><aside><small>Spis prac &nbsp; / &nbsp; 120 zadań</small><nav>']
 for n,h,_ in stages:out.append(f'<a href="#etap{n}"><span>{n}</span>{escape(h)}</a>')
-out.extend(['</nav><small><a href="11-Plan-produkcji.md">Edytowalne źródło</a> · <a href="00-START.md">Handoff</a></small></aside><main>'])
+out.extend(['</nav><small><a href="11-Plan-produkcji.md">Edytowalne źródło</a> · <a href="00-START.md">Scenariusz</a></small></aside><main>'])
 for i,(no,h,body) in enumerate(stages):
     out.append(f'<article id="etap{no}"><div class="eyebrow"><span>Etap {no} / 13</span><a href="#top">Spis ↑</a></div><h2>{escape(h)}</h2>')
     rows=[]

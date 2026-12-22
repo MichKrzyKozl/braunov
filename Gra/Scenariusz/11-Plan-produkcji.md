@@ -241,7 +241,7 @@ W dostarczonym projekcie warto obejrzeć pliki `source/scenes/main.scene.dry`, `
 | game/tests/ | Zestawy decyzji i oczekiwane wyniki |
 | game/dist/ | Gotowa do skopiowania gra z lokalnymi zdjęciami |
 
-- [ ] **T01** Zacznij obok Handoff. Zachowaj źródła inspiracji i poprzednie prototypy bez zmian. Najpierw wyświetl K01 i K02 z danymi wczytanymi z gotowego pliku.
+- [ ] **T01** Kod gry rozwijaj w Gra obok katalogu Scenariusz. Zachowaj źródła inspiracji i poprzednie prototypy bez zmian. Najpierw wyświetl K01 i K02 z danymi wczytanymi z gotowego pliku.
 - [ ] **T02** Opisz kartę stałym identyfikatorem, datą, tytułem, treścią, odwołaniem do fotografii, wariantami, odpowiedziami i następną kartą. Tekstu przycisku nie używaj jako klucza zapisu.
 - [ ] **T03** Zapisuj decyzję jako parę identyfikatorów karty i odpowiedzi. Skutki obliczaj w jednym miejscu. Wyświetlenie, zmiana rozmiaru okna i otwarcie dziennika nie mogą ponawiać skutku.
 - [ ] **T04** Dodaj przejście „dalej” dla kart obserwacyjnych. Rozdziel odmowę własnych ludzi od decyzji niewidocznej, o której KO nie mogła się dowiedzieć.

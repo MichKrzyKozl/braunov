@@ -2,11 +2,15 @@
 
 ## Edycja
 
+[Zarys IV](19-Rok.html) edytujemy bezpośrednio w HTML. Po zmianach zaktualizuj próbę warunków i wykonaj `node Gra/Narzedzia/sprawdz_19.cjs`. Przy zmianach otwarcia zachowaj zgodność z 01-Scenariusz.md. Kalendarz 12, dokumenty 07–18 i ich generatory dotyczą poprzednich wersji.
+
+Teksty i pliki wynikowe są w `Gra/Scenariusz`. Skrypty i style generatorów są w `Gra/Narzedzia`. Wykonuj polecenia z katalogu głównego.
+
 - [Przysięga](Przysiega.html) jest źródłem otwarcia. Dalszy tekst i finały są w [scenariuszu](01-Scenariusz.md). Dawny generator `zbuduj.py` obsługuje wyłącznie archiwalną wersję.
 - Ze źródła [rozdziału 07](07-Dwa-czwarte-czerwca.json) korzysta `zbuduj_07.py`. Metryki zdjęć pozostają w JSON. Zachowaj katalog `fotografie` przy HTML.
-- Po zmianie [planu produkcji](11-Plan-produkcji.md) uruchom w Handoff polecenie `python zbuduj_11.py`. Generator sprawdza rachunek 64 układów pierwszej próby.
+- Po zmianie [planu produkcji](11-Plan-produkcji.md) uruchom w katalogu głównym `python Gra/Narzedzia/zbuduj_11.py`. Generator sprawdza rachunek 64 układów pierwszej próby.
 - Rozdziały 08–10 i 12–15 edytuj bezpośrednio w HTML. Paletę przechowuje `barwy.py`. Po zmianie nazw sprawdź ich kontekst oraz odsyłacze do kart.
-- Demo do wysłania powstaje w katalogu głównym przez `node Handoff/warianty.mjs "plik.mp3" "output/demo" --demo`. Skrypt korzysta z szablonu sceny, `warianty.css`, zdjęć i dostarczonego nagrania. Pliki źródłowe zostają bez zmian.
+- Demo do wysłania powstaje w katalogu głównym przez `node Gra/Narzedzia/warianty.mjs "plik.mp3" "Mockupy/demo" --demo`. Skrypt korzysta z szablonu sceny, `warianty.css`, zdjęć i dostarczonego nagrania. Pliki źródłowe zostają bez zmian.
 - Przeglądarka korzysta z lokalnego Minion Pro lub kroju zastępczego. Pisząc scenę z cytatem, zachowaj źródło i odróżnij tekst archiwalny od fikcji.
 
 ## Cytaty i kontekst
@@ -23,4 +27,4 @@ Każda z dodatkowych scen używa jednego autentycznego fragmentu. Reszta dialog�
 
 ## Redakcja II
 
-Sceny edytuj w 17-Scenariusz.txt. Znaczniki i komenda są w zbuduj_17.cjs. Uruchom `node Handoff/zbuduj_17.cjs` z folderu projektu. Generator czyta kalendarz i epilogi. Wykrywa odwróconą kolejność kart i powrotów. Do odświeżenia porównania używa kopii Archiwum/Przed-redakcja-II. Bez tej kopii pozostawia porównanie bez zmian. Przy dodawaniu scen zaktualizuj też odsyłacze kalendarza.
+Sceny edytuj w 17-Scenariusz.txt. Znaczniki i komenda są w zbuduj_17.cjs. Uruchom `node Gra/Narzedzia/zbuduj_17.cjs` z folderu projektu. Generator czyta kalendarz i epilogi. Wykrywa odwróconą kolejność kart i powrotów. Do odświeżenia porównania używa kopii Archiwum/Przed-redakcja-II. Bez tej kopii pozostawia porównanie bez zmian. Przy dodawaniu scen zaktualizuj też odsyłacze kalendarza.

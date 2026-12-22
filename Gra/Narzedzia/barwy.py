@@ -52,7 +52,7 @@ def barwy(doc):
         return pattern.sub(name,part)
     return re.sub(r'<(style|title|script|figcaption|blockquote)\b[^>]*>.*?</\1>|<!--.*?-->|<[^>]+>|[^<]+',mark,doc,flags=re.S)
 if __name__=='__main__':
-    for file in sorted(Path(__file__).parent.glob('*.html')):
+    for file in sorted((Path(__file__).resolve().parent.parent / 'Scenariusz').glob('*.html')):
         before=file.read_text(encoding='utf-8')
         after=barwy(before)
         assert barwy(after)==after, file

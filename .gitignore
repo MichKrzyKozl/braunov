@@ -8,8 +8,13 @@
 /The-Third-Step.md
 /Trzeci-krok.md
 
-# Paczki przekazania, pliki lokalne i robocze
-/output/
+# Lokalne wersje z osadzonym nagraniem i zrzuty robocze
+/Mockupy/demo/
+/Mockupy/UI/
+/Mockupy/Zrzuty/
+
+# Eksporty i pliki tymczasowe
+*.zip
 /tmp/
 __pycache__/
 *.py[cod]
@@ -20,9 +25,3 @@ __pycache__/
 node_modules/
 Thumbs.db
 .DS_Store
-
-# Lokalne pliki przekazania Braunova
-/Eksporty/
-/BRAUNOV-Projekt.zip
-/DLA-CHATGPT.txt
-/START.html

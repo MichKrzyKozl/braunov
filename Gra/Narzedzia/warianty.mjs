@@ -1,10 +1,10 @@
-// node Handoff/warianty.mjs "ścieżka do MP3" "katalog wyjściowy" [--demo]
+// node Gra/Narzedzia/warianty.mjs "ścieżka do MP3" "katalog wyjściowy" [--demo]
 import {readFileSync, writeFileSync, mkdirSync} from 'node:fs';
 import {join} from 'node:path';
 
 const [, , music, destination] = process.argv;
 if (!music || !destination) throw Error('Podaj plik MP3 i katalog wyjściowy.');
-const read = name => readFileSync(new URL(name, import.meta.url));
+const read = name => readFileSync(new URL(name === 'warianty.css' ? name : '../Scenariusz/' + name, import.meta.url));
 const template = read('Przysiega.html').toString();
 const style = read('warianty.css').toString();
 const sound = readFileSync(music).toString('base64');

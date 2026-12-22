@@ -1,6 +1,6 @@
 # Pierwszy tydzień · Koalicja Obywatelska
 
-**Redakcja II** · [Niedziela bez partii](17-Scenariusz.html) · [Porównanie wersji](17-Zmiany.html)
+**Redakcja IV** · [Do trzynastego grudnia](19-Rok.html) · Otwarcie i roboczy zbiór epilogów. Dialogi są fikcyjne.
 
 ## 13 grudnia 2027 · Pałac Prezydencki
 
@@ -14,63 +14,65 @@ Na tablicy zapaliło się 219 zielonych świateł i 218 czerwonych. Dwudziestu t
 
 ## 15–19 grudnia · Ci, którzy zostali
 
-Karol Nawrocki zapowiedział, że 3 maja otworzy doradczy Kongres Narodu. Po południu premier rozdał dziennikarzom projekt nowej konstytucji. W miejscu Senatu widniała Izba Wspólnot. O tym, które organizacje mają prawo w niej zasiadać, miał zdecydować pierwszy Kongres.
+Na posiedzeniu zarządu rozebraliśmy na części cztery strony umowy koalicyjnej. Zgodnie z umową PiS dostał więcej ministerstw niż obaj jego partnerzy łącznie. W zamian prezes zgodził się, żeby ministra odpowiedzialnego za przygotowanie Kongresu wskazała Korona.
+
+W październiku złożyliśmy ludowcom ofertę wspólnego rządu. W listopadzie przyjęli ją ostatni z naszych partnerów. Do dwustu trzydziestu jeden wciąż brakowało trzynastu. W tej sprawie nie zmieniło się nic.
+
+Za to na prawicy w ciągu jednej nocy znalazło się trzech kandydatów na premiera gotowych ustąpić. Czwarty miał pięćdziesięciu dwóch posłów. Oświadczył, że jeżeli premierem zostanie ktokolwiek inny, z przyjemnością zasiądzie w ławach opozycji.
+
+Prezydent Nawrocki zapowiedział, że 3 maja otworzy doradczy Kongres Narodu. Po południu premier rozdał dziennikarzom projekt nowej konstytucji. W miejscu Senatu widniała Izba Wspólnot.
 
 Z Pałacu zadzwoniono do Sikorskiego z prośbą o egzemplarz. Wysłaliśmy go przez kierowcę. Po godzinie poproszono o drugi, tym razem z załącznikami.
 
-Tusk zażądał nowych wyborów. Nasz wniosek poparło pięć klubów opozycji. Jeszcze mówił, kiedy w sekretariacie pojawiła się pierwsza delegacja prezydentów miast. Trzaskowski przywiózł wykaz sal, drukarni i ludzi gotowych znów zasiąść w komisjach.
-
-Na końcu leżała uchwała warszawskiego koła KO. Ci sami ludzie, którzy w październiku pilnowali nam urn do szóstej rano, żądali prawyborów na przewodniczącego partii.
-
-Tusk przeczytał uchwałę. Zapytał, czy w innych miastach też już głosowano.
-
-W sobotę Kaczyński zapewnił, że po uchwaleniu budżetu Braun odda urząd. W niedzielę zadzwonił do nas szef jednego z powiatowych kół PiS na Podkarpaciu.
-
-Chciał wiedzieć, czy w naszym biurze można jeszcze wynająć salę na zebranie. W jego własnym trwało zbieranie podpisów za usunięciem prezesa.
-
-– Którego prezesa? – zapytaliśmy.
-
 ## 20–22 grudnia · Pierwsze audiencje
 
-[Delegacje, zaproszenia i pierwsze bony skarbowe](12-Plan-wydarzen.html#D01)
+Od rana czekaliśmy na odpowiedź premiera w sprawie spotkania przewodniczących klubów. O jedenastej telewizja pokazała, kto zajął naszą godzinę.
 
-Posłanki Lewicy przyniosły nam listę stowarzyszeń skreślonych przez wojewodów. Razem miało drugą. Dwa nazwiska się powtarzały. Oba należały do działaczy „Solidarności”.
+Starszy cechu z Siedlec rozłożył na stole mapę powiatu. Od siedmiu lat jeździł do Warszawy w sprawie praktyk zawodowych. Dziś po raz pierwszy dojechał dalej niż do kancelarii podawczej. Kiedy skończył, Braun przesunął mapę w stronę ministra i kazał mu wskazać szkołę, do której posłałby własnego syna.
 
-Jeden z nich czekał na korytarzu. Przez piętnaście lat przywoził ludzi na demonstracje przeciwko nam. Spytał, czy wolno mu wejść ze sztandarem.
+Do wieczora w naszym biurze odebraliśmy jedenaście telefonów z pytaniem, jak się dostać na Kongres.
 
-## Ostatnie słowo | 23 grudnia 2027 | Czwartek
+Posłanki Lewicy przyniosły nam listę stowarzyszeń skreślonych przez ministerstwo. Razem miało drugą. Dwa nazwiska się powtarzały. Oba należały do działaczy „Solidarności”.
 
-### Godzina 08.10   ·   Nowogrodzka
+Jeden czekał na korytarzu. Przez piętnaście lat przywoził ludzi na demonstracje przeciwko nam. Spytał, czy wolno mu wejść ze sztandarem.
 
-Rankiem w internecie ukazał się projekt wspólnych list Korony i Konfederacji. Mentzen dostał wielkie miasta. Bosak układał wschód kraju. Na pierwszych miejscach w trzydziestu okręgach rozpoznaliśmy ludzi, którzy we wtorek głosowali za rządem jako posłowie PiS.
+Zanim zdążyliśmy odpowiedzieć, posłanka z ostatniego rzędu zdjęła z zawiasów drugie skrzydło drzwi.
 
-Po raz pierwszy od przegranych wyborów Jarosław Kaczyński poprosił o rozmowę z Donaldem Tuskiem.
+## Trzynastu | 23 grudnia 2027
 
-### Godzina 12.00   ·   Kancelaria Premiera
+### 08.10 · Nowogrodzka
 
-> „Tak mi dopomóż Bóg.”
+Na świątecznym spotkaniu klubu PiS zabrakło delegacji kolejarzy. Od dwudziestu lat przywozili na nie światło betlejemskie. W tym roku skarbnik związku przysłał prezesowi pocztą kopię odmowy dopuszczenia do Kongresu. Podkreślił uzasadnienie.
 
-Przy tych słowach w poniedziałek Braun odwrócił głowę w stronę prezydenta. Teraz telewizja puściła ten fragment jeszcze raz. Potem na ekranie pojawił się ten sam człowiek, w gabinecie premiera, już bez Nawrockiego.
+„Organizacja reprezentowana przez inny podmiot”.
 
-Premier wezwał swoich posłów do poparcia naszego wniosku o skrócenie kadencji Sejmu.
+### 12.00 · Kancelaria Premiera
 
-### Godzina 12.04   ·   Klub KO
+Braun wręczył kolejarzom pierwsze bony na pokrycie zaległych wypłat. Telewizja pokazała, jak związkowiec zdejmuje czapkę, żeby się przeżegnać. Był to ten sam człowiek, który wczoraj przyszedł do nas ze sztandarem.
 
-Z sali obok dobiegły oklaski. Tam siedzieli nasi młodzi. Od wtorku dzwonili do posłów prawicy, prosząc dokładnie o to.
+Zadzwoniliśmy pogratulować. Poprosił, żebyśmy wstrzymali się z gratulacjami do marca. W marcu przypadał termin wykupu.
 
-Potrzebowaliśmy 307 głosów. Do naszych 218 Braun i Bosak właśnie dołożyli 108. Razem 326. PiS mógł głosować przeciw w komplecie. Gdybyśmy wygrali głosowanie, do nowych wyborów poprowadziłby kraj rząd Grzegorza Brauna.
+Zapytaliśmy, kto w takim razie będzie ich reprezentował na Kongresie.
 
-Sekretarka Tuska położyła na stole kartkę. Od czterech minut na drugiej linii czekał Jarosław Kaczyński.
+– A ten pan, co za mną trzymał czapkę.
 
-Donald podniósł słuchawkę. Przez dłuższą chwilę słuchał. Potem włączył głośnik i poprosił, żeby prezes powtórzył to przy nas.
+### 12.04 · Klub KO
+
+Kaczyński zadzwonił osobiście. Donald słuchał przez chwilę, po czym włączył głośnik i poprosił, żeby prezes powtórzył to przy nas.
 
 – Powiedziałem, że mam dla pana trzynastu posłów.
 
-– Słyszałem, Jarku. Powtórz nazwisko premiera.
+Na odwrocie kartki świątecznej ktoś napisał 218 + 13. Donald podsunął mu długopis.
+
+– Kogo proponujesz na jego miejsce?
+
+– To już sobie Braun wybierze.
+
+Dopiero wtedy przyszło nam do głowy zapytać, którego ministra mamy odwołać.
 
 # Epilogi
 
-Dwanaście wariantów. [Warunki w planie kampanii](12-Plan-wydarzen.html#koniec).
+Dwanaście tekstów do adaptacji. [Nowe zasady finału](19-Rok.html#final). Sceny po zwycięstwie KO są wyłącznie epilogami. Przejęcie władzy przez Bosaka lub Pałac w czerwcu otwiera drugą połowę gry.
 
 ## I | Jeszcze Polska nie zginęła | Warszawa   /   Noc wyborcza
 

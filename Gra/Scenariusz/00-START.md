@@ -1,6 +1,10 @@
 # Braunov | Od czego zacząć
 
-**Redakcja II** · [Niedziela bez partii](17-Scenariusz.html) · [Porównanie wersji](17-Zmiany.html)
+**[Przekazanie kolejnemu modelowi](00-Przekazanie.md)** · [Partie i rozłamy KO](20-Partie.html) · [Otwarte propozycje](20-Partie.html#decyzje)
+
+**[Do trzynastego grudnia · redakcja IV](19-Rok.html)** · Rok kryzysu 2027–2028. [27 czerwca](19-Rok.html#noc) · [Trzej przeciwnicy](19-Rok.html#lato) · [Finał](19-Rok.html#final)
+
+Wcześniejsze wersje · [Trzynastu](18-Trzynastu.html) · [Niedziela bez partii](17-Scenariusz.html) · [Zmiany I–II](17-Zmiany.html)
 
 **Dla gracza** · [Przysięga](Przysiega.html) to klikalne otwarcie z 13 grudnia 2027. Potem można osobno wypróbować [poparcie i gospodarkę](12-Plan-wydarzen.html#bony) oraz [losy lewicy i Polski 2050](12-Plan-wydarzen.html#proba).
 
@@ -8,7 +12,9 @@
 
 **[Drogi partii](16-Drogi-partii.html)** · Wspólna próba dla ośmiu klubów. Wybory KO wpływają na kongresy, następców i warunki współpracy.
 
-## Bieżące materiały
+## Materiały do adaptacji
+
+Scenariusz 01 zawiera nowe otwarcie i robocze epilogi. Kalendarz, próby, drogi partii i plan produkcji są z redakcji II.
 
 | Dokument | Kiedy zajrzeć |
 |---|---|
@@ -22,6 +28,6 @@
 
 ## Materiały pomocnicze
 
-[Sceny z cytatami](05-Sceny-archiwalne.md) i [notatki ustrojowe](06-Ustroje-i-wydarzenia.html) dostarczają materiału do pisania. [Dwa czwarte czerwca](07-Dwa-czwarte-czerwca.html) oraz [Ostatnie cztery głosy](08-Ostatnie-cztery-glosy.html) pokazują jeden przebieg rokowań. [Zmiana miejsc](09-Zmiana-miejsc.html) i [Granice lojalności](10-Stan-klubu.html) zawierają warianty dialogów. Przy rozbieżnościach o przebiegu gry rozstrzygają 12 i 13.
+[Sceny z cytatami](05-Sceny-archiwalne.md) i [notatki ustrojowe](06-Ustroje-i-wydarzenia.html) dostarczają materiału do pisania. [Dwa czwarte czerwca](07-Dwa-czwarte-czerwca.html) oraz [Ostatnie cztery głosy](08-Ostatnie-cztery-glosy.html) pokazują jeden przebieg rokowań. [Zmiana miejsc](09-Zmiana-miejsc.html) i [Granice lojalności](10-Stan-klubu.html) zawierają warianty dialogów. Przy rozbieżnościach pierwszeństwo ma [zarys IV](19-Rok.html).
 
-Poprzednia redakcja jest w lokalnym katalogu `Archiwum/KO-17-XII/`. Nie przenoś z niej dat ani dawnych reguł do bieżącego planu.
+Starsze materiały są w lokalnym katalogu `Archiwum/KO-17-XII/`. Nie przenoś z niej dat ani dawnych reguł do bieżącego planu.

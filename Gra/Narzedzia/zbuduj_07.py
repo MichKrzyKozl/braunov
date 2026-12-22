@@ -4,7 +4,7 @@ import sys, json
 from barwy import barwy
 from html import escape as esc
 
-HERE=Path(__file__).resolve().parent
+HERE=(Path(__file__).resolve().parent.parent / 'Scenariusz')
 stem='07-Dwa-czwarte-czerwca'
 PDF=HERE/(stem+'.pdf')
 data=json.loads((HERE/(stem+'.json')).read_text(encoding='utf-8'))
