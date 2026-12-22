@@ -1,228 +1,303 @@
 <!doctype html>
 <html lang="pl">
-<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pierwszy tydzień · 13 grudnia 2027</title>
-<style>
-@font-face {
+<title>Pierwszy tydzień · Gabinet</title>
+<style>@font-face {
   font-family: Minion;
-  src: local("Minion Pro"), local("MinionPro-Regular"), url("file:///C:/Program%20Files/Adobe/Adobe%20Media%20Encoder%202027/pdfl/Fonts/MinionPro-Regular.otf");
+  src: local("Minion Pro"), local("MinionPro-Regular");
 }
 * { box-sizing: border-box }
 body {
-  margin: 0;
-  background: #0c1118;
-  color: #eee8dc;
-  font: 21px/1.39 Minion, "Minion Pro", Georgia, serif;
+  --panel: rgba(15,29,59,.95);
+  --line: #a49578;
+  --accent: #ffce89;
+  --muted: #c3c6d1;
+  --ink: #fffaf0;
+  margin: 0 auto;
+  padding: 3vh 2vw;
+  max-width: 1350px;
+  color: var(--ink);
+  background: #141928;
+  font: 20px/1.3 Minion,"Minion Pro",Georgia,serif;
 }
-main { width: min(1050px, 94%); margin: auto }
-article { display: none; padding: 5vh 0 2em }
-article:target, main:not(:has(:target)) #s1 { display: block }
-header, footer { display: flex; justify-content: space-between; align-items: center; gap: .6em }
-header, footer { font-size: .82em; color: #b7c1ce }
-header { padding: .65em 0; border-block: 1px solid #54606b }
-header span { color: #ff9348; font-size: 1.17em }
-h1 { text-align: center; font-size: clamp(42px,5vw,68px); font-weight: normal; margin: .36em 0; line-height: 1.1 }
-section { display: grid; grid-template-columns: 39% 61%; background: #151f2c; border-block: 1px solid #887962 }
-figure { margin: 0; position: relative; min-height: 425px; background: #171d26 }
-img { position: absolute; width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.05) }
-figcaption { position: absolute; inset: auto 0 0; padding: 4em 1.25em 1em; background: linear-gradient(transparent,#070c13f7); color: #e0e3e5; font-size: .69em }
-a { color: inherit; text-underline-offset: .18em }
-a:hover { color: #ffcb93 }
-.copy { padding: clamp(24px, 3.3vw, 46px); display: flex; flex-direction: column; justify-content: center }
-h2 { color: #efc691; font-size: 1.49em; font-weight: normal; font-style: italic; line-height: 1.13; margin: 0 0 .76em; text-wrap: balance }
-p { margin: 0 0 .78em }
-p:last-of-type { margin-bottom: 0 }
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: center/cover url("fotografie/sejm-chamber.jpg");
+  filter: grayscale(1) brightness(.66);
+}
+header,footer {
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto;
+  text-align: center;
+  background: var(--panel);
+  padding: .4em 1em;
+  font-size: .88em;
+}
+header b { color: var(--accent); margin-right: 1em }
+footer { font-size: .68em; color: var(--muted) }
+.layout {
+  display: grid;
+  grid-template-columns: 25% 52% 23%;
+  align-items: start;
+}
+aside,main {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  padding: 1em;
+  box-shadow: 0 5px 16px #0005;
+}
+aside { text-align: center; font-size: .86em }
+main { min-width: 0; padding: 0 }
+article { display: none; padding: 1.15em 1.45em; outline: none; scroll-margin-top: 12vh }
+article:target, main:not(:has(:target)) #s1 { display: flow-root }
+h1,h2 { text-align: center; line-height: 1.12; font-variant: small-caps; letter-spacing: .035em }
+h1 { margin: 0 0 .65em; font-size: 1.56em }
+h2 { font-size: 1.17em; margin: 1em 0 .55em }
+aside h2 { border-block: 1px solid var(--line); padding: .28em 0 }
+aside h2:first-child { margin-top: 0 }
+aside p { margin: .4em 0 }
+aside dl,aside dd { margin:0 }
+.club,.seats { min-width:0; font-size:clamp(15px,1.34vw,17.5px); line-height:1.24 }
+.club .calendar { font-size:1.34em; color:var(--accent); padding:.3em 0 }
+.identity { margin:.85em 0 }
+.identity strong { display:block; font-size:1.18em; line-height:1.12; margin-bottom:.16em }
+.identity span,.during-oath { font-style:italic }
+.offices dt { font-variant:small-caps; letter-spacing:.04em; color:var(--muted) }
+.offices dd { margin-top:.08em; font-weight:600 }
+.offices dd + dt { margin-top:.58em }
+.offices .independent { font-size:.92em; font-weight:400 }
+.during-oath { font-weight:400 }
+.after-oath,.layout:has(main article:last-of-type:target) .during-oath { display:none }
+.layout:has(main article:last-of-type:target) .after-oath { display:inline }
+.reports div { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:0 .4em; padding:.22em 0 }
+.reports div + div { border-top:1px solid #d5d9ec20 }
+.reports dd { margin-left:auto; font-style:italic }
+.reports abbr { text-decoration:none }
+.good { color:#9dddac }
+.caution { color:#ffd18d }
+.bad { color:#ff9489 }
+.neutral { color:var(--muted) }
+@media(min-width:981px) and (max-width:1160px) {
+  .gabinet .layout { grid-template-columns: 26.5% 50% 23.5% }
+  .gabinet aside { padding:.76em }
+  .gabinet article { padding:1.1em }
+}
+.bar { display: flex; gap: 1px; height: .8em; margin: 1.2em 0 .7em }
+.bar span { background: currentColor }
+.bar .pis { background:#1A2973; box-shadow:inset 0 0 0 1px #8da1df }
+table { width: 100%; text-align: left; border-collapse: collapse }
+td { padding: .12em 0 }
+td:last-child { text-align: right }
+tfoot { border-top: 1px solid var(--line) }
+tfoot td { padding-top: .5em }
+.seats strong { color: var(--accent) }
+figure { margin: 0 0 .8em }
+figure img { width: 100%; height: clamp(165px,29vh,310px); object-fit: cover; display: block; border: 3px solid #080a0e; filter: grayscale(1) }
+#s2 img,#s8 img { object-position: 50% 32% }
+figcaption { font-size: .65em; margin-top: .35em; color: var(--muted); text-align: center }
+figcaption br { display: none }
+figcaption a:first-child::after { content: " · " }
+a { color: inherit; text-underline-offset: .15em }
+article p { margin: .65em 0; text-indent: 1.3em }
 .oath {
   display: block;
-  margin-top: 1.15em;
-  padding: .62em .8em;
-  border: 1px solid #aa855b;
-  background: #232934;
-  color: #ffce95;
-  text-align: center;
-  font: italic 1.23em/1.18 Minion, "Minion Pro", Georgia, serif;
+  clear: both;
+  margin-top: 1em;
+  padding: .47em .62em;
   text-decoration: none;
-  text-wrap: balance;
+  border: 1px solid var(--line);
+  background: #ffffff0b;
 }
-.oath:hover, .oath:focus-visible { background: #403328; color: #ffe5c4; border-color: currentColor }
-footer { margin-top: 1em }
-.ko { color: #ff9348 }
-.pis { color: #58a7ff }
-.psl { color: #66d574 }
-.pl { color: #ffe354 }
-.rn { color: #92c4b5 }
-.nn { color: #49d6e5 }
-.kkp { color: #efb641 }
-#s9 h2 { font: bold clamp(24px,3vw,41px)/1.13 Arial,sans-serif; text-transform: uppercase; background: #a91626; padding: .55em; color: white; margin: .7em 0 0 }
-#s9 img { filter: none; object-position: center 20% }
-@media (max-width: 760px) {
-  body { font-size: 19px }
-  article { padding-top: .6em }
-  section { display: block }
-  figure { min-height: 0; height: min(40vw, 220px) }
-  img { object-position: center 32% }
-  #s9 figure { height: min(94vw, 370px) }
-  #s9 img { object-fit: contain; object-position: center }
-  figcaption { font-size: 13px; padding: 3em .8em .5em }
-  header, footer { font-size: 15px }
-  header time { text-align: right }
-  .copy { padding: 1.1em }
+.oath:hover,.oath:focus-visible { background: var(--ink); color: var(--panel); outline: 2px solid var(--accent) }
+article:last-of-type img { height: min(45vh,420px); object-fit: contain; background: #11141b; filter: none }
+article:last-of-type h2 { background: #9c1724; color: white; padding: .55em; letter-spacing: 0; font: bold 1.1em/1.2 Arial,sans-serif; text-transform: uppercase }
+.ko { color:#ff9348 }
+.pis { background-color:#1A2973; color:white }
+.psl { color:#74e789 }
+.pl { color:#ffe354 }
+.rn { background-color:#0b6037; color:#f4fff8 }
+.nn { color:#00b9dc }
+.kkp { color:#ffc651 }
+.nl { color:#ff8286 }
+.konf { color:#abb4ff }
+.razem { color:#ff99d9 }
+
+/* Matowy papier i tabela podziału mandatów. */
+.wybory {
+  --panel:#534c41;
+  --ink:#fff9ea;
+  --muted:#e3ddcf;
+  --line:#b6a78b;
+  max-width: 1140px;
 }
+.wybory::before { filter: sepia(.7) brightness(.85) }
+.wybory .layout { gap: 1.2%; grid-template-columns: 23.6% 48% 26% }
+.wybory aside,.wybory main { border: 0 }
+.wybory h1 { font-size: 1.3em; text-transform: uppercase }
+.wybory figure { float: left; width: 46%; margin: 0 .9em .5em 0 }
+.wybory figure img { height: 190px; filter: grayscale(1) sepia(.25); border: 1px solid #d5c9b0 }
+.wybory .seats td:first-child::before { content:""; display:inline-block; background: currentColor; width:.65em; height:.65em; margin-right:.45em }
+.wybory .bar { height: 1.5em }
+.wybory .oath { border-style: dotted }
+.wybory article:last-of-type figure { float:none; width:100% }
+
+/* Jednoszpaltowy dziennik. */
+.gazeta {
+  --ink:#291f14;
+  --panel:#fbf6ed;
+  --muted:#605244;
+  --line:#93816c;
+  --accent:#9a470b;
+  max-width: 790px;
+  font-size: 22px;
+}
+.gazeta::before { filter: sepia(.65) brightness(.4) }
+.gazeta .layout { display:block }
+.gazeta header { width:100%; border-top:5px double; padding:.7em }
+.gazeta h1 { font-size: 1.85em; letter-spacing: 0; font-variant:normal; border-bottom: 3px double; padding-bottom:.3em }
+.gazeta figure { width: 41%; float:right; margin:0 0 .75em 1.15em }
+.gazeta figure img { height: 215px; border:0 }
+.gazeta article p:first-of-type { text-indent:0 }
+.gazeta article p:first-of-type::first-letter { float:left; font-size:3.2em; line-height:.86; margin:.05em .07em 0 0 }
+.gazeta .oath { border:0; border-top:1px solid var(--line); font-style:italic; font-weight:bold; text-align:center; padding-top:.85em }
+.gazeta .ko { color:#aa4400 }
+.gazeta .pis { background:transparent; color:#1A2973 }
+.gazeta .pl { color:#866000 }
+.gazeta .psl { color:#226535 }
+.gazeta .rn { background-color:transparent; color:#0b6037 }
+.gazeta .nn { color:#00667a }
+.gazeta .kkp { color:#84500b }
+.gazeta article:last-of-type h2 { clear:both }
+
+/* Fotografia pod tekstem i wydzielona przysięga. */
+.kronika {
+  max-width: 975px;
+  --panel:#0e1a34;
+  --line:#ad9371;
+  font-size:22px;
+  padding-top: 8vh;
+}
+.kronika .layout { grid-template-columns: 27% 73% }
+.kronika article { position:relative; isolation:isolate; min-height: 510px; padding: 1.7em 1.7em 4.5em }
+.kronika figure { margin:0 }
+.kronika figure img { position:absolute; inset:0; height:100%; z-index:-1; opacity:.17; border:0 }
+.kronika figcaption { position:absolute; bottom:1.3em; left:5%; width:90% }
+.kronika .oath { margin-top:1.45em; border:0; border-left:3px solid var(--line); font-size:1.15em; padding:.75em 1em; font-style:italic }
+.kronika article:last-of-type img { position:static; height:300px; opacity:1; z-index:auto }
+@media(max-width:980px) {
+  body { padding:1em 3vw; font-size:18px }
+  .layout,.wybory .layout,.kronika .layout { display:flex; flex-wrap:wrap }
+  main { width:100%; order:-1 }
+  .club,.seats { flex:1 1 270px; font-size:16px }
+  .kronika,.gazeta { font-size:19px; padding-top:1em }
+  article,.kronika article { padding:1em }
+  .kronika article { padding-bottom:5em }
+  header b { display:block; margin:0 }
+  .gazeta figure,.wybory figure { float:none; width:100%; margin:0 0 .75em }
+  figcaption br { display:block }
+  figcaption a:first-child::after { content:"" }
+}
+
 </style>
-</head>
-<body>
-<main>
-<article id="s1" tabindex="-1">
-  <header><span>Koalicja Obywatelska</span><time datetime="2027-12-13">Warszawa · 13 grudnia 2027</time></header>
-  <h1>Pierwszy tydzień</h1>
-  <section>
-    <figure>
-      <img src="fotografie/sejm-wiejska.jpg" alt="Wejście do Sejmu, 2007" loading="lazy">
-      <figcaption><a href="https://commons.wikimedia.org/wiki/File:Sejm_rp_front_20070103.jpg">Wejście do Sejmu, 2007</a><br>Piotr Waglowski · <a href="https://creativecommons.org/publicdomain/mark/1.0/">Domena publiczna</a></figcaption>
-    </figure>
-    <div class="copy">
-      <h2>Zaproszenie z Pałacu</h2>
-      <p>Jeszcze wczoraj przewodniczący naszego klubu zapewniał widzów TVN24, że wiosną pójdziemy do urn. W sekretariacie zdążono już powielić projekt uchwały o powołaniu sztabu wyborczego.</p>
-      <p>Dziś rano przyniesiono nam zaproszenia na uroczystość powołania Rady Ministrów.</p>
-      <a class="oath" href="#s2">„Obejmując urząd Prezesa Rady Ministrów…”</a>
-    </div>
-  </section>
-  <footer><span>Historia alternatywna</span><span>1 / 9</span></footer>
-</article>
-<article id="s2" tabindex="-1">
-  <header><span>Koalicja Obywatelska</span><time datetime="2027-12-13">Warszawa · 13 grudnia 2027</time></header>
-  <h1>Pierwszy tydzień</h1>
-  <section>
-    <figure>
-      <img src="fotografie/tusk.jpg" alt="Donald Tusk, 2025" loading="lazy">
-      <figcaption><a href="https://commons.wikimedia.org/wiki/File:Donald_Tusk_2025.jpg">Donald Tusk, 2025</a><br>Gov.pl · <a href="https://creativecommons.org/licenses/by/3.0/pl/">CC BY 3.0 PL</a></figcaption>
-    </figure>
-    <div class="copy">
-      <p>W październiku mieliśmy wszelkie powody do zadowolenia. Po raz pierwszy od szesnastu lat <span class="ko">Koalicja Obywatelska</span> wygrała wybory do Sejmu. Donald Tusk pozwolił sobie nawet na żart, że tym razem zwyciężyliśmy również formalnie.</p>
-      <p>Przy stole zarezerwowanym dla naszych koalicjantów nikt się nie śmiał.</p>
-      <a class="oath" href="#s3">„…uroczyście przysięgam…”</a>
-    </div>
-  </section>
-  <footer><span>Historia alternatywna</span><span>2 / 9</span></footer>
-</article>
-<article id="s3" tabindex="-1">
-  <header><span>Koalicja Obywatelska</span><time datetime="2027-12-13">Warszawa · 13 grudnia 2027</time></header>
-  <h1>Pierwszy tydzień</h1>
-  <section>
+<body class="gabinet">
+
+<div class="layout"><aside class="club" aria-label="Stan partii">
+  <h2 class="calendar"><time datetime="2027-12">Grudzień 2027</time></h2>
+  <div class="identity">
+    <strong class="ko">Koalicja Obywatelska</strong>
+    <span>W opozycji</span>
+  </div>
+  <dl class="offices">
+    <dt>Przywództwo partii</dt>
+    <dd>Donald Tusk</dd>
+  </dl>
+  <h2>Nastroje frakcji</h2>
+  <dl class="reports"><div><dt>Liberałowie</dt><dd class="good">spokojni</dd></div><div><dt>Samorządowcy</dt><dd class="bad">niezadowoleni</dd></div><div><dt>Progresywiści</dt><dd class="caution">zaniepokojeni</dd></div><div><dt>Konserwatyści</dt><dd class="good">spokojni</dd></div>
+  </dl>
+  <h2>Relacje z partiami</h2>
+  <dl class="reports"><div><dt class="nl">Nowa Lewica</dt><dd class="good">dobre</dd></div><div><dt class="psl">PSL</dt><dd class="caution">napięte</dd></div><div><dt class="pl">Polska 2050</dt><dd class="caution">chłodne</dd></div><div><dt class="razem">Razem</dt><dd class="neutral">poprawne</dd></div><div><dt class="pis">PiS</dt><dd class="bad">wrogie</dd></div><div><dt class="konf">Konfederacja</dt><dd class="bad">wrogie</dd></div><div><dt class="kkp"><abbr title="Konfederacja Korony Polskiej">KPP</abbr></dt><dd class="bad">wrogie</dd></div>
+  </dl>
+</aside><main><article id="s1" tabindex="-1">
+    <h1>Przekazanie władzy</h1>
     <figure>
       <img src="fotografie/tusk-cabinet.jpg" alt="Trzeci rząd Donalda Tuska, 2023" loading="lazy">
       <figcaption><a href="https://commons.wikimedia.org/wiki/File:Third_Government_of_Donald_Tusk.jpg">Trzeci rząd Donalda Tuska, 2023</a><br>KPRM · <a href="https://creativecommons.org/licenses/by/3.0/pl/">CC BY 3.0 PL</a></figcaption>
     </figure>
-    <div class="copy">
-      <p>Klęska <span class="psl">ludowców</span> i fatalny wynik <span class="pl">Polski 2050</span> kosztowały nas większość. Pocieszaliśmy się, że Sławomir Mentzen wykluczył udział w rządzie Jarosława Kaczyńskiego. Prezes <span class="pis">PiS</span> równie stanowczo wykluczył oddanie teki premiera Mentzenowi.</p>
-      <p>Obaj dotrzymali słowa.</p>
-      <a class="oath" href="#s4">„…że dochowam wierności postanowieniom Konstytucji…”</a>
-    </div>
-  </section>
-  <footer><span>Historia alternatywna</span><span>3 / 9</span></footer>
-</article>
-<article id="s4" tabindex="-1">
-  <header><span>Koalicja Obywatelska</span><time datetime="2027-12-13">Warszawa · 13 grudnia 2027</time></header>
-  <h1>Pierwszy tydzień</h1>
-  <section>
+    <p>Już w noc wyborczą wiedzieliśmy, że oddamy władzę. Przez następne siedem tygodni z pewną satysfakcją obserwowaliśmy, jak trzy zwycięskie ugrupowania usiłują ustalić, komu właściwie mamy ją oddać.</p>
+      <p>Dziś, w czwartą rocznicę zaprzysiężenia naszego rządu, prezydent Karol Nawrocki odbiera przysięgę od nowego premiera.</p>
+      <a class="oath" href="#s2">„Obejmując urząd Prezesa Rady Ministrów, uroczyście przysięgam…”</a>
+  </article>
+<article id="s2" tabindex="-1">
+    <h1>Pierwszy tydzień</h1>
     <figure>
       <img src="fotografie/sejm-chamber.jpg" alt="Sala posiedzeń Sejmu, 2023" loading="lazy">
       <figcaption><a href="https://commons.wikimedia.org/wiki/File:Sejm_Sala_Plenarna_AB.jpg">Sala posiedzeń Sejmu, 2023</a><br>Andrzej Barabasz · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></figcaption>
     </figure>
-    <div class="copy">
-      <p>Pierwsze wątpliwości naszły nas przy wyborze marszałka Sejmu. Wbrew zaleceniom kierownictwa kilkudziesięciu posłów <span class="pis">Prawa i Sprawiedliwości</span> zagłosowało za Krzysztofem Bosakiem.</p>
-      <p>Kiedy Bosak obejmował przewodnictwo nad obradami, z ław prawicy rozległo się „Bóg, Honor, Ojczyzna!”.</p>
-      <p>Na Nowogrodzkiej obradowano do czwartej nad ranem.</p>
-      <a class="oath" href="#s5">„…i innym prawom Rzeczypospolitej Polskiej…”</a>
-    </div>
-  </section>
-  <footer><span>Historia alternatywna</span><span>4 / 9</span></footer>
-</article>
-<article id="s5" tabindex="-1">
-  <header><span>Koalicja Obywatelska</span><time datetime="2027-12-13">Warszawa · 13 grudnia 2027</time></header>
-  <h1>Pierwszy tydzień</h1>
-  <section>
+    <p>Kiedy na pierwszym posiedzeniu Sejmu część posłów <span class="pis">PiS</span> odmówiła poparcia własnemu kandydatowi na marszałka, z naszych ław długo oklaskiwano buntowników.</p>
+      <p>Po przerwie na ich wniosek niemal cały klub <span class="pis">Prawa i Sprawiedliwości</span> zagłosował za Krzysztofem Bosakiem.</p>
+      <a class="oath" href="#s3">„…że dochowam wierności postanowieniom Konstytucji i innym prawom Rzeczypospolitej Polskiej…”</a>
+  </article>
+<article id="s3" tabindex="-1">
+    <h1>Pierwszy tydzień</h1>
     <figure>
       <img src="fotografie/kaczynski.jpg" alt="Jarosław Kaczyński w Sejmie, 2016" loading="lazy">
       <figcaption><a href="https://commons.wikimedia.org/wiki/File:Jaros%C5%82aw_Kaczy%C5%84ski_przemawia_w_Sejmie_RP.jpg">Jarosław Kaczyński w Sejmie, 2016</a><br>Krzysztof Białoskórski, Sejm RP · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></figcaption>
     </figure>
-    <div class="copy">
-      <p>Kaczyński liczył, że groźbą ponownych wyborów wymusi poparcie dla mniejszościowego gabinetu <span class="pis">PiS</span>. Tym razem nawet starzy działacze pytali, co powiedzą w powiatach, gdy prezes odeśle do urn ludzi, którzy właśnie dali prawicy większość.</p>
-      <p>Z tym samym pytaniem zadzwonił do niego prezydent Nawrocki.</p>
-      <p>Nazajutrz rokowania przeniesiono do Pałacu.</p>
-      <a class="oath" href="#s6">„…a dobro Ojczyzny…”</a>
-    </div>
-  </section>
-  <footer><span>Historia alternatywna</span><span>5 / 9</span></footer>
-</article>
-<article id="s6" tabindex="-1">
-  <header><span>Koalicja Obywatelska</span><time datetime="2027-12-13">Warszawa · 13 grudnia 2027</time></header>
-  <h1>Pierwszy tydzień</h1>
-  <section>
+    <p>Po upadku mniejszościowego gabinetu <span class="pis">PiS</span> Jarosław Kaczyński opowiedział się za ponownymi wyborami. W ciągu dwóch dni większość zarządów okręgowych jego partii zażądała wznowienia rokowań z obiema Konfederacjami.</p>
+      <p>Odpisy uchwał przesłano prezydentowi. Dalsze rokowania odbywały się już w Pałacu.</p>
+      <a class="oath" href="#s4">„…a dobro Ojczyzny oraz pomyślność obywateli…”</a>
+  </article>
+<article id="s4" tabindex="-1">
+    <h1>Pierwszy tydzień</h1>
     <figure>
       <img src="fotografie/sejm-chamber.jpg" alt="Sala posiedzeń Sejmu, 2023" loading="lazy">
       <figcaption><a href="https://commons.wikimedia.org/wiki/File:Sejm_Sala_Plenarna_AB.jpg">Sala posiedzeń Sejmu, 2023</a><br>Andrzej Barabasz · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></figcaption>
     </figure>
-    <div class="copy">
-      <p>Przez trzy tygodnie z przyjemnością czytaliśmy poranne gazety. <span class="rn">Narodowcy</span> żądali rewizji traktatów europejskich, <span class="nn">wolnościowcy</span> cięć w wydatkach socjalnych. <span class="pis">PiS</span> odmawiał dyskusji o jednym i drugim.</p>
-      <p>W piątek upadła ostatnia kandydatura na premiera.</p>
-      <p>W sobotę do rozmów zaproszono przedstawicieli <span class="kkp">Korony</span>.</p>
-      <a class="oath" href="#s7">„…oraz pomyślność obywateli…”</a>
-    </div>
-  </section>
-  <footer><span>Historia alternatywna</span><span>6 / 9</span></footer>
-</article>
-<article id="s7" tabindex="-1">
-  <header><span>Koalicja Obywatelska</span><time datetime="2027-12-13">Warszawa · 13 grudnia 2027</time></header>
-  <h1>Pierwszy tydzień</h1>
-  <section>
+    <p>Dwudziestu trzech posłów <span class="pis">PiS</span> publicznie zobowiązało się, że nie poprze rządu z udziałem skrajnej prawicy. Bez nich prawica miała 219 głosów. My z pozostałymi klubami mieliśmy 218.</p>
+      <p>Przy pełnej frekwencji Sejm potrzebował 231 głosów, by wybrać premiera. Termin minął. Teraz premiera powołuje prezydent, a do uzyskania wotum zaufania wystarczy zwykła większość.</p>
+      <p>Dopiero wtedy doceniliśmy staranność, z jaką owych dwudziestu trzech unikało słowa „przeciw”.</p>
+      <a class="oath" href="#s5">„…będą dla mnie zawsze najwyższym nakazem.”</a>
+  </article>
+<article id="s5" tabindex="-1">
+    <h1>Pierwszy tydzień</h1>
     <figure>
       <img src="fotografie/sejm-wiejska.jpg" alt="Wejście do Sejmu, 2007" loading="lazy">
       <figcaption><a href="https://commons.wikimedia.org/wiki/File:Sejm_rp_front_20070103.jpg">Wejście do Sejmu, 2007</a><br>Piotr Waglowski · <a href="https://creativecommons.org/publicdomain/mark/1.0/">Domena publiczna</a></figcaption>
     </figure>
-    <div class="copy">
-      <p>Umowa koalicyjna liczy cztery strony. Pierwszą poświęcono tysiącletniemu dziedzictwu chrześcijańskiej Polski. Na gospodarkę wystarczyło jedno zdanie. Zajmie się nią przyszła Rada Ministrów.</p>
-      <p>Znacznie dokładniej opisano tryb przygotowania nowej konstytucji i pociągnięcia do odpowiedzialności karnej członków naszego rządu.</p>
-      <p>Podpisali wszyscy.</p>
-      <a class="oath" href="#s8">„…będą dla mnie zawsze najwyższym nakazem.”</a>
-    </div>
-  </section>
-  <footer><span>Historia alternatywna</span><span>7 / 9</span></footer>
-</article>
-<article id="s8" tabindex="-1">
-  <header><span>Koalicja Obywatelska</span><time datetime="2027-12-13">Warszawa · 13 grudnia 2027</time></header>
-  <h1>Pierwszy tydzień</h1>
-  <section>
-    <figure>
-      <img src="fotografie/tusk.jpg" alt="Donald Tusk, 2025" loading="lazy">
-      <figcaption><a href="https://commons.wikimedia.org/wiki/File:Donald_Tusk_2025.jpg">Donald Tusk, 2025</a><br>Gov.pl · <a href="https://creativecommons.org/licenses/by/3.0/pl/">CC BY 3.0 PL</a></figcaption>
-    </figure>
-    <div class="copy">
-      <p>Z Krakowskiego Przedmieścia dobiega <i>Rota</i>. W Sali Kolumnowej prezydent przysuwa mikrofon nieco bliżej ust premiera.</p>
-      <p>U nas na Wiejskiej ktoś wreszcie zbiera ze stołu projekty uchwały o powołaniu sztabu wyborczego.</p>
-      <a class="oath" href="#s9">„Tak mi dopomóż Bóg.”</a>
-    </div>
-  </section>
-  <footer><span>Historia alternatywna</span><span>8 / 9</span></footer>
-</article>
-<article id="s9" tabindex="-1">
-  <header><span>Koalicja Obywatelska</span><time datetime="2027-12-13">Warszawa · 13 grudnia 2027</time></header>
-  <h1>Pierwszy tydzień</h1>
-  <section>
+    <p>Na mocy zawartej w Pałacu umowy <span class="pis">PiS</span> obejmie większość ministerstw. <span class="konf">Konfederacja</span> ma już marszałka Sejmu, a teraz otrzyma również resort finansów.</p>
+      <p>Spośród 52 posłów <span class="kkp">Konfederacji Korony Polskiej</span> do rządu wejdzie tylko dwóch. Jeden przygotuje obrady Kongresu Narodu, który 3 maja rozpocznie prace nad nową konstytucją.</p>
+      <p>Drugi właśnie kończy składać przysięgę.</p>
+      <a class="oath" href="#s6">„Tak mi dopomóż Bóg.”</a>
+  </article>
+<article id="s6" tabindex="-1">
+    <h1>Pierwszy tydzień</h1>
     <figure>
       <img src="fotografie/grzegorz-braun.jpg" alt="Grzegorz Braun, 2024" loading="lazy">
       <figcaption><a href="https://multimedia.europarl.europa.eu/en/photo/polish-meps-official-portraits-10th-parliamentary-term_20240624_BRAUN_Grzegorz_PL_004">Grzegorz Braun, 2024</a><br>© Unia Europejska, Parlament Europejski · <a href="https://multimedia.europarl.europa.eu/en/photo/polish-meps-official-portraits-10th-parliamentary-term_20240624_BRAUN_Grzegorz_PL_004">Warunki PE</a></figcaption>
     </figure>
-    <div class="copy">
-      <p>Nawrocki jako pierwszy ściska dłoń nowemu premierowi. Goście wstają z miejsc. Kamera zatrzymuje się na siedzącym w pierwszym rzędzie Jarosławie Kaczyńskim.</p>
-      <p>On również klaszcze.</p>
+    <p>Jutro Sejm zagłosuje nad wotum zaufania. Jeśli choć jeden z tych dwudziestu trzech posłów <span class="pis">PiS</span> zagłosuje z nami, rząd upadnie.</p>
       <h2>Grzegorz Braun premierem Rzeczypospolitej Polskiej</h2>
-    </div>
-  </section>
-  <footer><span>Historia alternatywna</span><span>9 / 9</span></footer>
-</article>
-</main>
-</body>
-</html>
+  </article></main><aside class="seats">
+  <h2>Władze RP</h2>
+  <dl class="offices">
+    <dt>Prezydent</dt>
+    <dd>Karol Nawrocki <span class="independent">(bezpartyjny)</span></dd>
+    <dt>Premier</dt>
+    <dd aria-live="polite"><span class="during-oath">Trwa zaprzysiężenie</span><span class="after-oath">Grzegorz Braun <span class="kkp" title="Konfederacja Korony Polskiej">(KPP)</span></span></dd>
+  </dl>
+  <h2>Sejm XI kadencji</h2>
+  <div class="bar" aria-hidden="true"><span class="ko" style="flex:145"></span><span class="pis" style="flex:134"></span><span class="konf" style="flex:56"></span><span class="kkp" style="flex:52"></span><span class="nl" style="flex:25"></span><span class="psl" style="flex:20"></span><span class="pl" style="flex:14"></span><span class="razem" style="flex:14"></span></div>
+  <table><tbody><tr><td class="ko">KO</td><td>145</td></tr><tr><td class="pis">PiS</td><td>134</td></tr><tr><td class="konf">Konfederacja</td><td>56</td></tr><tr><td class="kkp">Konfederacja Korony Polskiej</td><td>52</td></tr><tr><td class="nl">Nowa Lewica</td><td>25</td></tr><tr><td class="psl">PSL</td><td>20</td></tr><tr><td class="pl">Polska 2050</td><td>14</td></tr><tr><td class="razem">Razem</td><td>14</td></tr></tbody>
+  <tfoot><tr><td>Mandaty</td><td>460</td></tr></tfoot></table>
+  <h2>Opozycja</h2>
+  <p>Pięć klubów · 218 głosów</p>
+  <p>Do większości brakuje <strong>13</strong>.</p>
+</aside></div>
+<footer>Historia alternatywna · <a href="https://commons.wikimedia.org/wiki/File:Sejm_Sala_Plenarna_AB.jpg">Sala posiedzeń · Andrzej Barabasz</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></footer>
+
+</body></html>

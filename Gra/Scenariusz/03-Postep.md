@@ -1,5 +1,13 @@
 # Stan prac | Braunov
 
+**[Dwa porządki · V](21-Rok.html)** · [Wszystkie sceny](21-Rok.html#tekst) · [Różnice względem IV](21-Rok.html#zmiany)
+
+Grywalna wersja robocza obejmuje przysięgę i cały rok do 13 XII 2028. Każde przejście ma 24 tury, 47 decyzji fabularnych i 23 [narady doradców](21-Rok.html#gra/00~) z opcjonalnym zleceniem. 27 czerwca rozstrzyga się sukcesja. Jesienią cztery frakcje KO mogą postawić własne warunki. Finał liczy głosy osiemnastu grup i prowadzi do jednego z dwunastu epilogów.
+
+[Test V](../Narzedzia/sprawdz_21.cjs) na próbie 12 000 przebiegów objął 32 wersje scen, 84 warunkowe akapity, wszystkie epilogi i osiągnięcia. Osobno sprawdza 17 par decyzji, 180 zapisów z naradami, 12 zleceń i odejście każdej frakcji. Pozostaje ocenić tempo podczas gry i wyważyć progi, poparcie oraz wyniki głosowań. Liczby są robocze.
+
+## Poprzedni zarys i jego testy
+
 **[Do trzynastego grudnia · redakcja IV](19-Rok.html)** · [Warunki sukcesji](19-Rok.html#noc) · [Otwarcie i robocze epilogi](01-Scenariusz.md)
 
 13 XII 2027 – 13 XII 2028. Sześć aktów bez wyborów. 4 czerwca rozstrzyga się los ministra. 27 czerwca Braun może zostać, Bosak może zostać premierem, a Nawrocki może uzależnić od siebie nowy gabinet. Latem i jesienią gramy jeden z trzech wariantów. Konstruktywne wotum pięciu klubów przypada na rocznicę. Gra kończy się przed rządami KO.
@@ -8,7 +16,7 @@
 
 ## Zmiany po redakcji IV
 
-[Przekazanie](00-Przekazanie.md) · [13 przemian i cztery frakcje KO](20-Partie.html#ko) · [Proponowany rachunek mandatów](20-Partie.html#liczby). Autor chce większej przewagi Brauna. Propozycję 242 → 233 i zakres 16–19 decyzji pozostawiono do oceny. Przed redakcją V potrzebna jest zgoda autora.
+[Przekazanie](00-Przekazanie.md) · [13 przemian i cztery frakcje KO](20-Partie.html#ko) · [Proponowany rachunek mandatów](20-Partie.html#liczby). Autor chce większej przewagi Brauna. Roboczy układ to 242 → 233. Autor uznał 19 decyzji za zbyt mało i poparł pomysł tur. [Przekazanie](00-Przekazanie.md) zawiera też propozycję rozwoju obozu prezydenckiego oraz rozbieżności arytmetyczne w otwarciu. W V zastosowano już nowy układ mandatów.
 
 ## Sejm w dotychczasowej redakcji IV
 
@@ -25,7 +33,7 @@
 
 Łącznie 460. Podział fikcyjny, zachowany dla ciągłości. KO wygrywa, ale pięć klubów ma tylko 218. W trzecim kroku 111 z PiS, 56 z Konfederacji i 52 z Konfederacji Korony Polskiej głosuje za Braunem. Wynik to 219 za, 218 przeciw, 23 z PiS wstrzymuje się. Powołanie i przysięga poprzedzają głosowanie nad wotum.
 
-## Do opracowania po zgodzie na V
+## Dawny plan prac nad V
 
 1. Rozwinąć sceny drugiego półrocza i przełożyć kalendarz na jeden rok. Nie wracać do terminów z [redakcji III](18-Trzynastu.html).
 2. Sprawdzić poparcie, gospodarkę i realne zobowiązania każdej grupy po podziałach. Zachować koszt każdej utraconej grupy posłów.

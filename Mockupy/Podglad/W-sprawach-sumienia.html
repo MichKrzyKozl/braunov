@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>W sprawach sumienia · Braunov</title>
+<style>
+@font-face {
+  font-family: Minion;
+  src: local("Minion Pro"), local("MinionPro-Regular");
+}
+* { box-sizing: border-box }
+body {
+  --panel: rgba(15,29,59,.95);
+  --line: #a49578;
+  --accent: #ffce89;
+  --muted: #c3c6d1;
+  --ink: #fffaf0;
+  margin: 0 auto;
+  padding: 3vh 2vw;
+  max-width: 1260px;
+  color: var(--ink);
+  background: #141928;
+  font: 20px/1.3 Minion,"Minion Pro",Georgia,serif;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: center/cover url("fotografie/sejm-chamber.jpg");
+  filter: grayscale(1) brightness(.66);
+}
+header,footer {
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto;
+  text-align: center;
+  background: var(--panel);
+  padding: .4em 1em;
+  font-size: .88em;
+}
+header b { color: var(--accent); margin-right: 1em }
+footer { font-size: .68em; color: var(--muted) }
+.layout {
+  display: grid;
+  grid-template-columns: 21% 56% 23%;
+  align-items: start;
+}
+aside,main {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  padding: 1em;
+  box-shadow: 0 5px 16px #0005;
+}
+aside { text-align: center; font-size: .86em }
+main { min-width: 0; padding: 0 }
+article { padding: 1.15em 1.45em; outline: none; scroll-margin-top: 12vh }
+h1,h2 { text-align: center; line-height: 1.12; font-variant: small-caps; letter-spacing: .035em }
+h1 { margin: 0 0 .65em; font-size: 1.56em }
+h2 { font-size: 1.17em; margin: 1em 0 .55em }
+aside h2 { border-block: 1px solid var(--line); padding: .28em 0 }
+aside h2:first-child { margin-top: 0 }
+.club img { width: 58%; display: block; margin: .7em auto; border: 2px solid #090c14; filter: grayscale(1) }
+small { display: block; margin: .45em 0 }
+aside p { margin: .4em 0 }
+aside small:last-child { color: var(--muted); font-size: .73em; margin-top: 1.8em }
+.bar { display: flex; gap: 1px; height: .8em; margin: 1.2em 0 .7em }
+.bar span { background: currentColor }
+.bar .pis { background:#1A2973; box-shadow:inset 0 0 0 1px #8da1df }
+table { width: 100%; text-align: left; border-collapse: collapse }
+td { padding: .12em 0 }
+td:last-child { text-align: right }
+tfoot { border-top: 1px solid var(--line) }
+tfoot td { padding-top: .5em }
+.seats strong { color: var(--accent) }
+figure { margin: 0 0 .8em }
+figure img { width: 100%; height: clamp(165px,29vh,310px); object-fit: cover; display: block; border: 3px solid #080a0e; filter: grayscale(1) }
+#s2 img,#s8 img { object-position: 50% 32% }
+figcaption { font-size: .65em; margin-top: .35em; color: var(--muted); text-align: center }
+figcaption br { display: none }
+figcaption a:first-child::after { content: " · " }
+a { color: inherit; text-underline-offset: .15em }
+article p { margin: .65em 0; text-indent: 1.3em }
+.oath {
+  display: block;
+  clear: both;
+  margin-top: 1em;
+  padding: .47em .62em;
+  text-decoration: none;
+  border: 1px solid var(--line);
+  background: #ffffff0b;
+}
+.oath:hover,.oath:focus-visible { background: var(--ink); color: var(--panel); outline: 2px solid var(--accent) }
+#s9 img { height: min(45vh,420px); object-fit: contain; background: #11141b; filter: none }
+#s9 h2 { background: #9c1724; color: white; padding: .55em; letter-spacing: 0; font: bold 1.1em/1.2 Arial,sans-serif; text-transform: uppercase }
+.ko { color:#ff9348 }
+.pis { background-color:#1A2973; color:white }
+.psl { color:#74e789 }
+.pl { color:#ffe354 }
+.rn { color:#92d8b5 }
+.nn { color:#49d6e5 }
+.kkp { color:#ffc651 }
+.nl { color:#ff8286 }
+.konf { color:#abb4ff }
+.razem { color:#ff99d9 }
+
+
+.chd {color:#9bdeae}
+button,select{font:inherit;color:inherit}
+button {cursor:pointer}
+[hidden]{display:none!important}
+body{max-width:1260px;padding-top:2.4vh;font-size:clamp(18px,2.1vh,20px)}
+header{margin-bottom:0}
+main article{display:flow-root;padding:1.04em 1.38em 1.15em}
+h1{margin-bottom:.55em}
+article p{margin:.5em 0;line-height:1.28}
+article p:first-of-type,article .dialog{text-indent:0}
+figure img{height:clamp(115px,16vh,185px);object-position:50% 49%}
+figure{margin-bottom:.68em}
+figcaption{font-size:.64em}
+.club {font-size:.83em}
+#skutek{display:block;margin-top:.3em}
+#tytul:focus,#tytul2:focus{outline:none}
+@media(min-width:981px){body{padding-top:1.55vh}.club img{max-height:147px;object-fit:cover;object-position:top}.choices{font-size:.94em}.choices label{margin:.5em 0 .2em}}
+
+.oath{width:100%;text-align:left;margin-top:.85em}
+.seats td{padding:.17em 0}
+td:first-child{padding-right:.4em;line-height:1.12}
+td:last-child{vertical-align:bottom;font-variant-numeric:tabular-nums}
+.club img{width:52%;max-width:128px}
+.club .credits{font-size:.77em;margin:.6em 0;color:var(--muted)}
+.club h2,.seats h2{margin-top:.88em}
+.club h2:first-child,.seats h2:first-child{margin-top:0}
+aside .number{font-size:1.2em;line-height:1.1;margin:.3em 0}
+.note{color:var(--muted);font-size:.89em}
+.choices{font-size:.91em;text-align:left;border-top:1px solid var(--line);margin:1em 0 0;padding-top:.7em}
+summary{cursor:pointer;color:var(--accent);text-align:center}
+.choices label{display:block;margin:.75em 0 .25em}
+select{max-width:100%;width:100%;padding:.32em;background:#142442;border:1px solid #a49578}
+.choices .check{display:flex;align-items:center;gap:.45em}
+input{accent-color:var(--accent);margin:0}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.oznacz .zmienna{background:#ffce891a;box-shadow:-3px 0 var(--accent);padding-inline:.4em}
+.result{margin:1em 0 .3em;padding:.6em .2em;border-block:1px solid var(--line);text-align:center;line-height:1.4;font-size:.95em}
+.result>b{display:block}
+#ponow{display:block;margin:1.2em auto .1em;background:none;border:none;color:var(--accent);text-decoration:underline;text-underline-offset:.2em;font-size:.88em}
+footer{line-height:1.5}
+@media(max-width:980px){
+body{font-size:18px;padding:1em 3vw}
+.layout{display:flex;flex-wrap:wrap}
+main{width:100%;order:-1}
+main article{padding:1em}
+aside{flex:1;min-width:min(100%,215px)}
+header b{display:block;margin:0}
+figure img{height:clamp(110px,31vw,200px)}
+h1{font-size:1.42em}
+footer{margin-top:.5em}
+}
+</style>
+</head>
+<body>
+<header><b class="ko">Koalicja Obywatelska</b> Warszawa, 23 czerwca 2028</header>
+<div class="layout">
+<aside class="club">
+<h2>Nasza partia</h2>
+<img src="fotografie/tusk.jpg" alt="Donald Tusk">
+<strong>Donald Tusk</strong>
+<small>Przewodniczący<br><b class="ko">Koalicji Obywatelskiej</b></small>
+<p class="credits"><a href="https://commons.wikimedia.org/wiki/File:Donald_Tusk_2025.jpg">Gov.pl</a> · <a href="https://creativecommons.org/licenses/by/3.0/pl/">CC BY 3.0 PL</a></p>
+<h2>Klub poselski</h2>
+<p class="number"><strong id="liczba">145</strong> posłów</p>
+<p id="klub">Największy klub w Sejmie</p>
+<h2>Konserwatyści</h2>
+<p id="stan">Zerwane rozmowy</p>
+<details class="choices" id="historia" open>
+<summary>Wcześniejsze decyzje</summary>
+<label for="cech">Wybory w Siedlcach</label>
+<select id="cech"><option value="obrona">Broniliśmy cechu</option><option value="powtorka">Chcieliśmy powtórki</option></select>
+<label for="umowa">Porozumienie z PiS</label>
+<select id="umowa"><option value="jawne">Ujawniliśmy treść</option><option value="tajne">Zachowaliśmy poufność</option></select>
+<label class="check"><input id="oznacz" type="checkbox">Wyróżnij zmienny tekst</label>
+<p class="note">Cztery warianty wydarzenia.</p>
+</details>
+</aside>
+<main>
+<article id="s1" aria-labelledby="tytul">
+<h1 id="tytul" tabindex="-1">W sprawach sumienia</h1>
+<figure><img src="fotografie/sejm-wiejska.jpg" alt="Wejście do gmachu Sejmu">
+<figcaption><a href="https://commons.wikimedia.org/wiki/File:Sejm_rp_front_20070103.jpg">Warszawa, Sejm RP, 2007 · Piotr Waglowski</a> · Domena publiczna</figcaption></figure>
+<p>Gdy nasi konserwatyści poprosili o głos w sprawie sumienia, przewodniczący klubu jak zwykle zwolnił nas z dyscypliny.</p>
+<p class="dialog">– Właśnie chcieliśmy, żeby ją pan zarządził.</p>
+<p>Gdański związek kolejarzy wybrał do rokowań z rządem dyżurną ruchu Teresę Wójcik. Minister Brauna odmówił jej miejsca przy stole. Związek jest katolicki. Pani Teresa jest niewierząca.</p>
+<p class="zmienna" id="wspomnienie"></p>
+<p>Wczoraj w zamian za dopuszczenie pozostałych jedenastu delegacji obiecaliśmy ministrowi, że kolejarze powtórzą wybory. O naszej zgodzie dowiedzieli się z radia.</p>
+<p>Pięcioro naszych posłów zażądało, by klub uznał pierwszy wynik. Po raz drugi zdjęliśmy wniosek z porządku obrad. Do Gdańska pojechali na własną rękę.</p>
+<p>O siedemnastej połączono nas z salą obrad w Gdańsku.</p>
+<button type="button" class="oath" id="dalej">„Oddano osiemdziesiąt sześć ważnych głosów…”</button>
+</article>
+<article id="s2" aria-labelledby="tytul2" hidden>
+<h1 id="tytul2" tabindex="-1">Za zgodą zainteresowanych</h1>
+<p>„…z czego na Teresę Wójcik osiemdziesiąt pięć. Na przewodniczącego związku jeden”.</p>
+<p class="dialog">– Dowiedzcie się, kto się wyłamał – polecił ktoś z prezydium.</p>
+<p class="dialog">– Ja – odpowiedziała pani Teresa. Zapomnieliśmy wyłączyć mikrofon.</p>
+<p class="dialog">– Za pierwszym razem też na niego głosowałam.</p>
+<p class="zmienna" id="podpisy"></p>
+<p>Razem z protokołem głosowania dostaliśmy faksem pięć oświadczeń o wystąpieniu z klubu <b class="ko">Koalicji Obywatelskiej</b>. Podpisali je wszyscy, którym rano odmówiliśmy pełnomocnictwa.</p>
+<p>Wieczorem w lokalu użyczonym przez <b class="psl">PSL</b> ogłosili powstanie <b class="chd">Chrześcijańskiej Demokracji</b>. Pierwszą uchwałę przyjęli jednogłośnie. Była to nasza uchwała z dzisiejszego porządku obrad.</p>
+<p>O dwudziestej sekretariat przysłał nam do poprawienia komunikat. Zaczynał się od słów „Dzięki staraniom pięciorga naszych posłów…”</p>
+<button type="button" class="oath" id="koniec">Skreślić „naszych”.</button>
+<div class="result" id="wynik" hidden role="status">
+<b><span class="ko">KO</span> · 145 → 140 &ensp; <span class="chd">Chrześcijańska Demokracja</span> · 5</b>
+<span class="zmienna" id="skutek"></span>
+</div>
+<button type="button" id="ponow" hidden>Przeczytaj z innymi decyzjami</button>
+</article>
+</main>
+<aside class="seats">
+<h2>Sejm XI kadencji</h2>
+<div class="bar" id="bar" aria-hidden="true"></div>
+<table aria-label="Liczebność ugrupowań"><tbody id="mandaty"></tbody>
+<tfoot><tr><td>Mandaty</td><td>460</td></tr></tfoot></table>
+<h2>Opozycja</h2>
+<p id="glosy">Pięć klubów · 218 głosów</p>
+<p>Do większości brakuje <strong id="brak">13</strong>.</p>
+<p class="note" id="osobno" hidden>Chadecy zdecydują o poparciu osobno.</p>
+</aside>
+</div>
+<footer>Historia alternatywna · Scena fikcyjna · <a href="https://commons.wikimedia.org/wiki/File:Sejm_Sala_Plenarna_AB.jpg">Sala posiedzeń · Andrzej Barabasz</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></footer>
+<script>
+'use strict';
+const el = id => document.getElementById(id);
+const wspomnienia = {
+  obrona: 'W lutym, gdy nasz burmistrz unieważnił wybory w siedleckim cechu, sami posłaliśmy tam adwokata. Nasi chadecy przepisali dziś z jego odwołania całe uzasadnienie wniosku. W dwóch miejscach zostało jeszcze słowo „burmistrz”.',
+  powtorka: 'W lutym poparliśmy naszego burmistrza, gdy zarządził powtórne wybory w siedleckim cechu. Żeby uspokoić wówczas chadeków, daliśmy im na piśmie, że był to wypadek wyjątkowy. Dziś rozdali nam po egzemplarzu.'
+};
+const podpisy = {
+  jawne: 'Czwartego czerwca odczytaliśmy przed kamerami umowę z trzynastką z PiS. W Gdańsku puszczono dziś nagranie. Przy słowach „uszanujemy każdy wybór załogi” ktoś poprosił o cofnięcie taśmy. Za drugim razem nasz poseł wstał, podszedł do mikrofonu i poprosił, żeby taśmę puścić do końca. Na końcu słychać było, jak bijemy brawo.',
+  tajne: 'Czwartego czerwca przyrzekliśmy trzynastu posłom PiS, że treść naszej umowy zostanie między nami. Dziś jeden z nich wstał w Gdańsku i zwolnił naszego negocjatora z danego słowa. Nasz poseł odczytał kolejarzom ostatni ustęp umowy. „Uszanujemy każdy wybór załogi”.'
+};
+const skutki = {
+  jawne: 'Kolejarze zapraszają chadeków i trzynastu posłów PiS na wspólne rozmowy. Do nas przysyłają odpis zaproszenia.',
+  tajne: 'Chadecy przekazują kolejarzom tekst umowy. Trzynastu posłów PiS zapowiada, że kolejną podpisze wyłącznie w obecności delegatki.'
+};
+let etap = 0;
+function tekst(){
+  el('wspomnienie').textContent = wspomnienia[el('cech').value];
+  el('podpisy').innerHTML = podpisy[el('umowa').value].replaceAll('PiS','<b class="pis">PiS</b>');
+  el('skutek').innerHTML = skutki[el('umowa').value].replaceAll('PiS','<b class="pis">PiS</b>');
+  document.body.classList.toggle('oznacz',el('oznacz').checked);
+}
+function sejm(rozlam){
+  const lista = [
+    ['KO',rozlam ? 140 : 145,'ko'],['PiS',134,'pis'],['Konfederacja',56,'konf'],
+    ['Konfederacja Korony Polskiej',52,'kkp'],['Nowa Lewica',25,'nl'],
+    ['PSL',20,'psl'],['Polska 2050',14,'pl'],['Razem',14,'razem']
+  ];
+  if(rozlam) lista.push(['Chrześcijańska Demokracja',5,'chd']);
+  el('mandaty').innerHTML = lista.map(([partia,n,kolor]) =>
+    '<tr><td class="'+kolor+'">'+partia+'</td><td>'+n+'</td></tr>').join('');
+  el('bar').innerHTML = lista.map(([,n,kolor]) =>
+    '<span class="'+kolor+'" style="flex:'+n+'"></span>').join('');
+  el('liczba').textContent = lista[0][1];
+  el('klub').textContent = rozlam ? 'Pięcioro posłów odeszło' : 'Największy klub w Sejmie';
+  el('stan').textContent = rozlam ? 'Rozłam' : 'Zerwane rozmowy';
+  const glosy = lista[0][1]+25+20+14+14;
+  el('glosy').textContent = 'Pięć klubów · '+glosy+' głosów';
+  el('brak').textContent = 231-glosy;
+  el('osobno').hidden = !rozlam;
+}
+function pokaz(n){
+  etap = n;
+  el('s1').hidden = n !== 0;
+  el('s2').hidden = n === 0;
+  el('koniec').hidden = n === 2;
+  el('wynik').hidden = el('ponow').hidden = n !== 2;
+  sejm(n > 0);
+  tekst();
+}
+el('dalej').onclick = () => {
+  pokaz(1);
+  el('tytul2').focus({preventScroll:true});
+  window.scrollTo(0,0);
+};
+el('koniec').onclick = () => {
+  pokaz(2);
+  el('ponow').focus({preventScroll:true});
+  el('ponow').scrollIntoView({block:'nearest'});
+};
+el('ponow').onclick = () => {
+  pokaz(0);
+  el('historia').open = true;
+  el('cech').focus({preventScroll:true});
+  if(innerWidth <= 980) el('historia').scrollIntoView({block:'center'}); else window.scrollTo(0,0);
+};
+el('historia').onchange = event => {
+  tekst();
+  if(etap > 0 && event.target === el('cech')) pokaz(0);
+};
+pokaz(0);
+</script>
+</body></html>

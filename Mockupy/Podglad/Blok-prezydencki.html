@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blok Prezydencki · Wyniki wyborów 2029</title>
+<style>
+@font-face{font-family:Minion;src:local("Minion Pro"),local("MinionPro-Regular")}
+*{box-sizing:border-box}
+:root{color-scheme:dark;--paper:#fffaf0;--gold:#dcc393;--muted:#c0c6d6;--rule:#a39274}
+body{margin:0;min-height:100vh;background:#101522;color:var(--paper);font:clamp(17px,2.1vh,22px)/1.28 Minion,"Minion Pro",Georgia,serif;padding:clamp(10px,1.35vh,22px) 2.5vw}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:center 51%/cover url("fotografie/sejm-chamber.jpg") #272727;filter:grayscale(1) brightness(.66)}
+[hidden]{display:none!important}
+h1,h2,h3{font-size:1.55em;line-height:1.12;text-align:center;letter-spacing:.045em;font-weight:600;font-variant:small-caps;margin:0;text-shadow:0 2px 3px #0009}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+h1:focus,h2:focus{outline:none}
+p{margin:.65em 0}
+a{color:inherit;text-underline-offset:.18em}
+button{color:inherit;background:none;border:0;padding:0;cursor:pointer;font:inherit}
+.sub{display:flex;align-items:center;justify-content:center;gap:.78em;color:var(--gold);font-size:.84em;font-variant:small-caps;letter-spacing:.085em;text-align:center;margin-top:.18em}
+.sub::before,.sub::after{content:"";height:1px;flex:1;background:#a3927480}
+#chart{position:relative;width:min(94%,57vh,29.4em);margin:.52em auto .45em;isolation:isolate}
+svg{display:block;width:100%;height:auto;overflow:visible}
+#counter{position:absolute;bottom:.7em;text-shadow:0 1px 5px #101e3c,0 0 9px #101e3c;left:50%;transform:translateX(-50%);text-align:center;pointer-events:none;line-height:1.04;width:35%;font-size:clamp(15px,2.25vh,24px)}
+#counter{transition:opacity .32s ease, transform .32s ease}
+#chart.lot #counter{opacity:0;transform:translate(-50%,.4em);transition:none}
+#count{font-size:1.85em;font-weight:normal;font-variant-numeric:lining-nums tabular-nums}
+#caption{display:block;color:var(--muted);font-size:.86em}
+#chart g{transition:opacity .15s}
+#chart g.dim{opacity:.23}
+.change{display:inline-flex;align-items:center;gap:.25em}
+.change::before{content:"";border-inline:.3em solid transparent}
+.up::before{border-bottom:.55em solid #76de59}
+.down::before{border-top:.55em solid #ff5947}
+.flat::before{border:0;width:.62em;height:.12em;background:#6ccef3}
+.none{color:#9eabc1}
+.sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+footer{font-size:.64em;margin:.55em auto 0;padding:.28em .62em;text-align:center;background:#101d39ef;color:#d0d5df;width:fit-content;max-width:100%}
+#skip{position:absolute;inset:0;width:100%;cursor:pointer;z-index:2}
+main{max-width:40em;margin:0 auto;background:#112040f5;border:1px solid var(--rule);box-shadow:0 6px 25px #0007,0 0 0 3px #0e172caa;padding:.85em 1.45em}
+.sub{font-size:.82em;min-height:1.5em;margin-top:.25em}
+#chart{width:min(97%,49vh,28em);margin:.55em auto}
+#counter{bottom:.45em}
+#count{color:#BFC8CC;font-weight:bold}
+#caption{font-size:.81em;color:var(--paper)}
+#chart g{transition:opacity .15s,fill .18s}
+#chart g.dim{opacity:.18}
+#chart g[data-id="rn"]:not(.lit){stroke:none}#chart.split g[data-id="rn"]{stroke:#519975}#chart g.lit{stroke:white;stroke-width:2}
+table{font-variant-numeric:lining-nums tabular-nums;font-size:.95em;border-collapse:collapse;text-align:right;width:100%;line-height:1.16}
+th{font-weight:400}
+thead th{color:#e4ddce;border-bottom:1px solid #a39274a6;padding:.25em 0 .4em}
+th:first-child{text-align:left}
+tbody th,td{padding:.17em 0}
+thead th:not(:first-child){width:13%}
+thead th:nth-child(2){width:16%}
+td{white-space:nowrap}
+tfoot{color:var(--gold);border-top:1px solid #a39274aa}
+tfoot th,tfoot td{padding-top:.38em}
+.label{display:flex;gap:.45em;align-items:center;text-align:left}
+.label:before{content:'';background:var(--hue);height:.94em;width:.94em;flex-shrink:0}
+.ko .label:before{outline:2px solid #080b10}
+.ko,.pdr,.ko th,.pdr th{font-weight:700}
+.pdr .label:before{outline:2px solid var(--paper)}
+.pdr th,.pdr td{padding-top:.36em;padding-bottom:.3em}
+.member{font-size:.91em;cursor:pointer}
+.member th,.member td{padding:.14em 0}
+.member button{display:block;width:100%;padding-left:1.55em}
+.member .label:before{width:.51em;height:1.03em}
+[data-id="pis"] .label:before{outline:1px solid #8da1df}
+#chart.split g[data-id="pis"]{stroke:#90a4de;stroke-width:1.55}
+.member[data-id="rn"] .label:before{outline:1px solid #509872}
+.member .label{gap:.52em}
+.member + .nn th,.member + .nn td,.detail + .nn th,.detail + .nn td{padding-top:.6em}
+.member.chosen button{color:var(--gold)}
+.member sup{color:var(--gold);line-height:0}
+tbody tr.active{background-color:#fff1cc14}
+.detail td{text-align:left;white-space:normal;padding:.55em .8em .65em 1.4em;background:#070e204d;font-size:.92em;line-height:1.32}
+.detail h2{font-size:1.04em;text-align:left;color:var(--gold);margin:0 0 .3em}
+.detail p{margin:0}
+.note{font-size:.75em;color:#c5ccdc;line-height:1.3;margin:.58em 0}
+#analysis{margin:.65em 0;font-size:.96em}
+#analysis b{color:#BFC8CC}
+nav{display:flex;align-items:center;justify-content:space-between;gap:.5em;flex-wrap:wrap}
+nav button{font-size:.82em;color:var(--gold);border-bottom:1px solid #a3927499}
+nav button:hover{color:white}
+footer{font-size:.7em}
+@media(min-width:700px) and (max-height:820px){
+ body{padding-top:7px}main{padding:.65em 1.25em}
+ #chart{width:min(95%,46vh)}
+ tbody th,td{padding:.13em 0}
+ .member th,.member td{padding:.11em 0}
+}
+@media(max-width:640px){
+ body{padding:7px 1.4vw}main{padding:.9em .68em}
+ h1{font-size:1.4em}.sub{letter-spacing:.025em}
+ table{font-size:clamp(13px,3.8vw,17px)}
+ thead th{font-size:.91em}
+ thead th:nth-child(2){width:17%}
+ .member{font-size:.95em}
+ .member th,.member td,tbody th,td{padding:.27em 0}
+ .member button{padding-left:1.18em}
+ .member .label,.label{gap:.29em}
+ #counter{bottom:.15em;font-size:15px}#caption{font-size:.78em}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<h1>Wyniki wyborów</h1>
+<div class="sub">Sejm XII kadencji　·　2029</div>
+<div id="chart">
+<svg role="img" aria-labelledby="graphTitle" viewBox="0 0 960 480"><title id="graphTitle">Podział 460 mandatów w Sejmie. Obramowanie wskazuje posłów KO.</title></svg>
+<div id="counter"><span id="count"></span><span id="caption">mandatów PdR</span></div>
+<button type="button" id="skip" aria-label="Pomiń animację"></button>
+</div>
+<table id="totals" aria-label="Głosy oraz liczba mandatów przed wyborami i po wyborach">
+<thead><tr><th>Lista</th><th>Głosy</th><th title="Mandaty przed wyborami">Przed</th><th title="Mandaty po wyborach">Po</th><th>Zmiana</th></tr></thead>
+<tbody></tbody><tfoot></tfoot></table>
+<p class="note">Mandaty przed wyborami i po nich. Wcięte wiersze składają się na wynik PdR. Gwiazdka oznacza samodzielnych partnerów. Kliknij nazwę, by poznać historię ugrupowania.</p>
+<p id="analysis"></p>
+<nav><button type="button" id="mode" aria-pressed="false">Pokaż skład bloku na wykresie</button>
+<button type="button" id="replay">Powtórz animację</button></nav>
+</main>
+<footer>Historia alternatywna · Wariant epilogu · <a href="Wyniki-wyborow.html#wyniki">Wyniki z 2027 r.</a> · <a href="https://commons.wikimedia.org/wiki/File:Sejm_Sala_Plenarna_AB.jpg">Sala posiedzeń · Andrzej Barabasz</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></footer>
+<script>
+'use strict';
+// Fikcyjny epilog. Każdy mandat z 2027 r. trafia do dokładnie jednej grupy.
+const start={razem:14,nl:25,ko:145,pl:14,psl:20,pis:134,konf:56,kkp:52};
+// Id, nazwa, kolor, klub w 2027, mandaty przed i po, status (0 włączenie, 1 rozłam, 2 partner), tytuł, opis, setne części procenta wszystkich głosów.
+const grupy=[
+ ['pis','Prawo i Sprawiedliwość','#1A2973','pis',125,144,0,'Ostatni zjazd PiS','Przez pół roku przypominaliśmy wyborcom, kto powierzył Braunowi urząd premiera. Na nadzwyczajnym zjeździe PiS zwolennicy Nawrockiego odczytali naszą broszurę w całości. Wniosek o rozwiązanie partii i wejście do PdR przeszedł tego samego dnia.',2865],
+ ['rn','Ruch Narodowy','#0b6037','konf',26,40,0,'Rozpad Unii Narodowej','Ujawnione przez nas protokoły potwierdziły zwycięstwo ludzi Bosaka w wyborach do izb zawodowych. Gdy Braun odmówił im wstępu na zjazd Unii Narodowej, Bosak wyprowadził z niej Ruch Narodowy. Nawrocki uznał wybranych delegatów i oddał im część miejsc na listach PdR. Za Bosakiem poszło wszystkich 26 posłów.',798],
+ ['chd','Chrześcijańska Demokracja','#eedac1','ko',25,29,0,'Nasi dawni koledzy','Po zerwaniu umowy z załogami odmówiliśmy chadekom prawa do dalszych rozmów w naszym imieniu. Prezydent powierzył im wykonanie tej samej umowy. Na zjeździe zjednoczeniowym reprezentowali już własną partię.',582],
+ ['pl','Polska 2050','#f4dd4b','pl',14,21,0,'Ostatni zjazd Polski 2050','Po fiasku rozmów z ludowcami kolejne koła zamykały biura. Pałac dotrzymał obietnicy dostępu do anteny dla małych ugrupowań. Delegaci Polski 2050 powierzyli prowadzenie swoich poradni ludziom prezydenta i przyjęli statut PdR.',419],
+ ['rp','Rozwój Plus','#98c7ed','pis',9,16,0,'Gwarancje dla przemysłu','Dziewięciu posłów odeszło z PiS w obronie funduszu przemysłowego. Rokowania z Razem utknęły przy prawie załóg do wstrzymania likwidacji fabryki. Gdy prezydent uzyskał wieloletnie gwarancje zamówień, Rozwój Plus przyjął jego program.',315],
+ ['odlam','Z Konfederacji Korony Polskiej','#d49a5b','kkp',7,12,1,'Pierwszych siedmiu','Siedmiu posłów Brauna odmówiło ministrowi prawa do wyznaczania władz katolickich stowarzyszeń. To oni założyli parlamentarny zespół współpracy z prezydentem. Pozostali przy Braunie wystawili odrębną listę.',226],
+ ['psl','PSL','#5ad579','psl',20,25,2,'Własny szyld, wspólna lista','Ludowcy odmówili rozwiązania partii. Prezydent zagwarantował gminom wypłaty z marcowych ugód i przyjął kandydatów wskazanych przez zarządy powiatowe. PSL zachowało własne władze i swobodę głosowania po wyborach.',497],
+ ['sr','Samorządna Rzeczpospolita','#60d6eb','ko',16,21,2,'Mandat z powiatów','Po unieważnieniu przez nas prawyborów szesnastu posłów dołączyło do komitetów samorządowych. Nawrocki przyjął ich listy bez jednej poprawki. Komitety zachowały prawo odwoływania swoich przedstawicieli we władzach bloku.',420]
+];
+const pozostali={...start};
+for(const g of grupy) pozostali[g[3]]-=g[4];
+const suma=(lista,i)=>lista.reduce((s,w)=>s+w[i],0);
+const pdr=['pdr','PdR · Blok Prezydencki','#BFC8CC',6122,suma(grupy,4),suma(grupy,5)];
+// Kolejność na sali. Głosy w setnych częściach procenta.
+const listy=[
+ ['razem','Razem','#d84e9f',462,pozostali.razem,0],
+ ['nl','Nowa Lewica','#fd515b',571,pozostali.nl,24],
+ ['ko','KO','#ff913f',1702,pozostali.ko,79],
+ pdr,
+ ['nn','Nowa Nadzieja','#00b9dc',541,pozostali.konf,23],
+ ['kkp','Konfederacja Korony Polskiej','#bd793f',528,pozostali.kkp,26],
+ ['inne','Pozostali','#969fac',74,0,0]
+];
+const $=s=>document.querySelector(s),svg=$('svg'),ns=svg.namespaceURI;
+const liczba=n=>(n/100).toFixed(2).replace('.',',');
+let klatka=0, miejsca=[], odtworzenie=0;
+const zmiana = (x, procenty=false)=>{
+  if(x===null) return '<span class="none" aria-label="Brak osobnej listy">—</span>';
+  const znak = x>0?'up':x<0?'down':'flat';
+  const tekst = x>0?'wzrost o ':x<0?'spadek o ':'bez zmian ';
+  return '<span class="change '+znak+'"><span class="sr">'+tekst+'</span>'+
+    (procenty?liczba(Math.abs(x)):Math.abs(x))+(procenty?'<span class="sr"> pkt proc.</span>':'')+'</span>';
+};
+function rozstaw() {
+  const pola=[];
+  // Jedenaście koncentrycznych ław. Równa odległość między środkami w każdym rzędzie.
+  const lawy=[25,29,32,35,39,42,45,48,52,55,58];
+  lawy.forEach((n,i)=>{
+    const r=198+27*i;
+    for(let j=0;j<n;j++){
+      const kat=Math.PI*j/(n-1);
+      const x=480-r*Math.cos(kat),y=468-r*Math.sin(kat);
+      pola.push({x,y,kat,i,j});
+    }
+  });
+  return pola.sort((a,b)=>a.kat-b.kat||b.i-a.i);
+}
+const pola=rozstaw();
+function koniec() {
+  cancelAnimationFrame(klatka);
+  klatka=0;
+  for(const {k,p} of miejsca){
+    k.setAttribute('transform','translate('+p.x+' '+p.y+')');
+    k.removeAttribute('opacity');
+  }
+  $('#chart').classList.remove('lot');
+
+  $('#skip').hidden=true;
+}
+function animuj() {
+  cancelAnimationFrame(klatka);
+
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return koniec();
+  for(const {k} of miejsca){
+    k.setAttribute('transform','translate(480 468) scale(0)');
+    k.removeAttribute('opacity');
+  }
+  $('#chart').classList.add('lot');
+  $('#skip').hidden=false;
+  odtworzenie=performance.now();
+  function rysuj(czas) {
+    // Cała sala rusza z tego samego punktu w tej samej klatce.
+    const t=Math.max(0,(czas-odtworzenie)/725);
+    if(t>=1) return koniec();
+    for(const {k,p,tempo} of miejsca) {
+      const u=t/(t+(1-t)*tempo);
+      const krok=u*(0.2+u*(2.6-1.8*u));
+      const x=480+(p.x-480)*krok;
+      const y=468+(p.y-468)*krok;
+      const skala=Math.sqrt(krok);
+      k.setAttribute('transform','translate('+x.toFixed(3)+' '+y.toFixed(3)+') scale('+skala.toFixed(4)+')');
+    }
+    klatka=requestAnimationFrame(rysuj);
+  }
+  klatka=requestAnimationFrame(rysuj);
+}
+if(suma(grupy,9)!==pdr[3] || suma(listy,3)!==10000 || suma(listy,4)!==460 || suma(listy,5)!==pola.length ||
+   Object.values(pozostali).some(x=>x<0) || new Set(grupy.map(g=>g[0])).size!==grupy.length)
+  throw Error('Niespójny bilans wyborów');
+let podzial=false, wybor=null;
+const etykieta=(nazwa,kolor)=>'<span class="label" style="--hue:'+kolor+'">'+nazwa+'</span>';
+function lawy(id,nazwa,kolor,n,blok){
+  if(!n)return;
+  const g=document.createElementNS(ns,'g');
+  g.dataset.id=id;g.dataset.lista=blok?'pdr':id;g.dataset.kolor=kolor;
+  g.setAttribute('fill',blok?pdr[2]:kolor);
+  if(id==='rn'){g.setAttribute('stroke','#519975');g.setAttribute('stroke-width',1.1)}
+  if(id==='ko'){g.setAttribute('stroke','#070911');g.setAttribute('stroke-width',3.3)}
+  const t=document.createElementNS(ns,'title');
+  t.textContent=nazwa+' · '+n;
+  g.append(t);svg.append(g);
+  for(let j=0;j<n;j++){
+    const p=pola[miejsca.length],k=document.createElementNS(ns,'circle');
+    k.setAttribute('r',id==='ko'?10.3:10.1);g.append(k);
+    const z=Math.sin((miejsca.length+1)*78.233)*43758.5453;
+    const tempo=4**(2*(z-Math.floor(z))-1);
+    miejsca.push({k,p,tempo});
+  }
+  g.onpointerenter=()=>{if(!klatka)zaznacz(blok&&!podzial?'pdr':id)};
+  g.onpointerleave=()=>zaznacz(wybor);
+  if(blok){g.style.cursor='pointer';g.onclick=()=>wybierz(id)}
+}
+function zaznacz(id){
+  const grupa=grupy.find(g=>g[0]===id);
+  for(const g of svg.querySelectorAll('g')){
+    const trafiony=g.dataset.id===id||g.dataset.lista===id;
+    const wBloku=g.dataset.lista==='pdr';
+    g.classList.toggle('dim',!!id&&!trafiony);
+    g.classList.toggle('lit',!!grupa&&trafiony);
+    const pokazBarwe=!wBloku||podzial||(grupa&&trafiony);
+    g.setAttribute('fill',pokazBarwe?g.dataset.kolor:pdr[2]);
+  }
+  for(const row of document.querySelectorAll('tr[data-id]'))row.classList.toggle('active',row.dataset.id===id);
+  const lista=listy.find(l=>l[0]===id);
+  const ile=(grupa||lista||pdr)[5];
+  $('#count').textContent=ile;
+  $('#caption').textContent=grupa?'z listy PdR':(!id||id==='pdr')?'mandatów PdR':(lista[1].length>17?'mandatów':lista[1]);
+}
+function wybierz(id){
+  wybor=wybor===id?null:id;
+  for(const tr of document.querySelectorAll('.member')){
+    const otwarty=tr.dataset.id===wybor;
+    tr.querySelector('button').setAttribute('aria-expanded',String(otwarty));
+    tr.classList.toggle('chosen',otwarty);
+    tr.nextElementSibling.hidden=!otwarty;
+  }
+  zaznacz(wybor);
+}
+const body=$('#totals tbody');
+function wiersz(id,nazwa,kolor,glosy,przed,po,grupa){
+  const tr=body.insertRow();
+  tr.dataset.id=id;
+  tr.className=grupa?'member':id;
+  const th=document.createElement('th');
+  th.scope='row';
+  tr.append(th);
+  if(grupa){
+    const partner=grupa[6]===2;
+    const szczegoly=body.insertRow();
+    szczegoly.className='detail';
+    szczegoly.id='opis-'+id;
+    szczegoly.hidden=true;
+    szczegoly.innerHTML='<td colspan="5"><h2>'+grupa[7]+'</h2><p>'+grupa[8]+'</p></td>';
+    th.innerHTML='<button type="button" aria-expanded="false" aria-controls="'+szczegoly.id+'">'+
+      etykieta('<span>'+nazwa+(partner?'<sup>*</sup>':'')+'</span>',kolor)+'</button>';
+    tr.onclick=()=>wybierz(id);
+    tr.onfocusin=()=>zaznacz(id);
+    tr.onfocusout=()=>zaznacz(wybor);
+  }else{
+    th.innerHTML=etykieta(nazwa,kolor);
+    if(id==='pdr')th.title='Porozumienie dla Rzeczypospolitej';
+  }
+  tr.insertCell().textContent=liczba(glosy)+'%';
+  tr.insertCell().textContent=przed;
+  tr.insertCell().textContent=po;
+  tr.insertCell().innerHTML=zmiana(po-przed);
+  if(po){
+    tr.onpointerenter=ev=>{if(ev.pointerType!=='touch')zaznacz(id)};
+    tr.onpointerleave=()=>zaznacz(wybor);
+  }
+  if(id!=='pdr')lawy(id,nazwa,kolor,po,!!grupa);
+}
+for(const lista of listy){
+  wiersz(...lista);
+  if(lista[0]==='pdr'){
+    for(const g of grupy)wiersz(g[0],g[1],g[2],g[9],g[4],g[5],g);
+  }
+}
+$('#totals tfoot').innerHTML='<tr><th scope="row">Ogółem</th><td>100%</td><td>460</td><td>460</td><td></td></tr>';
+const rdzen=pdr[5]-suma(grupy.filter(g=>g[6]===2),5);
+$('#analysis').innerHTML='Ludowcy i samorządowcy zapewniali nas, że zachowają swobodę głosowania. Nawet bez nich Nawrocki ma <b>'+rdzen+' posłów</b>.';
+$('#mode').onclick=()=>{
+  podzial=!podzial;
+  $('#chart').classList.toggle('split',podzial);
+  if(wybor)wybierz(wybor);
+  $('#mode').setAttribute('aria-pressed',String(podzial));
+  $('#mode').textContent=podzial?'Pokaż blok jednym kolorem':'Pokaż skład bloku na wykresie';
+  zaznacz(null);
+};
+$('#skip').onclick=koniec;
+$('#replay').onclick=()=>{if(wybor)wybierz(wybor);window.scrollTo(0,0);animuj()};
+zaznacz(null);animuj();
+</script>
+</body>
+</html>

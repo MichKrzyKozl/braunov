@@ -18,18 +18,38 @@
 - Partie nie są monolitami. Kierownictwo może uzgodnić umowę, której nie przyjmą działacze. Nacisk idei, lojalności i doświadczeń jest ciekawszy niż prywatne korzyści posłów.
 - **Wszyscy wierzą w to, co głoszą.** Tak piszemy każdą partię, jej kierownictwo i ludzi w terenie, również przeciwników KO. Działacze mogą autentycznie wierzyć Tuskowi i odrzucić jego propozycję, gdy koliduje z tym, o co razem walczyli. Dawni członkowie SLD mają za sobą całe życie polityczne i rzeczy, z których są dumni. W negocjacjach każda strona walczy o swój ideał. To obowiązuje również w epilogach.
 - **Partie mogą zmieniać się w trakcie kampanii.** Pokaż, kto przeprowadza rozłam i kto zostaje, do kogo przychodzą ludzie w powiatach, czyje poręczenie nadal coś znaczy. Wspólna lista, klub parlamentarny, federacja, pakt w sprawie jednego głosowania i zjednoczona partia mają różne skutki. Szukaj udokumentowanego polskiego precedensu. Także partia gracza może się przekształcić.
-- **Kolorowy tekst jak w modach.** Koloruj nazwy i skróty partii w samej narracji, nagłówkach, tabelach i odpowiedziach. PiS ma niebieski, KO pomarańczowy, PSL zielony, Polska 2050 żółty. Pozostałe kolory i formy fleksyjne są w `barwy.py`. Nowe ugrupowanie dostaje własny kolor. Przeciwnicy i sojusznicy zachowują swoje barwy. Pełne nazwy muszą się dać rozpoznać również bez koloru.
+- **Kolorowy tekst jak w modach.** Koloruj nazwy i skróty partii w samej narracji, nagłówkach, tabelach i odpowiedziach. Gdy to możliwe, stosuj oficjalne kolory partii. PiS ma granat „#1A2973”, KO pomarańczowy, PSL zielony, Polska 2050 żółty. Blok Prezydencki i Porozumienie dla Rzeczypospolitej (PdR) mają srebrnoszary kolor #BFC8CC. Ciemne znaczniki na granacie obrysuj jasną linią. Ruch Narodowy oznaczaj ciemną zielenią (`#0B6037`), a Nową Nadzieję turkusowym błękitem (`#00B9DC`). Na ciemnym tle nazwę RN można zapisać jasnymi literami na ciemnozielonym polu. Pozostałe kolory i formy fleksyjne są w `barwy.py`. Nowe ugrupowanie dostaje własny kolor. Przeciwnicy i sojusznicy zachowują swoje barwy. Pełne nazwy muszą się dać rozpoznać również bez koloru.
 - **Proste warunki.** W ustalonym momencie sprawdź wcześniejszą decyzję, dotrzymanie umowy lub konkretną liczbę potrzebną w tej scenie. Unikaj prowadzenia zestawu stałych statystyk dla każdej partii. Szczegóły prototypu w [planie](11-Plan-produkcji.html#etap07).
 - Frakcje działają równocześnie. Gracz podejmuje decyzje w imieniu całej partii. Nie zmuszaj gracza do wyboru między pracami, które można wykonać jednocześnie. Wcześniejsze decyzje mają budować lub osłabiać gotowość do konkretnego ustępstwa.
 - Zakończeń ma być więcej niż sześć. Potrzeba kilku wyraźnie złych wyników po porażce Brauna. Na tym etapie finały mogą być niezależne od przebiegu partii.
 - Obecnie bez schematu blokowego. Użytkownik ceni zwięzłość, obrazowe sceny i mało objaśnień. W dokumentach ciemny motyw i Minion Pro.
 - Ciemny HTML, Minion Pro i prawdziwe fotografie. Do dokumentacji nie dodawaj nowych grafik ani nagrań.
 
+## Perspektywa narratora
+
+Gracz jest „duchem” Koalicji Obywatelskiej. „My” obejmuje całą partię, jej pamięć, przekonania i uprzedzenia. Narrator może przyznać, że błędnie oceniliśmy przeciwnika, albo z opóźnieniem dostrzec skutki naszej decyzji. Zachowuje tę perspektywę po zmianie przewodniczącego.
+
+W większości wydarzeń pokazuj sytuację w kraju, działania innych partii i reakcje społeczne. Zestawiaj oficjalne stanowiska z zachowaniem struktur terenowych. Stosuj oszczędną ironię. Dialogi i indywidualne historie zachowaj na szczególne momenty. Wspólny tekst wydarzenia przeplataj krótkimi fragmentami, w których gracz rozpozna następstwa wcześniejszych decyzji.
+
+### Niedziela bez partii · 11 czerwca 2028
+
+W otwarciu połączono przysięgę w pięć fragmentów i szósty ekran z nazwiskiem premiera. Przy dalszej redakcji łącz krótkie sceny dotyczące tego samego sporu. Napięcie buduj przez decyzje partii i ich konsekwencje. Pomijaj gesty dopisane dla samego nastroju, takie jak oglądanie transmisji bez dźwięku.
+
+Zaakceptowany kierunek stylistyczny. Próbka do kolejnej redakcji.
+
+> Jeszcze przed miesiącem zapewniano nas, że organizacja ogólnopolskiego głosowania bez pomocy administracji państwowej jest przedsięwzięciem całkowicie nierealnym. Niestety, podobnego zdania byliśmy jesienią w sprawie możliwości utworzenia rządu przez Grzegorza Brauna.
+>
+> Od wczesnych godzin porannych w całym kraju otwierają się lokale wyborcze. Sale parafialne, siedziby cechów rzemieślniczych, remizy strażackie, a w niektórych miejscowościach również budynki należące do samorządów, oddano do dyspozycji organizatorów.
+>
+> Szczególnie niepokojące są doniesienia z województwa śląskiego. Pomimo oficjalnego stanowiska władz związkowych w głosowaniu uczestniczy znaczna część miejscowych organizacji pracowniczych.
+
+Ostatni akapit można zmieniać zależnie od stosunków KO z załogami. Inne możliwe różnice dotyczą postawy Episkopatu, powstania Unii Narodowej, rozłamu konserwatystów, gospodarki lub poparcia dla rządu. Pokazuj wyłącznie skutki wydarzeń, które już zaszły w danym przebiegu.
+
 ## Rozwiązania robocze, które nadal można zmienić
 
 Tytuł „Pierwszy tydzień”, daty scen, mandaty i wypowiedzi poza rotą oraz podpisanymi fragmentami autentycznych przemówień są autorską fikcją. To samo dotyczy Kongresu Narodu, Izby Wspólnot, oferty trzynastu i roboczych nazw środowisk. Scenariusz nie opisuje rzeczywistych planów osób ani ugrupowań.
 
-Pierwsza osoba liczby mnogiej oznacza klub KO. W [demie](Przysiega.html) nazwisko premiera pada dopiero po ostatnich słowach przysięgi 13 grudnia. Dopiero na końcu telefonu z 23 grudnia ujawniamy, że oferta dotyczy odwołania ministra do spraw Kongresu. Człowiek ze sztandarem i okrzyk „Wreszcie!” wracają w epilogach.
+W [demie](Przysiega.html) nazwisko premiera pada dopiero po ostatnich słowach przysięgi 13 grudnia. Dopiero na końcu telefonu z 23 grudnia ujawniamy, że oferta dotyczy odwołania ministra do spraw Kongresu. Człowiek ze sztandarem i okrzyk „Wreszcie!” wracają w epilogach.
 
 ### Cztery frakcje KO i grupa z Wybrzeża
 
@@ -43,6 +63,8 @@ Frakcję określają przekonania i wspólne doświadczenia. Osobiste zaufanie do
 | Konserwatyści | Chadecy i dawni związkowcy bronią samodzielności rodzin, stowarzyszeń i załóg. | Wycofanie poparcia dla wybranej delegatki może zerwać rozmowy z katolickimi związkowcami. |
 
 Kierownictwo klubu udziela pełnomocnictwa do rozmów z Pałacem. Dyplomaci i urzędnicy występują jako doradcy. Spór o jawność umów dotyczy liberałów. [Zasady rozłamów i reformy KO](20-Partie.html#ko).
+
+Przy rozłamie konserwatystów z KO do Chrześcijańskiej Demokracji odchodzi 15–25 posłów. Dokładną liczbę dobierz do fabuły i przelicz mandaty.
 
 Dziewięcioro z Wybrzeża to porozumienie członków różnych frakcji dotyczące umowy gdańskiej. Przy innych głosowaniach każdy z nich może wrócić do własnego środowiska.
 

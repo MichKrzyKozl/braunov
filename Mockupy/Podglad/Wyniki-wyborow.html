@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wybory do Sejmu · Braunov</title>
+<style>
+@font-face{font-family:Minion;src:local("Minion Pro"),local("MinionPro-Regular")}
+*{box-sizing:border-box}
+:root{color-scheme:dark;--paper:#fffaf0;--gold:#dcc393;--muted:#c0c6d6;--rule:#a39274}
+body{margin:0;min-height:100vh;background:#101522;color:var(--paper);font:clamp(17px,2.17vh,25px)/1.28 Minion,"Minion Pro",Georgia,serif;padding:clamp(10px,1.35vh,22px) 2.5vw}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:center 51%/cover url("fotografie/sejm-chamber.jpg") #272727;filter:grayscale(1) brightness(.66)}
+[hidden]{display:none!important}
+main,footer{margin:auto;max-width:min(100%,max(40em,735px))}
+main{background:rgba(17,30,60,.954);box-shadow:0 6px 25px #0007,0 0 0 3px #0e172caa;border:1px solid var(--rule);padding:.86em 1.45em .82em}
+h1,h2,h3{font-size:1.55em;line-height:1.12;text-align:center;letter-spacing:.045em;font-weight:600;font-variant:small-caps;margin:0;text-shadow:0 2px 3px #0009}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+h1:focus,h2:focus{outline:none}
+p{margin:.65em 0}
+a{color:inherit;text-underline-offset:.18em}
+button{color:inherit;background:none;border:0;padding:0;cursor:pointer;font:inherit}
+#intro{padding:.32em 0 .45em}
+#intro p{margin:1em .45em}
+#intro h1{font-size:1.47em}
+.choice{display:block;color:var(--paper);background:#ffffff09;line-height:1.24;border:1px solid var(--rule);border-radius:3px;font-size:1.01em;padding:.46em .58em;width:100%;text-decoration:none;text-align:left;transition:background .16s,color .16s}
+.choice:focus-visible,.choice:hover{background:#fffaf0;color:#101f3e}
+.sub{display:flex;align-items:center;justify-content:center;gap:.78em;color:var(--gold);font-size:.84em;font-variant:small-caps;letter-spacing:.085em;text-align:center;margin-top:.18em}
+.sub::before,.sub::after{content:"";height:1px;flex:1;background:#a3927480}
+#chart{position:relative;width:min(94%,57vh,29.4em);margin:.52em auto .45em;isolation:isolate}
+svg{display:block;width:100%;height:auto;overflow:visible}
+#counter{position:absolute;bottom:.7em;text-shadow:0 1px 5px #101e3c,0 0 9px #101e3c;left:50%;transform:translateX(-50%);text-align:center;pointer-events:none;line-height:1.04;width:35%;font-size:clamp(15px,2.25vh,24px)}
+#counter{transition:opacity .32s ease, transform .32s ease}
+#chart.lot #counter{opacity:0;transform:translate(-50%,.4em);transition:none}
+#count{font-size:1.85em;font-weight:normal;font-variant-numeric:lining-nums tabular-nums}
+#caption{display:block;color:var(--muted);font-size:.86em}
+#chart g{transition:opacity .15s}
+#chart g.dim{opacity:.23}
+table{width:100%;border-collapse:collapse;line-height:1.14;font-size:.95em;font-variant-numeric:tabular-nums lining-nums}
+th{text-align:right;font-weight:400;border-bottom:1px solid #aa9b7f85;padding:.2em 0 .38em;color:#e4ddce}
+th:first-child{text-align:left}
+td{text-align:right;padding:.16em 0}
+td:first-child{width:34%;text-align:left}
+td:nth-child(2){width:17%}
+td:nth-child(3){width:17%}
+td:nth-child(4){width:18%}
+td:nth-child(5){width:14%}
+td:not(:first-child){white-space:nowrap}
+tbody tr:first-child td{padding-top:.44em}
+tbody tr:last-child td{padding-bottom:.35em}
+tbody tr.selected{background:#ffffff0b}
+tr.us{font-weight:bold;color:white}
+.name{display:flex;align-items:center;gap:.4em;text-align:left}
+.name::before{content:"";width:.93em;height:.93em;background:var(--colour);flex:none}
+.us .name::before{outline:2px solid #080b10}
+.name.long{font-size:.86em}
+.name.long::before{width:1.08em;height:1.08em}
+.change{display:inline-flex;align-items:center;gap:.25em}
+.change::before{content:"";border-inline:.3em solid transparent}
+.up::before{border-bottom:.55em solid #76de59}
+.down::before{border-top:.55em solid #ff5947}
+.flat::before{border:0;width:.62em;height:.12em;background:#6ccef3}
+.none{color:#9eabc1}
+.sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.footnote{color:var(--muted);font-size:.71em;border-top:1px solid #aa9b7f85;padding-top:.45em;line-height:1.32;margin:0}
+#analysis{margin:.6em 0;line-height:1.25}
+#controls{display:flex;justify-content:space-between;align-items:center;gap:.5em;flex-wrap:wrap;font-size:.76em;margin-top:.93em;color:var(--gold)}
+#controls button{border-bottom:1px solid #bca98975}
+#controls button:hover,footer a:hover,.footnote a:hover{color:white;border-color:white}
+footer{font-size:.64em;margin:.55em auto 0;padding:.28em .62em;text-align:center;background:#101d39ef;color:#d0d5df;width:fit-content;max-width:100%}
+#skip{position:absolute;inset:0;width:100%;cursor:pointer;z-index:2}
+.pis{background-color:#1A2973;color:#fff}
+tr[data-id="pis"] .name:before{outline:1px solid #8da1df}
+g[data-id="pis"]{stroke:#90a4de;stroke-width:1.55}
+.ko{color:#ff994b}
+@media(min-width:1000px) and (max-height:850px){
+ body{padding-top:12px}
+ main{padding-block:.73em}
+ #chart{width:min(55vh,90%);margin:.5em auto}
+ td{padding-block:.13em}
+ #analysis{margin:.52em 0}
+}
+@media(max-width:680px){
+ body{padding:10px 1.7vw 1.5em;font-size:18px}
+ main{padding:.9em .68em}
+ #intro h1{font-size:1.34em}
+ h2{font-size:1.42em}
+ #chart{width:min(99%,57vh)}
+ #counter{bottom:.28em;font-size:clamp(13px,3.8vw,19px)}
+ table{font-size:clamp(14px,3.58vw,19px)}
+ th{font-size:.91em}
+ td{padding:.28em 0}
+ .name{gap:.29em}
+ .name.long{line-height:1.04}
+ .footnote{font-size:.75em}
+ #analysis{font-size:.97em}
+ #controls{font-size:.79em}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<section id="intro">
+<h1 tabindex="-1">Wybory do Sejmu, październik 2027</h1>
+<p>O dwudziestej pierwszej zamknięto lokale wyborcze. Przez ostatnie dwa tygodnie kampanii przekonywaliśmy wyborców naszych koalicjantów, że tylko głos na <b class="ko">Koalicję Obywatelską</b> zapewni nam zwycięstwo nad <b class="pis">PiS</b>.</p>
+<p>Sądząc po pierwszych sondażach, udało nam się ich przekonać.</p>
+<button type="button" class="choice" id="begin">Policzmy mandaty.</button>
+</section>
+<section id="results" hidden>
+<h2 tabindex="-1">Wyniki wyborów</h2>
+<div class="sub" id="date"></div>
+<div id="chart">
+<svg role="img" aria-labelledby="graphTitle" viewBox="0 0 960 480"><title id="graphTitle"></title></svg>
+<div id="counter"><span id="count">0</span><span id="caption">mandatów</span></div>
+<button type="button" id="skip" aria-label="Pomiń animację" title="Pomiń animację"></button>
+</div>
+<table aria-label="Wyniki głosowania i podział mandatów">
+<thead><tr><th scope="col">Lista</th><th scope="col">Głosy</th><th scope="col" class="delta">Zmiana</th><th scope="col">Mandaty</th><th scope="col" class="delta">Zmiana</th></tr></thead>
+<tbody></tbody></table>
+<p class="footnote" id="info"></p>
+<p id="analysis"></p>
+<a class="choice" id="next" href="Przysiega.html">Przechodzimy do opozycji.</a>
+<nav id="controls" aria-label="Podgląd wyników">
+<button type="button" id="replay">Powtórz animację</button>
+<button type="button" id="compare">Wyniki z 2023 r.</button>
+<button type="button" id="back">Początek wieczoru</button>
+</nav>
+</section>
+<noscript>Włącz JavaScript, aby zobaczyć wyniki.</noscript>
+</main>
+<footer><span id="fiction">Historia alternatywna</span> · <a href="https://commons.wikimedia.org/wiki/File:Sejm_Sala_Plenarna_AB.jpg">Sala posiedzeń Sejmu · Andrzej Barabasz</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></footer>
+<script>
+'use strict';
+// Kolejność na sali od lewej do prawej. Głosy w setnych częściach procenta.
+// Ponowne użycie: dodaj zestaw list i wywołaj pokazWyniki(wybory, poprzednie).
+const historia = {
+  rok: 2023, kadencja:'X', realne:true, gracz:'ko',
+  listy: [
+    ['nl','Nowa Lewica','#fd515b',861,26],
+    ['ko','KO','#ff913f',3070,157],
+    ['td','Trzecia Droga','#b6d74f',1440,65],
+    ['pis','PiS','#1A2973',3538,194],
+    ['konf','Konfederacja','#a29aef',716,18],
+    ['inne','Pozostali','#969fac',375,0]
+  ],
+  opis:'Koalicja Obywatelska, Trzecia Droga i Nowa Lewica uzyskały łącznie 248 mandatów.',
+  uwaga:'Wyniki historyczne · <a target="_blank" rel="noopener" href="https://cdn.osce.org/sites/default/files/f/documents/8/f/567040.pdf#page=38">OBWE / ODIHR, załącznik z wynikami</a>. Pozostałe listy ujęto łącznie.'
+};
+const otwarcie = {
+  rok: 2027, kadencja:'XI', gracz:'ko',
+  listy: [
+    ['razem','Razem','#d84e9f',512,14],
+    ['nl','Nowa Lewica','#fd515b',645,25],
+    ['ko','KO','#ff913f',2874,145],
+    ['pl','Polska 2050','#f4dd4b',523,14],
+    ['psl','PSL','#47b866',594,20],
+    ['pis','PiS','#1A2973',2636,134],
+    ['konf','Konfederacja','#a29aef',1098,56],
+    ['kkp','Konfederacja Korony Polskiej','#bb713e',1013,52],
+    ['inne','Pozostali','#969fac',105,0]
+  ],
+  opis:'Cztery lata temu PiS zajęło pierwsze miejsce, a my utworzyliśmy rząd. Tym razem pierwsze miejsce przypadło nam. Nawet z posłami Razem mamy tylko 218 mandatów. Prawica ma 242.',
+  uwaga:'Zmiany względem 2023 r. w pkt proc. i mandatach. Kreska oznacza brak osobnej listy. Wyniki 2027 są fikcyjne.'
+};
+const $ = s=>document.querySelector(s);
+const svg = $('svg');
+const ns = svg.namespaceURI;
+const liczba = x=>(x/100).toFixed(2).replace('.',',');
+let aktywne, klatka=0, miejsca=[], odtworzenie=0;
+const zmiana = (x, procenty=false)=>{
+  if(x===null) return '<span class="none" aria-label="Brak osobnej listy">—</span>';
+  const znak = x>0?'up':x<0?'down':'flat';
+  const tekst = x>0?'wzrost o ':x<0?'spadek o ':'bez zmian ';
+  return '<span class="change '+znak+'"><span class="sr">'+tekst+'</span>'+
+    (procenty?liczba(Math.abs(x)):Math.abs(x))+(procenty?'<span class="sr"> pkt proc.</span>':'')+'</span>';
+};
+function rozstaw() {
+  const pola=[];
+  // Jedenaście koncentrycznych ław. Równa odległość między środkami w każdym rzędzie.
+  const lawy=[25,29,32,35,39,42,45,48,52,55,58];
+  lawy.forEach((n,i)=>{
+    const r=198+27*i;
+    for(let j=0;j<n;j++){
+      const kat=Math.PI*j/(n-1);
+      const x=480-r*Math.cos(kat),y=468-r*Math.sin(kat);
+      pola.push({x,y,kat,i,j});
+    }
+  });
+  return pola.sort((a,b)=>a.kat-b.kat||b.i-a.i);
+}
+const pola=rozstaw();
+function zaznacz(id) {
+  svg.querySelectorAll('g').forEach(g=>g.classList.toggle('dim',!!id&&g.dataset.id!==id));
+  document.querySelectorAll('tbody tr').forEach(tr=>tr.classList.toggle('selected',tr.dataset.id===id));
+}
+function ustawWyniki(dane, poprzednie) {
+  const suma = col=>dane.listy.reduce((a,l)=>a+l[col],0);
+  if(suma(4)!==pola.length||suma(3)!==10000||dane.listy.some(l=>!Number.isInteger(l[4])||l[4]<0||l[3]<0)
+    ||new Set(dane.listy.map(l=>l[0])).size!==dane.listy.length) throw Error('Sprawdź dane wyborcze. Wymagane 460 mandatów, 100% głosów oraz unikalne listy.');
+  $('#date').textContent='Sejm '+dane.kadencja+' kadencji　·　'+dane.rok;
+  $('#fiction').textContent=dane.realne?'Wyniki historyczne':'Historia alternatywna';
+  $('#info').innerHTML=dane.uwaga;
+  $('#analysis').textContent=dane.opis;
+  $('#next').hidden=dane!==otwarcie;
+  $('#compare').textContent=dane===historia?'Wróć do 2027 r.':'Wyniki z 2023 r.';
+  $('#graphTitle').textContent='Podział 460 mandatów w '+dane.rok+' r. Czarna obwódka oznacza klub gracza.';
+  document.querySelectorAll('.delta').forEach(h=>h.hidden=!poprzednie);
+  $('tbody').replaceChildren();
+  svg.querySelectorAll('g').forEach(g=>g.remove());
+  miejsca=[];
+  for(const [id,nazwa,kolor,glosy,ile] of dane.listy) {
+    const nasz=id===dane.gracz;
+    const tr=document.createElement('tr');
+    tr.dataset.id=id;
+    tr.classList.toggle('us',nasz);
+    tr.style.setProperty('--colour',kolor);
+    const pole=document.createElement('td');
+    const naz=document.createElement('span');
+    naz.textContent=nazwa;
+    naz.className='name'+(nazwa.length>17?' long':'');
+    pole.append(naz);
+    tr.append(pole);
+    const stary=poprzednie?.listy.find(l=>l[0]===id);
+    tr.insertCell().textContent=liczba(glosy)+'%';
+    if(poprzednie) tr.insertCell().innerHTML=zmiana(stary?glosy-stary[3]:null,true);
+    tr.insertCell().textContent=ile;
+    if(poprzednie) tr.insertCell().innerHTML=zmiana(stary?ile-stary[4]:null);
+    $('tbody').append(tr);
+    if(!ile)continue;
+    const g=document.createElementNS(ns,'g');
+    g.dataset.id=id;
+    g.setAttribute('fill',kolor);
+    if(nasz) {g.setAttribute('stroke','#070911');g.setAttribute('stroke-width',3.3)}
+    const t=document.createElementNS(ns,'title');
+    t.textContent=nazwa+' · '+ile;
+    g.append(t);
+    svg.append(g);
+    for(const node of [tr,g]) {
+      node.addEventListener('pointerenter',()=>{if(!klatka)zaznacz(id)});
+      node.addEventListener('pointerleave',()=>zaznacz(null));
+    }
+    for(let j=0;j<ile;j++) {
+      const p=pola[miejsca.length];
+      const k=document.createElementNS(ns,'circle');
+      k.setAttribute('r',nasz?10.3:10.1);
+      g.append(k);
+      // Stały rozkład prędkości między miejscami, niezależny od partii.
+      const z=Math.sin((miejsca.length+1)*78.233)*43758.5453;
+      const tempo=4**(2*(z-Math.floor(z))-1);
+      miejsca.push({k,p,tempo});
+    }
+  }
+}
+function podpis(n) {
+  $('#count').textContent=n;
+  $('#caption').textContent='mandatów';
+}
+function koniec() {
+  cancelAnimationFrame(klatka);
+  klatka=0;
+  for(const {k,p} of miejsca){
+    k.setAttribute('transform','translate('+p.x+' '+p.y+')');
+    k.removeAttribute('opacity');
+  }
+  $('#chart').classList.remove('lot');
+  podpis(miejsca.length);
+  $('#skip').hidden=true;
+}
+function animuj() {
+  cancelAnimationFrame(klatka);
+  zaznacz(null);
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return koniec();
+  for(const {k} of miejsca){
+    k.setAttribute('transform','translate(480 468) scale(0)');
+    k.removeAttribute('opacity');
+  }
+  $('#chart').classList.add('lot');
+  $('#skip').hidden=false;
+  odtworzenie=performance.now();
+  function rysuj(czas) {
+    // Cała sala rusza z tego samego punktu w tej samej klatce.
+    const t=Math.max(0,(czas-odtworzenie)/725);
+    if(t>=1) return koniec();
+    for(const {k,p,tempo} of miejsca) {
+      const u=t/(t+(1-t)*tempo);
+      const krok=u*(0.2+u*(2.6-1.8*u));
+      const x=480+(p.x-480)*krok;
+      const y=468+(p.y-468)*krok;
+      const skala=Math.sqrt(krok);
+      k.setAttribute('transform','translate('+x.toFixed(3)+' '+y.toFixed(3)+') scale('+skala.toFixed(4)+')');
+    }
+    klatka=requestAnimationFrame(rysuj);
+  }
+  klatka=requestAnimationFrame(rysuj);
+}
+function pokazWyniki(dane,poprzednie=null) {
+  cancelAnimationFrame(klatka);
+  ustawWyniki(dane,poprzednie);
+  aktywne=dane;
+  $('#intro').hidden=true;
+  $('#results').hidden=false;
+  $('h2').focus({preventScroll:true});
+  window.scrollTo(0,0);
+  animuj();
+}
+function ekran(){
+  if(location.hash==='#2023')pokazWyniki(historia);
+  else if(location.hash==='#wyniki')pokazWyniki(otwarcie,historia);
+  else {
+    koniec();
+    $('#results').hidden=true;
+    $('#intro').hidden=false;
+    $('#fiction').textContent='Historia alternatywna';
+    $('h1').focus({preventScroll:true});
+    window.scrollTo(0,0);
+  }
+}
+function przejdz(hash){history.replaceState(null,'',hash);ekran()}
+$('#begin').onclick=()=>przejdz('#wyniki');
+$('#compare').onclick=()=>przejdz(aktywne===historia?'#wyniki':'#2023');
+$('#replay').onclick=()=>{window.scrollTo(0,0);animuj()};
+$('#back').onclick=()=>przejdz('#poczatek');
+$('#skip').onclick=koniec;
+window.addEventListener('hashchange',ekran);
+ekran();
+</script>
+</body>
+</html>
