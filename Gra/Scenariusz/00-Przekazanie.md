@@ -1,5 +1,78 @@
 # Braunov · Przekazanie kolejnemu modelowi
 
+## Aktualna redakcja IX · Izba Wspólnot
+
+[Przysięga](28-Rok-IX.html#prolog1) · [Pierwsze dni](28-Rok-IX.html#gra) · [Otoczenie premiera](28-Rok-IX.html#otoczenie) · [Trzy rządy](28-Rok-IX.html#zmiany) · [Losy partii](28-Rok-IX.html#losy)
+
+- Braun chce przekształcić jednodniowy Kongres Nawrockiego w stałą drugą izbę. Do zmiany konstytucji brakuje mu głosów. Już teraz może wycofywać własne projekty na żądanie prezydium. Wyjaśnia to stawkę rejestru Rudzkiego i znaczenie sporu na kolei. Sześć dodatkowych komunikatów nie nalicza decyzji ani składek. Pozostałe teksty nadal są szkieletem.
+- Otoczenie premiera zajmuje prawą kolumnę gry. Pod każdym portretem jest cel, a przy osobach z otoczenia także wpływ. Po lewej są dwie zakładki „Partia i relacje” oraz „Sondaże i Sejm”. Wybór zakładki przechodzi między wydarzeniami. Długie nazwy partii w panelach skracamy i rozwijamy po najechaniu. W treści wydarzeń także używamy KKP. Oceny wpływu i cele zależą od przebiegu, większości, sporów i rozłamów. Są opisem bieżącej sytuacji. Nie wprowadzają osobnego losowania ani punktów wpływu. Jan Wolski jest fikcyjny, ilustruje go Pałac. Zdjęcia polityków bez podpisów w wydarzeniach, nazwiska w otoczeniu. Źródła tylko w sekcji źródeł.
+- Zostawić trzy kolumny. Wyłącznie kolor liter partii, w tym PiS #1A2973 i Ruch Narodowy #0B6037. Bez ramek, obwódek i tła. Bez nagłówka stanowiska i powtórek ostatniego ruchu pod tytułem. Budżet to neutralna linia rozwijana, początkowo 4, następnie +1 co cztery stanowiska bez limitu. Sejm pokazuje procent mandatów obok ich liczby. Nie mylić z poparciem.
+- W finale każde przejście grupy posłów przez funkcję move trafia do s.roads. Zestawienie grupuje ludzi według klubów z dnia wotum zaufania. Federacja Trzeciej Drogi jest osobnym faktem. Skrót do finału otwiera przykładową wygraną nad gabinetem Pałacu.
+- [Kampania](28-Kampania.js), [widok](../Narzedzia/widok_28.js), [zakładki](../Narzedzia/panele_28.js), [generator](../Narzedzia/zbuduj_28.cjs). Baza gry i HTML pochodzą z VIII. Z katalogu projektu uruchom `node Gra/Narzedzia/zbuduj_28.cjs` i `node Gra/Narzedzia/sprawdz_26.cjs --ix`. Zapisów z wcześniejszych wydań nie przenosić. Do oceny gracza pozostają tempo otwarcia, czytelność ciemnych barw i balans po zdjęciu limitu. Starsza alfa pozostała bez zmian.
+
+## Redakcja VIII · Godzina opozycji · grywalny szkielet
+
+[Od przysięgi](27-Rok-VIII.html#prolog1) · [Przejęcie władzy przez Bosaka](27-Rok-VIII.html#bosak) · [Październikowa umowa](27-Rok-VIII.html#umowa) · [Porównanie finałów](27-Rok-VIII.html#zmiany) · [Kalendarz](27-Rok-VIII.html#tekst)
+
+- Bez zmian w układzie kolumn. Na podstawie zrzutów z Inspiracji wprowadzono siedem portretów poselskich i krótkie wyjaśnienia przy wybranych niedostępnych odpowiedziach. Objaśnienie nie zajmuje miejsca w numeracji wyborów. Materiały graficzne wymieniono w Źródłach. Plik Inspiracje/tekst.txt wciąż ma 0 bajtów.
+- W grudniu KO dzieli z partnerami czas antenowy lub przyjmuje czterdzieści minut od Bosaka. W marcu może dopuścić skargi na własne rządy. Ograniczenie pytań daje Bosakowi osobne wysłuchanie i może zastąpić jego sukces w cechu lub na zjeździe. Nadal musi mieć materiały Senatu, dowody i większość. Pełny raport załogi może przywrócić ostatni głos przeciw ministrowi w czerwcu.
+- W lipcu każda droga sprawdza prawo do odpowiedzi w innej sprawie. Po złamaniu obietnicy w sierpniu możliwe jest sprostowanie. Podtrzymanie odmowy kosztuje trzynaście głosów. Poparcie październikowej deklaracji wymaga także wzajemności i pozostania związkowców w PiS. W grudniu rozstrzyga się, kto otrzyma antenę po głosowaniu. Głosowanie nad odwołaniem ministra i późniejsza zmiana premiera wymagają odrębnych porozumień.
+- [Nowe sceny](27-Kampania.js) rozszerzają VII. [Generator](../Narzedzia/zbuduj_27.cjs) pobiera bazę reguł i widoku z VII. [Widok](../Narzedzia/widok_27.js) i [style](../Narzedzia/widok_27.css) należą do VIII. Buduj z katalogu projektu poleceniem `node Gra/Narzedzia/zbuduj_27.cjs`. Sprawdź przez `node Gra/Narzedzia/sprawdz_26.cjs --viii`. Bez flagi sprawdzasz VII. Nie przenoś adresów zapisów między wersjami.
+- Test dwóch przebiegów zmienia tylko odpowiedź na poprawka13 i sprawdza różnicę trzynastu głosów. Obecny przykład daje 231 albo 218. Warto ocenić w grze tempo drugiego półrocza i zrozumiałość warunków bez zaglądania do kalendarza. Pełny tekst i balans pozostają do dalszej redakcji. Stara alfa pozostała bez zmian.
+
+## Podstawa VIII · redakcja VII
+
+**Muzyka w VII i następnych wydaniach.** Paweł nie chce muzyki klasycznej. Nie przywracać jej w tle, przysiędze, sytuacjach kryzysowych ani w zakończeniach. W VII grają Backroom Deal i Nation Building, a w wybranych wydarzeniach Warszawianka 1905, My, Pierwsza Brygada oraz instrumentalna Szara piechota. Ostatni utwór to motyw przejęcia władzy przez Bosaka, jego pierwszych decyzji i przegranej KO z jego rządem w obu wydaniach. Lista nagrań i źródeł jest w `../Narzedzia/widok_26.js`. Dawne pliki dźwiękowe pozostają na dysku dla starszych wersji.
+
+### Po dodaniu budżetu i dwóch utworów
+
+- Budżet partii jest wspólny dla KO i jej ewentualnego następcy. Robocze wartości to 4 z 6 pkt na początku i 1 pkt ze składek po każdych czterech stanowiskach. Pojedyncza dostępna odpowiedź przesuwa termin, narada ani komunikat go nie przesuwają. Wydatki partyjne są osobne od gospodarki. Progi i koszty znajdują się w `finances` i `expenses` w pliku `26-Silnik.js`. Przy zmianie balansu popraw też opisy w przewodniku, warunkach i widoku.
+- `available` zachowuje kolejność opcji wynikającą z fabuły. `legal` zostawia te, na które wystarcza środków. Niedostępne finansowo opcje widać wraz z powodem. Starszy adres VII zatrzyma się przed wydatkiem przekraczającym saldo. [Próba bez pieniędzy na początku stycznia](26-Rok-VII.html#gra/00000003).
+- Osiem nowych zrzutów z katalogu Inspiracje podsunęło pomysł objaśnień przy zablokowanych odpowiedziach. Plik tekst.txt w czasie tej pracy był pusty. Sprawdź, czy autor dopisał treść. W VII są już lokalne Backroom Deal i Nation Building. Pierwszy towarzyszy negocjacjom, drugi decyzjom organizacyjnym. Oba umieszczono w Źródłach. Przysięga i wyniki kluczowych głosowań mają osobne motywy.
+
+**[Przysięga](26-Rok-VII.html#prolog1)** · [Wotum](26-Rok-VII.html#gra) · [Kalendarz z przykładami](26-Rok-VII.html#tekst) · [Warunki i drogi](26-Rok-VII.html#reguly)
+
+- Zgoda na VII obejmowała grywalną kampanię z krótkimi tekstami. Paweł doprecyzował, że jedna możliwa odpowiedź jest w porządku. Nie dodawać sztucznej alternatywy. Wyjaśniać, dlaczego partner odmawia, i liczyć taki krok osobno. Odsłonięcia tekstu, informacje i narady również nie są decyzjami fabularnymi.
+- Najważniejsze źródła uwag pozostają w [analizie alfy](24-Wnioski-po-alfie.md) i [zasadach stylu](Uwagi-styl-VI.md). Dawne numery tur dotyczą V. Przysięga pozostała z V. Trzy drogi po 27 czerwca mają wspólny kalendarz i własne wydarzenia. Daty, progi, koszty, szczegóły nominacji i postacie fikcyjne w VII to propozycje do testu.
+- [Kalendarz, wybory i głosowania](26-Kampania.js), [reguły, odejścia, liczenie finału](26-Silnik.js), [widok](../Narzedzia/widok_26.js). Generator wykorzystuje stałe, doradców i podział mandatów z V, interfejs z próby VI oraz 25-Kolej.json. Nie zmieniaj poprzednich wydań, nie poprawiaj ręcznie wynikowego HTML. Z katalogu głównego uruchom `node Gra/Narzedzia/zbuduj_26.cjs`, potem `node Gra/Narzedzia/sprawdz_26.cjs`.
+- [Próby](../Narzedzia/proby_26.cjs) budują przykładowe adresy z odtwarzalnych ciągów odpowiedzi. Sam silnik gry nie losuje. Sprawdzaj oddzielnie dostępność odpowiedzi i jej faktyczne wybranie. Testy obejmują bilans mandatów i sondaży, wszystkie zakończenia, oba rozmiary rozpadu lewicy, wczesne i późne odejścia oraz przypadki bez rozłamu. Adres VII koduje indeksy odpowiedzi, także przejścia przez komunikaty. Po zmianie kolejności scen lub opcji trzeba przebudować przykłady. Nie używać zapisów alfy.
+- Do oceny po grze pozostają tempo, balans, czytelność reakcji oraz pełne teksty. Stare drzewka, osiągnięcia i alfa dotyczą V. Nie publikowano nowej alfy. Sekcja „Cały scenariusz” pokazuje przykładowy wariant treści każdego wydarzenia oraz odsyłacze do gry.
+
+## Materiały z wcześniejszych etapów
+
+## Najnowsza decyzja Pawła · VI tylko w szkieletach
+
+- **Przewodnik** w górnym menu VI wyjaśnia KO, wybory i ustrój RP. Treść jest w `25-Przewodnik.fragment.html`, obsługa okna w `../Narzedzia/przewodnik_25.js`. Przy zmianie scenariusza sprawdzić przykłady z początku kampanii (145, 218 i 242 mandaty) oraz skutki rozłamu. Okno działa poza sceną i nie uruchamia muzyki.
+
+- **Wzorzec UI to cały [ekran rozgrywki V](21-Rok.html#gra) ze zrzutu Pawła.** Używać jego CSS, zdjęcia, górnej nawigacji, obu kolumn ze stanem gry i środkowego panelu. Samodzielna karta wydarzenia na stronie z notatkami nie spełnia tego wymagania.
+- **[Próba VI](25-Szkielet-VI.html#gra)** działa na kampanii V. Zmienione jest wydarzenie kolejowe, bez bezpośredniego wzrostu gospodarki po ugodzie. Liczba tur i reszta mechanik nadal pochodzą z V. Nie traktować ich jako zatwierdzonego projektu VI. Treść próby jest w `25-Kolej.json`, plan w `25-Plan.fragment.html`, odsłanianie w `../Narzedzia/sekcje_25.js`. Po zmianach uruchomić z katalogu projektu `node Gra/Narzedzia/zbuduj_25.cjs` i `node Gra/Narzedzia/sprawdz_25.cjs`. Generator pobiera szablon z V i nadpisuje wyłącznie `25-Szkielet-VI.html`.
+- **Długie wydarzenia.** [Próba „O siedem minut”](25-Szkielet-VI.html#kolej) pokazuje mechanikę odsłaniania tekstu. Pierwszy fragment i jedno pytanie w miejscu odpowiedzi. Kliknięcie zastępuje przycisk kolejnym fragmentem. Poprzednie akapity zostają. Właściwe opcje dopiero po odsłonięciu kontekstu. Pytanie na przycisku jest dozwolone. Nie liczyć go jako wyboru, nie zmieniać relacji, czasu ani muzyki przy odsłanianiu. Krótkie wydarzenia wyświetlać w całości.
+- **Kolej zostaje wątkiem pobocznym.** Przed decyzją wyjaśnić znaczenie polityczne. W próbie VI minister wiąże prawo do rokowań płacowych z wyborem na Kongres. Związkowcy z PiS obawiają się rozszerzenia tej reguły na ich zakłady. Ich 13 głosów może dopełnić 218 głosów opozycji 4 czerwca. W sierpniu wraca zakres mandatu Teresy. Szczegóły głosowania są propozycją VI, nie opisem kodu V. Bez bezpośredniego wpływu sporu na gospodarkę.
+
+**[Szkielet VI i przykłady decyzji zależnych od relacji](25-Szkielet-VI.html#zmiany)** · [Ocena alfy](24-Wnioski-po-alfie.md) · [Styl](Uwagi-styl-VI.md)
+
+- **Na tym etapie bez pełnych wydarzeń, dialogów i prozy.** Najpierw sprawdzić, czy łączą się przyczyny, interesy partnerów, opcje i skutki. Wystarczy krótki zapis „co zaszło → co KO może zrobić i dzięki czemu → reakcja → do czego to wróci”. Pełny tekst dopiero po sprawdzeniu spójności. Dawne zalecenie przepisania T2 i T12 dotyczy późniejszej redakcji.
+- **Tury są pomocą w planowaniu.** Numery T1–T24 odnoszą się do V. W VI nie obowiązuje stała liczba tur ani układ dwóch decyzji i narady na wydarzenie. Zdarzenie może być samą relacją, a negocjacje mogą otworzyć kilka decyzji. Zachować wydarzenia rządu poza turami KO. Nie konsumują narad.
+- **Więcej decyzji w przebiegu gracza.** Porównać z 47 decyzjami fabularnymi V. Dodatkowe odpowiedzi w jednej decyzji poszerzają wybór. Możliwość zwrócenia się do sojusznika, a następnie przyjęcia lub odrzucenia jego warunków, daje też nową decyzję. Nie ustalono sztywnej liczby.
+- **Dobre relacje z X oznaczają, że X zależy na utrzymaniu współpracy z KO.** Jeżeli X może pomóc, umożliwić prośbę. X może też działać sam, proponować porozumienie lub bronić własnych zasad. Relacje mają współdecydować o drogach partii. Po utracie partnera zachować inną drogę, choć może być kosztowna. Nie wymuszać wyboru między zgodnymi działaniami.
+- **Ważne dla implementacji.** W V funkcja `relation(f,k)` w `21-Rok.html` wyprowadza etykiety z decyzji. Reguły w `21-Rok.js` odwołują się bezpośrednio do wybranych faktów. W VI proponuję wspólną ocenę relacji dla panelu, dostępności próśb i decyzji innych partii. Obok niej sprawdzać konkretne zobowiązania i aktualny skład klubów. Bez losowania. Liczniki i ich progi nie są jeszcze ustalone.
+
+Plik 25 jest roboczą propozycją powiązań w skali roku. Nie jest kompletną listą decyzji ani wdrożeniem. Najbliższa praca to próba kilku dróg na sucho, w tym bez życzliwego centrum i po rozłamach. Nie przepisywać jeszcze całych scen.
+
+## Zacznij tutaj · test „Trzynastu głosów” z 23 XII 2026
+
+**[Wnioski po alfie i uwagi do tur](24-Wnioski-po-alfie.md)** · [Notatki Pawła](../../notatki.txt) · [Zasady stylu VI](Uwagi-styl-VI.md)
+
+**Najnowsze ustalenie Pawła do VI.** Zmienić strukturę kampanii. Rząd ma osobne wydarzenia poza turami KO, także bez wyboru gracza. To tam pokazywać działania gabinetu i ich wpływ na gospodarkę kraju. KO może wpłynąć na decyzję rządu pośrednio. Spór w pojedynczym zakładzie ma lokalne skutki i może zmienić układ polityczny. Nie przyznawać za niego bezpośrednio punktów gospodarki.
+
+**Wytyczne do pisania.** Przeczytać w [analizie alfy](24-Wnioski-po-alfie.md) sekcje „Zmiana struktury kampanii” i „Styl po teście alfy”. Paweł chce więcej wyjaśnienia przyczyn i mniej inscenizacji. Przywracać wątki przez przypomnienie konkretnych ustępstw, tłumaczyć stawkę przed wyborem i podawać wynik wprost. Są tam przykłady dla T8, T11 i T22A. Przykładowe posunięcia gabinetu pozostają do oceny.
+
+Paweł ukończył drogę Brauna, ale nie rozumiał stawki końcowego wniosku. Z jego perspektywy Braun znikał, partie stały w miejscu, a drobne decyzje KO sterowały całą gospodarką. Przeoczył nawet założenie Chrześcijańskiej Demokracji. To główny problem do rozwiązania w VI. W analizie są sprawdzone zapisy z rozłamem, z 0,0% KKP przy 52 mandatach i z epilogiem A3.
+
+**Proponowany początek prac po zleceniu VI.** Rozdzielić wotum i pierwsze kroki Brauna. Pokazać, po co premierowi Izba i jak zamierza uniezależnić się od PiS. Przepisać T2 i T12 w całości. Prześledzić drogę od sporu o mandat przez głosowanie nad ministrem do grudniowego wniosku o zmianę rządu. Wyjaśnić w tekście sens wyborów, rozłamy pokazać osobno, dodać objaśnienia pojęć. Termin i sposób ogłoszenia grudniowej zmiany są otwarte. Zachować V w osobnym pliku.
+
+Obecna gra to [Trzynaście głosów · V](21-Rok.html) i [alfa 0.1 dla graczy](../Alfa/index.html). Starsze wzmianki o „Dwóch porządkach” dotyczą poprzedniego tytułu. Plik 19-Rok.html zawiera IV. Analiza notatek nie zmieniła gry. Poniższe wcześniejsze plany czytaj w świetle wyników testu.
+
 ## Najnowsze uwagi Pawła i pytania na następny czat
 
 ### Muzyka do kolejnej wersji
@@ -8,6 +81,8 @@
 - Motyw Bosaka — [Szara piechota](https://www.youtube.com/watch?v=t815V9viQeU).
 - Zakończenie zdecentralizowanej KO — [Gdy naród do boju](https://www.youtube.com/watch?v=TpxhoTpP9Tk). Użyć tego nagrania.
 - To ustalenia redakcyjne. Nagrania nie zostały dodane do alfy 0.1.
+
+### Stan alfy i wcześniejsze propozycje
 
 - [Alfa 0.1](../Alfa/index.html) to lokalne wydanie dla graczy. Pliki w Gra/Alfa powstają z V i Gra/Narzedzia/menu-alfa.js. Po zmianach uruchom z katalogu projektu `node Gra/Narzedzia/alfa.cjs` i `node Gra/Narzedzia/sprawdz_alfe.cjs`. Zapis braunov.alpha.v1 przechowuje ścieżkę decyzji V. Przed VI zmień klucz lub dodaj migrację. Do sprawdzenia w przeglądarce pozostają układ, trwałość zapisu i dźwięk.
 
@@ -26,7 +101,7 @@ Sprawdzić dla każdej frakcji wcześniejszy rozłam, późniejszy rozłam po za
 
 [Plan VI · W czyim imieniu?](23-Plan-VI.html) · Autor chce umożliwić ponowny rozpad Zjednoczonej Lewicy i usamodzielnienie Razem. Podoba mu się pomysł zmiany kierownictwa KO i kilku wariantów ustroju partii. Do oceny pozostaje rola Bosaka. Plan zawiera propozycje, szczegółowe warunki nie są jeszcze zatwierdzone. Grywalna pozostaje V.
 
-**Aktualny scenariusz to [Dwa porządki · V](21-Rok.html).** [Tekst ze wszystkimi wariantami](21-Rok.html#tekst) · [Warunki](21-Rok.html#reguly) · [Porównanie z IV](21-Rok.html#zmiany). Paweł zlecił nową wersję w osobnym pliku. Zarys IV i jego wcześniejsze demo zostały zachowane.
+**Aktualny scenariusz to [Trzynaście głosów · V](21-Rok.html).** [Tekst ze wszystkimi wariantami](21-Rok.html#tekst) · [Warunki](21-Rok.html#reguly) · [Porównanie z IV](21-Rok.html#zmiany). Zarys IV i jego wcześniejsze demo zostały zachowane.
 
 ## Drogi partii w V
 

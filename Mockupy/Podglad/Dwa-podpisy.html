@@ -1,0 +1,954 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dwa podpisy na jednym druku · Braunov (próba redakcji VI)</title>
+<style>
+@font-face {
+  font-family: Minion;
+  src: local("Minion Pro"), local("MinionPro-Regular");
+}
+@font-face {
+  font-family: Minion;
+  font-weight: 600 700;
+  src: local("Minion Pro Bold"), local("MinionPro-Bold"), local("Minion Pro Semibold");
+}
+* { box-sizing: border-box }
+body {
+  --panel: rgba(15, 29, 59, .955);
+  --panel-soft: rgba(10, 20, 42, .82);
+  --line: #a49578;
+  --line-dim: rgba(164, 149, 120, .38);
+  --accent: #ffce89;
+  --muted: #c3c6d1;
+  --ink: #fffaf0;
+  --ok: #9bdeae;
+  --warn: #ffb796;
+  --bad: #ff827b;
+  margin: 0 auto;
+  padding: 1.8vh 2vw 3vh;
+  max-width: 1320px;
+  color: var(--ink);
+  background: #141928;
+  font: 19px/1.33 Minion, "Minion Pro", Georgia, serif;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: center/cover url("fotografie/sejm-chamber.jpg");
+  filter: grayscale(1) brightness(.58);
+}
+header, footer {
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto;
+  text-align: center;
+  background: var(--panel);
+  border: 1px solid var(--line-dim);
+  padding: .42em 1.15em;
+  font-size: .85em;
+}
+header { border-bottom: none }
+header b { color: var(--accent); margin-right: .85em; letter-spacing: .04em }
+header .tag {
+  display: inline-block;
+  margin-left: .85em;
+  padding: .08em .5em;
+  border: 1px solid var(--line);
+  color: var(--accent);
+  font-size: .78em;
+  font-variant: small-caps;
+  letter-spacing: .06em;
+}
+footer { font-size: .68em; color: var(--muted); border-top: none; line-height: 1.45 }
+a { color: var(--accent); text-underline-offset: .16em }
+
+.layout {
+  display: grid;
+  grid-template-columns: 22% 54% 24%;
+  align-items: start;
+}
+aside, main {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  padding: .95em;
+  box-shadow: 0 6px 20px #0006;
+}
+main { min-width: 0; padding: 0 }
+article { padding: 1.1em 1.45em 1.25em; outline: none }
+aside { text-align: center; font-size: .83em }
+
+h1, h2 {
+  text-align: center;
+  line-height: 1.12;
+  font-variant: small-caps;
+  letter-spacing: .038em;
+}
+h1 { margin: 0 0 .18em; font-size: 1.58em }
+.kicker {
+  text-align: center;
+  color: var(--accent);
+  font-size: .73em;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  margin-bottom: .38em;
+}
+.subtitle {
+  text-align: center;
+  color: var(--muted);
+  font-size: .84em;
+  margin: 0 0 .8em;
+  font-style: italic;
+}
+h2 { font-size: 1.08em; margin: .85em 0 .48em }
+aside h2 { border-block: 1px solid var(--line); padding: .26em 0 }
+aside h2:first-child { margin-top: 0 }
+
+/* Barwy ugrupowań z Gra/Narzedzia/barwy.py */
+.partia { font-weight: 600; letter-spacing: normal }
+.ko { color: #ff9348 }
+.pis { background-color: #1A2973; color: #fff; padding: 0 .2em }
+.psl { color: #66d574 }
+.pl { color: #ffe354 }
+.nl { color: #ff656f }
+.razem { color: #ed83cf }
+.korona { color: #efb641 }
+.konf { color: #939fff }
+.rn { background-color: #0b6037; color: #fff; padding: 0 .2em }
+.nn { color: #00b9dc }
+.nar { color: #e3ce88 }
+.wd { color: #67d9ff }
+.pot { color: #ffe354 }
+.niez { color: #b7bdcc }
+
+/* Figura */
+figure { margin: 0 0 .8em }
+figure img {
+  width: 100%;
+  height: clamp(135px, 20vh, 215px);
+  object-fit: cover;
+  object-position: 50% 42%;
+  display: block;
+  border: 2px solid #080a0e;
+  filter: grayscale(1) contrast(1.06);
+}
+figcaption {
+  font-size: .64em;
+  margin-top: .32em;
+  color: var(--muted);
+  text-align: center;
+}
+
+/* Proza */
+article p { margin: .58em 0; text-indent: 1.25em; line-height: 1.32 }
+article p.lead { text-indent: 0 }
+.zmienna {
+  transition: background .25s, box-shadow .25s;
+}
+.oznacz .zmienna {
+  background: rgba(255, 206, 137, .12);
+  box-shadow: -3px 0 var(--accent);
+  padding: .22em .55em;
+  margin-inline: -.3em;
+  text-indent: 0;
+}
+.oznacz .zmienna::before {
+  content: attr(data-warunek);
+  display: block;
+  font-size: .66em;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: .15em;
+}
+
+/* Opcje decyzyjne — sedno próby redakcji VI */
+.options-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  border-top: 1px solid var(--line);
+  margin-top: 1em;
+  padding-top: .62em;
+  margin-bottom: .5em;
+  gap: .5em;
+}
+.options-head strong {
+  font-variant: small-caps;
+  letter-spacing: .06em;
+  color: var(--accent);
+  font-size: .92em;
+}
+.options-head span {
+  font-size: .72em;
+  color: var(--muted);
+}
+
+.opt-list { display: flex; flex-direction: column; gap: .55em }
+button.opt {
+  font: inherit;
+  color: var(--ink);
+  width: 100%;
+  text-align: left;
+  background: rgba(255, 255, 255, .04);
+  border: 1px solid var(--line);
+  padding: .58em .78em;
+  cursor: pointer;
+  transition: background .15s, border-color .15s, transform .1s;
+  position: relative;
+}
+button.opt:hover:not(:disabled), button.opt:focus-visible:not(:disabled) {
+  background: rgba(255, 250, 240, .96);
+  color: #0f1d3b;
+  border-color: var(--accent);
+  outline: 2px solid var(--accent);
+}
+button.opt:hover:not(:disabled) .opt-meta,
+button.opt:focus-visible:not(:disabled) .opt-meta { color: #36415c }
+button.opt:hover:not(:disabled) .opt-badge,
+button.opt:focus-visible:not(:disabled) .opt-badge {
+  border-color: #0f1d3b;
+  color: #0f1d3b;
+  background: rgba(15, 29, 59, .08);
+}
+button.opt.unlocked {
+  border-left: 4px solid var(--accent);
+  background: rgba(255, 206, 137, .07);
+}
+button.opt:disabled {
+  cursor: not-allowed;
+  opacity: .56;
+  border-style: dashed;
+  border-color: var(--line-dim);
+  background: rgba(0, 0, 0, .2);
+}
+.opt-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: .5em;
+  margin-bottom: .18em;
+}
+.opt-title { font-weight: 600; line-height: 1.2 }
+.opt-badge {
+  flex-shrink: 0;
+  font-size: .64em;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  padding: .1em .45em;
+  border: 1px solid var(--line-dim);
+  color: var(--muted);
+}
+.opt-badge.open { border-color: var(--accent); color: var(--accent) }
+.opt-badge.lock { border-color: var(--bad); color: var(--bad) }
+.opt-badge.risk { border-color: var(--warn); color: var(--warn) }
+.opt-meta {
+  display: block;
+  font-size: .78em;
+  color: var(--muted);
+  line-height: 1.28;
+}
+.opt-meta b { font-weight: 600; color: inherit }
+
+/* Wynik decyzji */
+.outcome {
+  margin-top: .95em;
+  padding: .75em .95em;
+  border: 1px solid var(--accent);
+  background: var(--panel-soft);
+}
+.outcome-head {
+  font-size: .72em;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: .3em;
+}
+.outcome p { text-indent: 0; margin: .42em 0; font-size: .95em }
+.effects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: .45em;
+  margin-top: .7em;
+  padding-top: .6em;
+  border-top: 1px solid var(--line-dim);
+  font-size: .76em;
+}
+.eff-box {
+  border: 1px solid var(--line-dim);
+  padding: .35em .5em;
+  background: rgba(255, 255, 255, .03);
+}
+.eff-box small {
+  display: block;
+  color: var(--muted);
+  font-size: .85em;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+.eff-box strong { color: var(--ink) }
+.eff-box.alert strong { color: var(--warn) }
+.eff-box.good strong { color: var(--ok) }
+.eff-box.danger strong { color: var(--bad) }
+
+.outcome-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: .75em;
+  gap: .5em;
+}
+.link-btn {
+  font: inherit;
+  font-size: .84em;
+  color: var(--accent);
+  background: none;
+  border: 1px solid var(--line-dim);
+  padding: .28em .7em;
+  cursor: pointer;
+}
+.link-btn:hover, .link-btn:focus-visible {
+  background: var(--accent);
+  color: #0f1d3b;
+  outline: none;
+}
+
+/* Lewy panel: klub i doradca */
+.portrait-row {
+  display: flex;
+  justify-content: center;
+  gap: .65em;
+  margin: .55em 0;
+}
+.portrait-row img {
+  width: 44%;
+  max-width: 92px;
+  aspect-ratio: 4/5;
+  object-fit: cover;
+  object-position: top;
+  border: 2px solid #090c14;
+  filter: grayscale(1);
+}
+.portrait-row img.absent {
+  opacity: .22;
+  border-style: dashed;
+  border-color: var(--bad);
+}
+.caption-sm { font-size: .74em; color: var(--muted); margin: .2em 0 .6em; line-height: 1.25 }
+
+.tension-list { text-align: left; font-size: .88em; margin: .4em 0 .6em }
+.tension-row { margin: .38em 0 }
+.tension-row div { display: flex; justify-content: space-between; margin-bottom: .15em }
+.meter { height: 5px; background: rgba(255, 255, 255, .1); display: flex; gap: 2px }
+.meter i { flex: 1; background: rgba(255, 255, 255, .08); display: block }
+.meter i.on { background: var(--accent) }
+.meter i.on.high { background: var(--warn) }
+.meter i.on.crit { background: var(--bad) }
+.meter i.gone { background: rgba(255, 130, 123, .22) }
+
+/* Symulator stanu przed sceną */
+.sim {
+  text-align: left;
+  border-top: 1px solid var(--line);
+  margin-top: .75em;
+  padding-top: .6em;
+  font-size: .88em;
+}
+.sim summary {
+  cursor: pointer;
+  color: var(--accent);
+  text-align: center;
+  font-variant: small-caps;
+  letter-spacing: .05em;
+  list-style: none;
+}
+.sim label { display: block; margin: .55em 0 .18em; color: var(--muted); font-size: .88em }
+.sim select {
+  font: inherit;
+  font-size: .92em;
+  color: var(--ink);
+  width: 100%;
+  padding: .28em .35em;
+  background: #142442;
+  border: 1px solid var(--line);
+}
+.sim .chk {
+  display: flex;
+  align-items: flex-start;
+  gap: .42em;
+  margin: .42em 0;
+  color: var(--ink);
+  font-size: .87em;
+  line-height: 1.22;
+  cursor: pointer;
+}
+.sim input[type="checkbox"] { accent-color: var(--accent); margin-top: .22em; flex-shrink: 0 }
+
+/* Prawy panel: Sejm */
+.bar { display: flex; gap: 1px; height: .85em; margin: .65em 0 .55em }
+.bar span { display: block; height: 100% }
+table.seats { width: 100%; text-align: left; border-collapse: collapse; font-size: .93em }
+table.seats td { padding: .15em 0; vertical-align: bottom }
+table.seats td:last-child { text-align: right; font-variant-numeric: tabular-nums }
+table.seats tfoot td { border-top: 1px solid var(--line); padding-top: .4em; color: var(--accent) }
+table.seats tr.changed td { background: rgba(255, 206, 137, .12) }
+.note-box {
+  text-align: left;
+  font-size: .78em;
+  color: var(--muted);
+  border-top: 1px solid var(--line-dim);
+  margin-top: .7em;
+  padding-top: .5em;
+  line-height: 1.3;
+}
+.note-box strong { color: var(--ink) }
+
+@media (max-width: 1020px) {
+  body { font-size: 17px; padding: 1em 2.5vw }
+  .layout { display: flex; flex-wrap: wrap }
+  main { width: 100%; order: -1 }
+  aside { flex: 1; min-width: min(100%, 260px) }
+  header b, header .tag { display: block; margin: .15em 0 }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <b>Braunov</b> · 15 września 2028 · Tura 19B (rząd Krzysztofa Bosaka)
+  <span class="tag">Miernik · Propozycja Redakcji VI</span>
+</header>
+
+<div class="layout">
+  <!-- LEWY PANEL: STAN KLUBU + SYMULATOR -->
+  <aside class="club">
+    <h2>Klub i doradcy</h2>
+    <div class="portrait-row">
+      <img src="fotografie/tusk.jpg" alt="Donald Tusk">
+      <img id="adv-img" src="../../Gra/Scenariusz/fotografie/lewandowski.jpg" alt="Doradca liberałów">
+    </div>
+    <p class="caption-sm" id="adv-caption"></p>
+
+    <h2>Nastroje frakcji KO</h2>
+    <div class="tension-list" id="tensions"></div>
+
+    <details class="sim" open>
+      <summary>Symulator wcześniejszych wyborów</summary>
+      <label for="sim-right">Zaplecze premiera Bosaka (T11)</label>
+      <select id="sim-right">
+        <option value="unia">Unia Narodowa (Bosak + Braun · 78)</option>
+        <option value="konf">Konfederacja przetrwała (56)</option>
+      </select>
+
+      <label for="sim-lib">Los liberałów KO (T16)</label>
+      <select id="sim-lib">
+        <option value="in">Zostali w KO (doradca obecny)</option>
+        <option value="pl">Odeszli do Polski 2050 (29 · blokada TD)</option>
+        <option value="wd">Założyli Wolnych Demokratów (15)</option>
+      </select>
+
+      <label>Wcześniejsze decyzje</label>
+      <label class="chk"><input type="checkbox" id="sim-cech" checked> T04 · Obroniliśmy cech w Siedlcach</label>
+      <label class="chk"><input type="checkbox" id="sim-jawnie" checked> T09 · Publikacja umów (jawnie)</label>
+      <label class="chk"><input type="checkbox" id="sim-akta"> T12 · Wydanie imiennych odmów (akta)</label>
+      <label class="chk"><input type="checkbox" id="sim-protokoly" checked> T15B · Zachowane protokoły komisji</label>
+
+      <label class="chk" style="margin-top:.65em;border-top:1px solid var(--line-dim);padding-top:.5em">
+        <input type="checkbox" id="sim-mark" checked> Wyróżnij akapity warunkowe
+      </label>
+    </details>
+  </aside>
+
+  <!-- ŚRODEK: SCENA -->
+  <main>
+    <article id="scene">
+      <div class="kicker" id="kicker"></div>
+      <h1>Dwa podpisy na jednym druku</h1>
+      <p class="subtitle" id="subtitle"></p>
+
+      <figure>
+        <img src="fotografie/sejm-wiejska.jpg" alt="Budynek Sejmu przy ulicy Wiejskiej">
+        <figcaption>Sejm RP przy ulicy Wiejskiej · scena fikcyjna, przykład warunkowych opcji do redakcji VI</figcaption>
+      </figure>
+
+      <div id="prose"></div>
+
+      <div class="options-head">
+        <strong>Decyzja klubu KO</strong>
+        <span id="opt-summary"></span>
+      </div>
+      <div class="opt-list" id="options"></div>
+
+      <div id="outcome" hidden></div>
+    </article>
+  </main>
+
+  <!-- PRAWY PANEL: SEJM -->
+  <aside class="seats-panel">
+    <h2>Sejm · 460 mandatów</h2>
+    <div class="bar" id="seat-bar" aria-label="Rozkład mandatów"></div>
+    <table class="seats">
+      <tbody id="seat-rows"></tbody>
+      <tfoot>
+        <tr><td>Razem (większość: 231)</td><td id="seat-total">460</td></tr>
+      </tfoot>
+    </table>
+    <div class="note-box" id="status-note"></div>
+  </aside>
+</div>
+
+<footer>
+  Miernik redakcji VI · Zero losowości: te same wybory dają ten sam zestaw opcji i wynik.<br>
+  Wszystkie wypowiedzi, procedury komisji i druki odwoławcze są fikcją literacką.
+</footer>
+
+<script>
+"use strict";
+
+const COLOR = {
+  KO: "#ff9348",
+  PiS: "#1A2973",
+  UN: "#e3ce88",
+  NN: "#00b9dc",
+  KF: "#939fff",
+  KKP: "#efb641",
+  NL: "#ff656f",
+  PSL: "#66d574",
+  PL: "#ffe354",
+  WD: "#67d9ff",
+  R: "#ed83cf",
+  N: "#8c93a5"
+};
+
+const CSS_CLS = {
+  KO: "ko", PiS: "pis", UN: "nar", NN: "nn", KF: "konf",
+  KKP: "korona", NL: "nl", PSL: "psl", PL: "pl", WD: "wd", R: "razem", N: "niez"
+};
+
+const LABEL = {
+  KO: "KO", PiS: "PiS", UN: "Unia Narodowa", NN: "Nowa Nadzieja",
+  KF: "Konfederacja", KKP: "Konfederacja Korony Polskiej",
+  NL: "Nowa Lewica", PSL: "PSL", PL: "Polska 2050",
+  WD: "Wolni Demokraci", R: "Razem", N: "Niezrzeszeni"
+};
+
+// Bazowe rozłączne mandaty (zgodne z 21-Rok.js — suma 460)
+function calcSeats(st, postSplit = false) {
+  const s = { PiS: 134, NL: 25, PSL: 20, R: 14 };
+  if (st.lib === "in") {
+    s.KO = 145;
+    s.PL = 14;
+  } else if (st.lib === "pl") {
+    s.KO = 130;
+    s.PL = 29;
+  } else {
+    s.KO = 130;
+    s.WD = 15;
+    s.N = 14;
+  }
+  if (st.right === "unia" || postSplit) {
+    s.UN = 78; // Bosak 26 + Braun 31 + izb 14 + kat 7
+    s.NN = 30;
+  } else {
+    s.KF = 56; // Bosak 26 + Mentzen 30
+    s.KKP = 52; // Braun 31 + izb 14 + kat 7
+  }
+  const total = Object.values(s).reduce((a, b) => a + b, 0);
+  if (total !== 460) throw new Error("Suma mandatów != 460: " + total);
+  return s;
+}
+
+function getState() {
+  return {
+    right: document.getElementById("sim-right").value,
+    lib: document.getElementById("sim-lib").value,
+    cech: document.getElementById("sim-cech").checked,
+    jawnie: document.getElementById("sim-jawnie").checked,
+    akta: document.getElementById("sim-akta").checked,
+    protokoly: document.getElementById("sim-protokoly").checked,
+    mark: document.getElementById("sim-mark").checked
+  };
+}
+
+function buildProse(st) {
+  const isUnia = st.right === "unia";
+  const ps = [];
+
+  ps.push({
+    cls: "lead",
+    html: isUnia
+      ? `W sekretariacie komisji położono rano czerwony druk odwołania od decyzji naszego klubu. Pod wnioskiem widnieje podpis Grzegorza Brauna. W rubryce przeznaczonej na poręczenie klubu ktoś wbił pieczęć kancelarii premiera. Obaj należą dziś do <span class="partia nar">Unii Narodowej</span>. Przez dwadzieścia minut sekretarka sprawdzała w regulaminie, czy jedna partia może zaskarżyć własnego szefa rządu bez skreślania go z listy.`
+      : `W sekretariacie komisji położono rano czerwony druk odwołania od decyzji naszego klubu. Nie podpisał go żaden poseł, lecz trzy powiatowe stowarzyszenia przedsiębiorców, którym biuro premiera odmówiło wpisu do rejestru ulg. Na odwrocie dopisano adnotację z podpisem Sławomira Mentzena. Jego ludzie nadal siedzą w jednej ławie z <span class="partia rn">Ruchem Narodowym</span>, ale druk złożyli przeciwko ministrowi własnej <span class="partia konf">Konfederacji</span>.`
+  });
+
+  ps.push({
+    html: isUnia
+      ? `Rzecz jest poważniejsza niż spór o miejsce w kolejce do mikrofonu. Wiosną premier oddał przewodniczącym klubów wyłączne prawo dopuszczania organizacji do debaty. Sądziliśmy wtedy, że robi to przeciwko nam. Dziś okazuje się, że pierwszym beneficjentem tamtej zasady byliśmy my sami, ponieważ nasz podpis zamykał usta także jego własnym delegatom. Braun nie szuka kompromisu z nami. Chce, żeby o sprzeciwie wobec rządu decydowały zebrania terenowe, a nie posłowie z Warszawy. Z perspektywy jego zwolenników to uczciwy rachunek za lata obietnic składanych przed ołtarzem i na wiecach.`
+      : `Sytuacja odwróciła rolę, którą odgrywaliśmy od grudnia. Kiedy premier przekazał przewodniczącym klubów prawo dopuszczania organizacji do debaty, zakładaliśmy, że zamknie usta opozycji. Teraz w jego własnej <span class="partia konf">Konfederacji</span> połowa klubu odkryła, że regulamin działa również przeciw przedsiębiorcy, który odmówił obowiązkowej składki. Mentzen nie prosi nas o sojusz przeciwko Bosakowi. Broni prostej reguły, według której firma nie potrzebuje pieczęci partii, żeby złożyć odwołanie.`
+  });
+
+  // Wariant: los liberałów
+  if (st.lib === "in") {
+    ps.push({
+      cond: "Liberałowie w KO (T16)",
+      html: `Zanim zeszliśmy na salę, Janusz Lewandowski położył na stole dwie kartki. Na pierwszej spisał warunki, na jakich możemy otworzyć obrady bez łamania własnego regulaminu. Na drugiej nazwiska ośmiu naszych posłów, którzy przy tajnym głosowaniu wstrzymają się od głosu, jeżeli znowu zamkniemy drzwi pod pretekstem dyscypliny. Nie grożą rozłamem dla samej demonstracji. Pamiętają, ile razy od zimy ręczyli przed swoimi wyborcami, że <span class="partia ko">KO</span> nie będzie rządzić metodą kopertową.`
+    });
+  } else if (st.lib === "pl") {
+    ps.push({
+      cond: "Liberałowie w Polsce 2050 (T16)",
+      html: `Krzesło doradcy liberałów przy stole jest puste od lipca. W pierwszym rzędzie sali komisji usiadło za to troje dawnych członków naszego klubu, już z identyfikatorami <span class="partia pl">Polski 2050</span>. Wieczorem ich zjazd ma zatwierdzić zmianę nazwy na Polskę Otwartą. Przed posiedzeniem poprosili wyłącznie o kopię porządku obrad. Wiedzą, że bez ich dwudziestu dziewięciu głosów i naszego uporu w sprawie jawności nikt nie zdoła wymusić na premierze trzeciego czytania.`
+    });
+  } else {
+    ps.push({
+      cond: "Wolni Demokraci po upadku Polski 2050 (T16)",
+      html: `Krzesło doradcy liberałów przy stole jest puste od lipca. Ich piętnastu posłów zakłada dziś struktury <span class="partia wd">Wolnych Demokratów</span> i nie przyjmuje od nas pełnomocnictw bez imiennej gwarancji jawności. Czternastu byłych posłów rozwiązanej <span class="partia pl">Polski 2050</span> nie należy już do żadnego klubu. Każdy z nich przyszedł na komisję z własnym prawnikiem i własną kopią regulaminu.`
+    });
+  }
+
+  // Wariant: cechy / Siedlce
+  if (st.cech) {
+    ps.push({
+      cond: "Obrona cechu w Siedlcach (T04)",
+      html: `W tłumie przy barierce rozpoznaliśmy dwóch delegatów z Siedlec. W lutym broniliśmy ich wyborów przeciwko komisarzowi, który unieważnił protokół za spóźniony podpis. Dziś obaj przynieśli własne egzemplarze tamtego orzeczenia. Nawet bez naszej zgody mogą zaświadczyć, kto faktycznie blokuje odwołania na szczeblu powiatowym.`
+    });
+  }
+
+  // Wariant: protokoły
+  if (st.protokoly && isUnia) {
+    ps.push({
+      cond: "Zachowane protokoły (T15B) · Unia Narodowa",
+      html: `Archiwistka klubu odnalazła w szafie oryginał lipcowego wykazu poręczeń. Przy trzech nazwiskach z otoczenia Brauna widnieją skreślenia z datą o cztery dni późniejszą niż złożenie wniosku. Samo pokazanie tego papieru rozbije tezę o czystych mandatach delegatów, choć zmusi nas także do ujawnienia, kto w naszym imieniu przyjął pierwszy egzemplarz bez zastrzeżeń.`
+    });
+  } else if (!st.jawnie) {
+    ps.push({
+      cond: "Poufne rokowania (T09)",
+      html: `Na korytarzu sekretarz klubu przypomniał, że od kwietnia obowiązuje nas zobowiązanie do poufności negocjacji. Jeżeli dziś otworzymy posiedzenie bez wyraźnej zgody strony rządowej, <span class="partia pis">PiS</span> zarzuci nam złamanie słowa na oczach własnych posłów związkowych. Z naszego punktu widzenia była to zwykła dyskrecja robocza. Dla sali wygląda coraz bardziej jak cichy układ.`
+    });
+  }
+
+  ps.push({
+    html: `Przewodniczący komisji spojrzał na zegar. Do wznowienia obrad zostało pół godziny. Możemy przyjąć albo odrzucić wniosek o zmianę porządku. O tym, kto dziś poniesie koszt naszego podpisu, nie przesądza już jedna zasada, lecz rachunek z ostatnich dziewięciu miesięcy.`
+  });
+
+  return ps;
+}
+
+function buildOptions(st) {
+  const isUnia = st.right === "unia";
+  const opts = [];
+
+  // Opcja 1: zawsze dostępna (twarda linia / regulamin)
+  opts.push({
+    id: "regulamin",
+    kind: "base",
+    badge: "Zawsze dostępna",
+    badgeCls: "",
+    title: "Podtrzymujemy regulamin i odrzucamy wniosek bez otwierania debaty",
+    meta: isUnia
+      ? "Chronimy spójność procedury przed grudniem. Braun nie dostanie trybuny, lecz nasi liberałowie i część sali uznają to za ratowanie premiera."
+      : "Własna opozycja Bosaka zostaje za drzwiami. Przedsiębiorcy stracą jedyną okazję przed jesienią, a w <span class='partia konf'>Konfederacji</span> narasta ryzyko spóźnionego rozłamu.",
+    disabled: false,
+    run: () => {
+      const splitRisk = !isUnia && !st.akta;
+      const libAlert = st.lib === "in" && !st.jawnie;
+      return {
+        heading: "Wniosek odrzucono głosami prezydium",
+        prose: [
+          isUnia
+            ? "Osiemnaście sekund trwało odczytanie uzasadnienia. Braun nie podniósł głosu. Złożył czerwony druk na stole i zapowiedział, że w niedzielę odczyta go przed parafiami, skoro komisja nie znalazła miejsca dla delegatów. Bosak po raz pierwszy od czerwca podziękował nam za powagę izby. Dwa dni później w sondażu spadliśmy w miastach wojewódzkich."
+            : (splitRisk
+                ? "Przedsiębiorcy wyszli bez słowa. Mentzen poprosił o dziesięć minut przerwy, a potem złożył u marszałka oddzielny wykaz podpisów. Nazajutrz rano <span class='partia rn'>Ruch Narodowy</span> i <span class='partia korona'>Konfederacja Korony Polskiej</span> ogłosiły powstanie <span class='partia nar'>Unii Narodowej</span>. <span class='partia nn'>Nowa Nadzieja</span> odzyskała swobodę głosowania, lecz nie ufa już naszemu regulaminowi."
+                : "Bosak utrzymał jedność klubu, przynajmniej do października. Mentzen zapowiedział własny wniosek o wykreślenie obowiązkowych składek, ale na razie nie wyszedł z <span class='partia konf'>Konfederacji</span>.")
+        ],
+        effects: [
+          { k: "Reakcja obozu premiera", v: splitRisk ? "Rozpad Konfederacji → Unia Narodowa (78) + Nowa Nadzieja (30)" : (isUnia ? "Bosak zyskuje czas, Braun przenosi spór poza Sejm" : "Konfederacja (56) utrzymana, narasta bunt przedsiębiorców"), c: splitRisk ? "danger" : "alert" },
+          { k: "Frakcje KO", v: libAlert ? "Ultimatum liberałów przed T20 (wymagana ugoda lub jawność)" : (st.lib === "in" ? "Liberałowie: +1 napięcia" : "Dawni liberałowie krytykują nas z zewnątrz"), c: libAlert ? "danger" : "alert" },
+          { k: "Ślad na grudzień (T24)", v: "flaga: zamknietaKomisja · utracona przewaga w sporze o jawność", c: "" }
+        ],
+        tensionDelta: { l: st.lib === "in" ? (libAlert ? 2 : 1) : 0, p: 0, k: 0, s: 0 },
+        postSplit: splitRisk
+      };
+    }
+  });
+
+  // Opcja 2: zawsze dostępna (otwarcie komisji dla wszystkich)
+  opts.push({
+    id: "otworz",
+    kind: "base",
+    badge: isUnia ? "Ryzyko polityczne" : "Zawsze dostępna",
+    badgeCls: isUnia ? "risk" : "",
+    title: "Otwieramy posiedzenie i dopuszczamy odwołanie do protokołu",
+    meta: isUnia
+      ? "Braun wystąpi publicznie bez zgody władz <span class='partia nar'>Unii Narodowej</span>. Bosak słabnie, lecz odzyskany spór może wzmocnić właśnie Brauna."
+      : "Dajemy głos przedsiębiorcom. Zyskujemy wdzięczność ludzi Mentzena, ale premier uzna to za złamanie lipcowej zasady poręczeń.",
+    disabled: false,
+    run: () => ({
+      heading: "Drzwi komisji zostały otwarte",
+      prose: [
+        isUnia
+          ? "Przez dwadzieścia minut Braun mówił spokojniej niż na wiecach. Z cytatami z regulaminu wykazał, że władze jego własnej partii głosowały inaczej, niż obiecały okręgom. Posłowie <span class='partia nar'>Unii Narodowej</span> słuchali bez przerywania. Wieczorem przewodniczący klubu Bosaka zadzwonił do naszego sekretarza z prośbą o spotkanie bez świadków. Oddaliśmy Braunowi mikrofon, lecz jednocześnie odebraliśmy premierowi wygodne alibi."
+          : "Przedstawiciel warsztatów z Mazowsza odczytał trzy odmowy i rachunek za składki, których nie potrafił zapłacić po kwietniowym zastoju. Bosak wyszedł w połowie wypowiedzi. Mentzen został do końca i podpisał protokół obok naszego posła. Nie obiecał nam poparcia w grudniu, ale po raz pierwszy przestaliśmy być dla przedsiębiorców wyłącznie częścią tego samego muru."
+      ],
+      effects: [
+        { k: "Reakcja obozu premiera", v: isUnia ? "Braun odzyskuje przewagę w delegatach Unii" : "Bosak traci argumenty wobec środowiska Mentzena", c: isUnia ? "alert" : "good" },
+        { k: "Frakcje KO", v: st.lib === "in" ? "Liberałowie: −1 napięcia · Konserwatyści: bez zmian" : "Partnerzy z centrum uznają naszą jawność", c: "good" },
+        { k: "Ślad na grudzień (T24)", v: isUnia ? "flaga: otwartaKomisja · brak protokołów = spór nierozstrzygnięty" : "flaga: glosPrzedsiebiorcow · otwarte rozmowy z Nową Nadzieją", c: "" }
+      ],
+      tensionDelta: { l: st.lib === "in" ? -1 : 0, p: -1, k: 0, s: 0 },
+      postSplit: false
+    })
+  });
+
+  // Opcja 3: WARUNKOWA (wymaga protokołów T15B + Unii Narodowej LUB akta T12 + Konfederacji)
+  if (isUnia) {
+    const ok = st.protokoly && st.lib !== "wd";
+    const why = !st.protokoly
+      ? "Zablokowana: brak zachowanych protokołów z lipca (T15B)."
+      : "Zablokowana: bez struktury liberałów ani wspólnego klubu z Polską 2050 nikt nie poręczy autentyczności wykazu.";
+    opts.push({
+      id: "protokoly",
+      kind: "cond",
+      badge: ok ? "Odblokowana · T15B" : "Zablokowana",
+      badgeCls: ok ? "open" : "lock",
+      title: "Otwieramy komisję i kładziemy na stole lipcowy wykaz skreśleń",
+      meta: ok
+        ? `Uruchomiona przez: <b>protokoły T15B</b>${st.lib === "pl" ? " oraz <b>kopie wniesione przez Polskę 2050</b>" : " i <b>obecność doradcy liberałów</b>"}. Podważamy mandaty delegatów Brauna, ale ujawniamy też własny podpis.`
+        : why,
+      disabled: !ok,
+      run: () => ({
+        heading: "Skreślone nazwiska trafiły do stenogramu",
+        prose: [
+          "Nie trzeba było podnosić głosu. Gdy oryginał z lipca powędrował wzdłuż stołu, dwóch delegatów z zaplecza Brauna poprosiło o przerwę i nie wróciło na głosowanie. Bosak ocalił większość w komisji, choć przestał panować nad tonem własnego klubu. Nasz sekretarz stracił jednak prawo do powoływania się na dyskrecję — od jutra w każdym powiecie zapytają, kto z naszej strony przyjął pierwszy egzemplarz bez uwag."
+        ],
+        effects: [
+          { k: "Reakcja obozu premiera", v: "Rozłam delegacki w Unii Narodowej · Bosak musi negocjować z KO i własnym klubem", c: "good" },
+          { k: "Koszt własny", v: st.lib === "in" ? "Liberałowie: −1 · Samorządowcy: +1 (obawa przed odwetem gmin)" : "Spójność z dawnymi liberałami, koszt w powiatach", c: "alert" },
+          { k: "Ślad na grudzień (T24)", v: "flaga: rewizjaProtokolow · otwiera rozmowę o krótkim mandacie (100 dni)", c: "good" }
+        ],
+        tensionDelta: { l: st.lib === "in" ? -1 : 0, p: 0, k: 0, s: 1 },
+        postSplit: false
+      })
+    });
+  } else {
+    const ok = st.akta && st.cech;
+    const why = !st.akta && !st.cech
+      ? "Zablokowana: wymaga obrony cechu w Siedlcach (T04) oraz wydania imiennych odmów (T12)."
+      : (!st.cech
+          ? "Zablokowana: brak precedensu z Siedlec (T04) — przedsiębiorcy nie mają podstawy do odwołania."
+          : "Zablokowana: bez imiennych odmów z czerwca (T12) nie można wskazać urzędnika odpowiedzialnego za wykluczenie.");
+    opts.push({
+      id: "cech_akta",
+      kind: "cond",
+      badge: ok ? "Odblokowana · T04 + T12" : "Zablokowana",
+      badgeCls: ok ? "open" : "lock",
+      title: "Powołujemy wspólny rejestr skarg z udziałem Siedlec i imiennych odmów",
+      meta: ok
+        ? "Uruchomiona przez: <b>obronę cechu (T04)</b> i <b>ujawnienie odmów (T12)</b>. Odbieramy premierowi pretekst i zapobiegamy zamknięciu sprawy pod stołem."
+        : why,
+      disabled: !ok,
+      run: () => ({
+        heading: "Wniosek zyskał moc dowodową poza klubami",
+        prose: [
+          "Tym razem nie musieliśmy prosić o zgodę ani Bosaka, ani Mentzena. Połączenie czerwcowych odmów z lutowym orzeczeniem z Siedlec sprawiło, że kancelaria musiała wpisać odwołania do rejestru jawnego jeszcze przed końcem posiedzenia. Obaj liderzy <span class='partia konf'>Konfederacji</span> opuścili salę osobnymi wyjściami. W grudniu nikt nie będzie mógł już ukryć listy pominiętych zakładów."
+        ],
+        effects: [
+          { k: "Reakcja obozu premiera", v: "Jawny konflikt w Konfederacji bez zmuszania nas do brania strony", c: "good" },
+          { k: "Frakcje KO", v: "Liberałowie: −1 · Progresywiści: −1", c: "good" },
+          { k: "Ślad na grudzień (T24)", v: "flaga: rejestrSkarg · silny argument w sprawie wypłat i gospodarki", c: "good" }
+        ],
+        tensionDelta: { l: st.lib === "in" ? -1 : 0, p: -1, k: 0, s: 0 },
+        postSplit: false
+      })
+    });
+  }
+
+  // Opcja 4: WARUNKOWA (wymaga doradcy liberałów w KO + jawnie T09)
+  const libDealOk = st.lib === "in" && st.jawnie;
+  const libDealWhy = st.lib !== "in"
+    ? "Zablokowana: doradca liberałów (Janusz Lewandowski) opuścił klub w lipcu (T16)."
+    : "Zablokowana: w kwietniu utajniliśmy rokowania (T09) — klub nie uwierzy w poręczenie jawności.";
+  opts.push({
+    id: "poreczenie",
+    kind: "cond",
+    badge: libDealOk ? "Odblokowana · Doradca" : "Zablokowana",
+    badgeCls: libDealOk ? "open" : "lock",
+    title: "Wystawiamy poręczenie liberałów: jawne obrady po głosowaniu w klubie",
+    meta: libDealOk
+      ? "Uruchomiona przez: <b>obecność doradcy liberałów</b> i <b>publikację umów (T09)</b>. Gasimy napięcie w KO, lecz zużywamy poręczenie frakcji na resztę jesieni."
+      : libDealWhy,
+    disabled: !libDealOk,
+    run: () => ({
+      heading: "Klub zawiesił spór własnym poręczeniem",
+      prose: [
+        "Przerwa trwała dwadzieścia minut. Janusz Lewandowski zebrał podpisy pod krótkim oświadczeniem: żadne poręczenie w sprawie debaty nie przejdzie odtąd bez ogłoszenia nazwisk i daty. Nawet przeciwnicy jawności w naszym klubie uznali, że spór za zamkniętymi drzwiami kosztowałby więcej niż odważny zapis. Komisja przełożyła decyzję na poniedziałek, lecz pierwszy raz od lipca to my dyktujemy kalendarz."
+      ],
+      effects: [
+        { k: "Doradca i poręczenie", v: "Zużyte poręczenie liberałów (niedostępne do T24, chroni przed rozłamem dziś)", c: "alert" },
+        { k: "Frakcje KO", v: "Liberałowie: −2 napięcia · Samorządowcy: bez zmian", c: "good" },
+        { k: "Ślad na grudzień (T24)", v: "flaga: jawnePoreczenie · odblokowuje wariant porozumienia bez tajnego załącznika", c: "good" }
+      ],
+      tensionDelta: { l: -2, p: 0, k: 0, s: 0 },
+      postSplit: false
+    })
+  });
+
+  return opts;
+}
+
+function renderTensions(st, delta) {
+  const base = {
+    l: st.lib === "in" ? (st.jawnie ? 2 : 4) : null,
+    p: 2,
+    k: 1,
+    s: 2
+  };
+  const names = {
+    l: "Liberałowie",
+    p: "Progresywiści",
+    k: "Konserwatyści",
+    s: "Samorządowcy"
+  };
+  const host = document.getElementById("tensions");
+  host.innerHTML = Object.entries(names).map(([k, name]) => {
+    const val = base[k];
+    if (val === null) {
+      return `<div class="tension-row"><div><span>${name}</span><span style="color:var(--bad)">poza KO</span></div><div class="meter">${"<i></i>".repeat(6).replaceAll("<i>", '<i class="gone">')}</div></div>`;
+    }
+    const now = Math.max(0, Math.min(6, val + ((delta && delta[k]) || 0)));
+    const cls = now >= 5 ? "on crit" : now >= 3 ? "on high" : "on";
+    let bars = "";
+    for (let i = 1; i <= 6; i++) bars += `<i class="${i <= now ? cls : ""}"></i>`;
+    const diff = delta && delta[k] ? (delta[k] > 0 ? ` (+${delta[k]})` : ` (${delta[k]})`) : "";
+    return `<div class="tension-row"><div><span>${name}</span><span>${now}/6${diff}</span></div><div class="meter">${bars}</div></div>`;
+  }).join("");
+}
+
+function renderSeats(st, postSplit) {
+  const s = calcSeats(st, postSplit);
+  const old = calcSeats(st, false);
+  const order = ["KO", "PL", "WD", "PSL", "NL", "R", "N", "PiS", "KF", "KKP", "UN", "NN"];
+  const bar = document.getElementById("seat-bar");
+  const rows = document.getElementById("seat-rows");
+  bar.innerHTML = "";
+  rows.innerHTML = "";
+  for (const k of order) {
+    if (!s[k]) continue;
+    const sp = document.createElement("span");
+    sp.style.width = (s[k] / 460 * 100).toFixed(2) + "%";
+    sp.style.background = COLOR[k];
+    sp.title = `${LABEL[k]}: ${s[k]}`;
+    bar.appendChild(sp);
+
+    const tr = document.createElement("tr");
+    if (postSplit && s[k] !== old[k]) tr.className = "changed";
+    tr.innerHTML = `<td><span class="partia ${CSS_CLS[k]}">${LABEL[k]}</span></td><td>${s[k]}</td>`;
+    rows.appendChild(tr);
+  }
+  const note = document.getElementById("status-note");
+  if (postSplit) {
+    note.innerHTML = `<strong>Zmiana składu Sejmu:</strong> <span class="partia konf">Konfederacja</span> przestała istnieć. <span class="partia nar">Unia Narodowa</span> liczy 78 mandatów, <span class="partia nn">Nowa Nadzieja</span> 30. Suma nadal wynosi 460.`;
+  } else if (st.right === "unia") {
+    note.innerHTML = `<strong>Stan przed decyzją:</strong> premier Bosak przewodzi <span class="partia nar">Unii Narodowej</span> (78), ale jego własne zaplecze delegackie jest podzielone. <span class="partia nn">Nowa Nadzieja</span> (30) głosuje osobno.`;
+  } else {
+    note.innerHTML = `<strong>Stan przed decyzją:</strong> <span class="partia konf">Konfederacja</span> (56) i <span class="partia korona">Konfederacja Korony Polskiej</span> (52) działają oddzielnie. Błąd w komisji może wywołać jesienny rozłam.`;
+  }
+}
+
+let currentChoice = null;
+
+function render(preserveChoice = false) {
+  const st = getState();
+  if (!preserveChoice) currentChoice = null;
+
+  document.getElementById("kicker").textContent =
+    st.right === "unia" ? "Komisja po wakacjach · Wariant: Unia Narodowa" : "Komisja po wakacjach · Wariant: Konfederacja";
+  document.getElementById("subtitle").textContent =
+    st.right === "unia"
+      ? "Grzegorz Braun żąda odwołania decyzji własnego premiera."
+      : "Przedsiębiorcy i Sławomir Mentzen podważają regulamin klubu premiera.";
+
+  const advImg = document.getElementById("adv-img");
+  const advCap = document.getElementById("adv-caption");
+  if (st.lib === "in") {
+    advImg.classList.remove("absent");
+    advCap.innerHTML = `Przewodniczący: Donald Tusk · Doradca liberałów: Janusz Lewandowski (aktywny).`;
+  } else {
+    advImg.classList.add("absent");
+    advCap.innerHTML = `Przewodniczący: Donald Tusk · <span style="color:var(--bad)">Brak doradcy liberałów</span> (frakcja odeszła w T16).`;
+  }
+
+  const proseEl = document.getElementById("prose");
+  proseEl.classList.toggle("oznacz", st.mark);
+  proseEl.innerHTML = buildProse(st).map(p => {
+    if (p.cond) return `<p class="zmienna" data-warunek="Warunek: ${p.cond}">${p.html}</p>`;
+    return `<p class="${p.cls || ""}">${p.html}</p>`;
+  }).join("");
+
+  const opts = buildOptions(st);
+  const unlockedCond = opts.filter(o => o.kind === "cond" && !o.disabled).length;
+  const lockedCond = opts.filter(o => o.kind === "cond" && o.disabled).length;
+  document.getElementById("opt-summary").textContent =
+    `Otwarte: ${opts.length - lockedCond} (w tym ${unlockedCond} warunkowe) · Zablokowane: ${lockedCond}`;
+
+  const list = document.getElementById("options");
+  list.innerHTML = "";
+  let chosenResult = null;
+  for (const o of opts) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "opt" + (o.kind === "cond" && !o.disabled ? " unlocked" : "");
+    btn.disabled = o.disabled;
+    btn.innerHTML = `
+      <div class="opt-top">
+        <span class="opt-title">${o.title}</span>
+        <span class="opt-badge ${o.badgeCls}">${o.badge}</span>
+      </div>
+      <span class="opt-meta">${o.meta}</span>
+    `;
+    if (!o.disabled) {
+      btn.addEventListener("click", () => {
+        currentChoice = o.id;
+        render(true);
+        document.getElementById("outcome").scrollIntoView({ behavior: "smooth", block: "nearest" });
+      });
+    }
+    if (preserveChoice && currentChoice === o.id && !o.disabled) chosenResult = o.run();
+    list.appendChild(btn);
+  }
+
+  const out = document.getElementById("outcome");
+  if (chosenResult) {
+    out.hidden = false;
+    out.className = "outcome";
+    out.innerHTML = `
+      <div class="outcome-head">Skutek decyzji · ${chosenResult.heading}</div>
+      ${chosenResult.prose.map(t => `<p>${t}</p>`).join("")}
+      <div class="effects-grid">
+        ${chosenResult.effects.map(e => `<div class="eff-box ${e.c}"><small>${e.k}</small><strong>${e.v}</strong></div>`).join("")}
+      </div>
+      <div class="outcome-actions">
+        <span style="font-size:.76em;color:var(--muted)">Stan prawego i lewego panelu zaktualizowano na żywo.</span>
+        <button type="button" class="link-btn" id="reset-btn">Zmień decyzję</button>
+      </div>
+    `;
+    document.getElementById("reset-btn").addEventListener("click", () => render(false));
+    renderTensions(st, chosenResult.tensionDelta);
+    renderSeats(st, chosenResult.postSplit);
+  } else {
+    out.hidden = true;
+    out.innerHTML = "";
+    renderTensions(st, null);
+    renderSeats(st, false);
+  }
+}
+
+document.querySelectorAll(".sim select, .sim input").forEach(el => {
+  el.addEventListener("change", () => render(false));
+});
+render(false);
+</script>
+</body>
+</html>

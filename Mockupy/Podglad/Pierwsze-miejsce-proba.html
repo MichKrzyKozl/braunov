@@ -1,0 +1,832 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pierwsze miejsce · próba stylu VI · Braunov</title>
+<style>
+@font-face {
+  font-family: Minion;
+  src: local("Minion Pro"), local("MinionPro-Regular");
+}
+@font-face {
+  font-family: Minion;
+  font-weight: 600 700;
+  src: local("Minion Pro Bold"), local("MinionPro-Bold"), local("Minion Pro Semibold");
+}
+* { box-sizing: border-box }
+body {
+  --panel: rgba(15, 29, 59, .955);
+  --panel-soft: rgba(10, 20, 42, .84);
+  --line: #a49578;
+  --line-dim: rgba(164, 149, 120, .38);
+  --accent: #ffce89;
+  --muted: #c3c6d1;
+  --ink: #fffaf0;
+  --ok: #9bdeae;
+  --warn: #ffb796;
+  --bad: #ff827b;
+  margin: 0 auto;
+  padding: 1.8vh 2vw 3vh;
+  max-width: 1320px;
+  color: var(--ink);
+  background: #141928;
+  font: 19px/1.34 Minion, "Minion Pro", Georgia, serif;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: center/cover url("fotografie/sejm-chamber.jpg");
+  filter: grayscale(1) brightness(.58);
+}
+header, footer {
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto;
+  text-align: center;
+  background: var(--panel);
+  border: 1px solid var(--line-dim);
+  padding: .42em 1.15em;
+  font-size: .85em;
+}
+header { border-bottom: none }
+header b { color: var(--accent); margin-right: .85em; letter-spacing: .04em }
+header .tag {
+  display: inline-block;
+  margin-left: .85em;
+  padding: .08em .5em;
+  border: 1px solid var(--line);
+  color: var(--accent);
+  font-size: .78em;
+  font-variant: small-caps;
+  letter-spacing: .06em;
+}
+footer { font-size: .68em; color: var(--muted); border-top: none; line-height: 1.45 }
+
+.layout {
+  display: grid;
+  grid-template-columns: 22% 54% 24%;
+  align-items: start;
+}
+aside, main {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  padding: .95em;
+  box-shadow: 0 6px 20px #0006;
+}
+main { min-width: 0; padding: 0 }
+article { padding: 1.15em 1.45em 1.3em }
+aside { text-align: center; font-size: .83em }
+
+h1, h2 {
+  text-align: center;
+  line-height: 1.12;
+  font-variant: small-caps;
+  letter-spacing: .038em;
+}
+h1 { margin: 0 0 .18em; font-size: 1.58em }
+.kicker {
+  text-align: center;
+  color: var(--accent);
+  font-size: .73em;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  margin-bottom: .35em;
+}
+.subtitle {
+  text-align: center;
+  color: var(--muted);
+  font-size: .84em;
+  margin: 0 0 .85em;
+}
+h2 { font-size: 1.08em; margin: .85em 0 .48em }
+aside h2 { border-block: 1px solid var(--line); padding: .26em 0 }
+aside h2:first-child { margin-top: 0 }
+
+/* Barwy z barwy.py */
+.partia { font-weight: 600; letter-spacing: normal }
+.ko { color: #ff9348 }
+.obyw { color: #ffa673 }
+.sam { color: #66e3c7 }
+.pis { background-color: #1A2973; color: #fff; padding: 0 .2em }
+.psl { color: #66d574 }
+.pl { color: #ffe354 }
+.nl { color: #ff656f }
+.razem { color: #ed83cf }
+.pap { color: #ff83b0 }
+.chd { color: #9bdeae }
+.korona { color: #efb641 }
+.konf { color: #939fff }
+
+/* Proza */
+article p { margin: .6em 0; text-indent: 1.25em; line-height: 1.35 }
+article p.lead { text-indent: 0 }
+.oznacz .zmienna {
+  background: rgba(255, 206, 137, .11);
+  box-shadow: -3px 0 var(--accent);
+  padding: .24em .55em;
+  margin-inline: -.3em;
+  text-indent: 0;
+}
+.oznacz .zmienna::before {
+  content: attr(data-warunek);
+  display: block;
+  font-size: .65em;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: .15em;
+}
+
+/* Opcje */
+.options-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  border-top: 1px solid var(--line);
+  margin-top: 1.05em;
+  padding-top: .65em;
+  margin-bottom: .5em;
+  gap: .5em;
+}
+.options-head strong {
+  font-variant: small-caps;
+  letter-spacing: .06em;
+  color: var(--accent);
+  font-size: .92em;
+}
+.options-head span { font-size: .72em; color: var(--muted) }
+
+.opt-list { display: flex; flex-direction: column; gap: .55em }
+button.opt {
+  font: inherit;
+  color: var(--ink);
+  width: 100%;
+  text-align: left;
+  background: rgba(255, 255, 255, .04);
+  border: 1px solid var(--line);
+  padding: .58em .78em;
+  cursor: pointer;
+  transition: background .15s, border-color .15s;
+}
+button.opt:hover:not(:disabled), button.opt:focus-visible:not(:disabled) {
+  background: rgba(255, 250, 240, .96);
+  color: #0f1d3b;
+  border-color: var(--accent);
+  outline: 2px solid var(--accent);
+}
+button.opt:hover:not(:disabled) .opt-meta,
+button.opt:focus-visible:not(:disabled) .opt-meta { color: #36415c }
+button.opt:hover:not(:disabled) .opt-badge,
+button.opt:focus-visible:not(:disabled) .opt-badge {
+  border-color: #0f1d3b;
+  color: #0f1d3b;
+  background: rgba(15, 29, 59, .08);
+}
+button.opt.unlocked {
+  border-left: 4px solid var(--accent);
+  background: rgba(255, 206, 137, .07);
+}
+button.opt:disabled {
+  cursor: not-allowed;
+  opacity: .56;
+  border-style: dashed;
+  border-color: var(--line-dim);
+  background: rgba(0, 0, 0, .2);
+}
+.opt-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: .5em;
+  margin-bottom: .18em;
+}
+.opt-title { font-weight: 600; line-height: 1.2 }
+.opt-badge {
+  flex-shrink: 0;
+  font-size: .64em;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  padding: .1em .45em;
+  border: 1px solid var(--line-dim);
+  color: var(--muted);
+}
+.opt-badge.open { border-color: var(--accent); color: var(--accent) }
+.opt-badge.lock { border-color: var(--bad); color: var(--bad) }
+.opt-badge.risk { border-color: var(--warn); color: var(--warn) }
+.opt-meta {
+  display: block;
+  font-size: .78em;
+  color: var(--muted);
+  line-height: 1.3;
+}
+.opt-meta b { font-weight: 600; color: inherit }
+
+/* Skutek */
+.outcome {
+  margin-top: .95em;
+  padding: .78em .95em;
+  border: 1px solid var(--accent);
+  background: var(--panel-soft);
+}
+.outcome-head {
+  font-size: .72em;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: .3em;
+}
+.outcome p { text-indent: 0; margin: .45em 0; font-size: .95em }
+.effects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: .45em;
+  margin-top: .7em;
+  padding-top: .6em;
+  border-top: 1px solid var(--line-dim);
+  font-size: .76em;
+}
+.eff-box {
+  border: 1px solid var(--line-dim);
+  padding: .35em .5em;
+  background: rgba(255, 255, 255, .03);
+}
+.eff-box small {
+  display: block;
+  color: var(--muted);
+  font-size: .85em;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+.eff-box strong { color: var(--ink) }
+.eff-box.alert strong { color: var(--warn) }
+.eff-box.good strong { color: var(--ok) }
+.eff-box.danger strong { color: var(--bad) }
+.outcome-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: .75em;
+  gap: .5em;
+}
+.link-btn {
+  font: inherit;
+  font-size: .84em;
+  color: var(--accent);
+  background: none;
+  border: 1px solid var(--line-dim);
+  padding: .28em .7em;
+  cursor: pointer;
+}
+.link-btn:hover, .link-btn:focus-visible {
+  background: var(--accent);
+  color: #0f1d3b;
+  outline: none;
+}
+
+/* Panele boczne */
+.portrait-row { display: flex; justify-content: center; gap: .65em; margin: .55em 0 }
+.portrait-row img {
+  width: 44%;
+  max-width: 92px;
+  aspect-ratio: 4/5;
+  object-fit: cover;
+  object-position: top;
+  border: 2px solid #090c14;
+  filter: grayscale(1);
+}
+.portrait-row img.absent { opacity: .22; border-style: dashed; border-color: var(--bad) }
+.caption-sm { font-size: .74em; color: var(--muted); margin: .2em 0 .6em; line-height: 1.25 }
+
+.tension-list { text-align: left; font-size: .88em; margin: .4em 0 .6em }
+.tension-row { margin: .38em 0 }
+.tension-row div { display: flex; justify-content: space-between; margin-bottom: .15em }
+.meter { height: 5px; background: rgba(255, 255, 255, .1); display: flex; gap: 2px }
+.meter i { flex: 1; background: rgba(255, 255, 255, .08); display: block }
+.meter i.on { background: var(--accent) }
+.meter i.on.high { background: var(--warn) }
+.meter i.on.crit { background: var(--bad) }
+.meter i.gone { background: rgba(255, 130, 123, .22) }
+
+.sim {
+  text-align: left;
+  border-top: 1px solid var(--line);
+  margin-top: .75em;
+  padding-top: .6em;
+  font-size: .88em;
+}
+.sim summary {
+  cursor: pointer;
+  color: var(--accent);
+  text-align: center;
+  font-variant: small-caps;
+  letter-spacing: .05em;
+  list-style: none;
+}
+.sim label { display: block; margin: .55em 0 .18em; color: var(--muted); font-size: .88em }
+.sim .chk {
+  display: flex;
+  align-items: flex-start;
+  gap: .42em;
+  margin: .42em 0;
+  color: var(--ink);
+  font-size: .87em;
+  line-height: 1.22;
+  cursor: pointer;
+}
+.sim input[type="checkbox"] { accent-color: var(--accent); margin-top: .22em; flex-shrink: 0 }
+
+.bar { display: flex; gap: 1px; height: .85em; margin: .65em 0 .55em }
+.bar span { display: block; height: 100% }
+table.seats { width: 100%; text-align: left; border-collapse: collapse; font-size: .93em }
+table.seats td { padding: .15em 0; vertical-align: bottom }
+table.seats td:last-child { text-align: right; font-variant-numeric: tabular-nums }
+table.seats tfoot td { border-top: 1px solid var(--line); padding-top: .4em; color: var(--accent) }
+table.seats tr.changed td { background: rgba(255, 206, 137, .12) }
+.note-box {
+  text-align: left;
+  font-size: .78em;
+  color: var(--muted);
+  border-top: 1px solid var(--line-dim);
+  margin-top: .7em;
+  padding-top: .5em;
+  line-height: 1.3;
+}
+.note-box strong { color: var(--ink) }
+
+@media (max-width: 1020px) {
+  body { font-size: 17px; padding: 1em 2.5vw }
+  .layout { display: flex; flex-wrap: wrap }
+  main { width: 100%; order: -1 }
+  aside { flex: 1; min-width: min(100%, 260px) }
+  header b, header .tag { display: block; margin: .15em 0 }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <b>Braunov</b> · 18 października 2028 · Tura 21 · Próba bez dramatyzmu i bez meta
+  <span class="tag">Test 3 · Redakcja VI</span>
+</header>
+
+<div class="layout">
+  <aside class="club">
+    <h2>Klub i kierownictwo</h2>
+    <div class="portrait-row">
+      <img id="lead-img" src="fotografie/tusk.jpg" alt="Donald Tusk">
+      <img id="adv-img" src="../../Gra/Scenariusz/fotografie/trzaskowski.jpg" alt="Rafał Trzaskowski">
+    </div>
+    <p class="caption-sm" id="adv-caption"></p>
+
+    <h2>Nastroje frakcji KO</h2>
+    <div class="tension-list" id="tensions"></div>
+
+    <details class="sim" open>
+      <summary>Symulator wcześniejszych wyborów</summary>
+      <label>Siła regionów (wymagane min. 2 z 3)</label>
+      <label class="chk"><input type="checkbox" id="sim-miasta" checked> T01 · Miasta dostały własne pełnomocnictwa</label>
+      <label class="chk"><input type="checkbox" id="sim-kolo" checked> T04 · Koło lokalne rozstrzygało spór o burmistrza</label>
+      <label class="chk"><input type="checkbox" id="sim-siec"> T14 · Utrzymana sieć pełnomocników</label>
+
+      <label>Sytuacja w klubie przed T21</label>
+      <label class="chk"><input type="checkbox" id="sim-alarms" checked> Ultimatum samorządowców</label>
+      <label class="chk"><input type="checkbox" id="sim-lib"> T16 · Liberałowie odeszli do Polski 2050 (−15)</label>
+      <label class="chk"><input type="checkbox" id="sim-chd"> T18 · Konserwatyści odeszli do ChD (−20)</label>
+      <label class="chk"><input type="checkbox" id="sim-post"> T20 · Progresywiści odeszli do Partii Postępu (−15)</label>
+
+      <label class="chk" style="margin-top:.65em;border-top:1px solid var(--line-dim);padding-top:.5em">
+        <input type="checkbox" id="sim-mark" checked> Wyróżnij akapity warunkowe
+      </label>
+    </details>
+  </aside>
+
+  <main>
+    <article>
+      <div class="kicker" id="kicker"></div>
+      <h1>Pierwsze miejsce</h1>
+      <p class="subtitle">Spór o skreślenie zwyciężczyni otwartych prawyborów w okręgu.</p>
+
+      <div id="prose"></div>
+
+      <div class="options-head">
+        <strong>Decyzja klubu KO</strong>
+        <span id="opt-summary"></span>
+      </div>
+      <div class="opt-list" id="options"></div>
+
+      <div id="outcome" hidden></div>
+    </article>
+  </main>
+
+  <aside class="seats-panel">
+    <h2>Sejm · 460 mandatów</h2>
+    <div class="bar" id="seat-bar" aria-label="Rozkład mandatów"></div>
+    <table class="seats">
+      <tbody id="seat-rows"></tbody>
+      <tfoot>
+        <tr><td>Razem (większość: 231)</td><td id="seat-total">460</td></tr>
+      </tfoot>
+    </table>
+    <div class="note-box" id="status-note"></div>
+  </aside>
+</div>
+
+<footer>
+  Test 3 zgodny z uwagami z 22 XII 2026: konkretny język, zero rekwizytów i zero meta-komentarzy w prozie.<br>
+  Wariant zjazdu i zmiany przewodniczącego pochodzi z propozycji w <code style="color:var(--accent)">23-Plan-VI.html</code>.
+</footer>
+
+<script>
+"use strict";
+
+const COLOR = {
+  KO: "#ff9348", RO: "#ffa673", SR: "#66e3c7", ChD: "#9bdeae",
+  PL: "#ffe354", PSL: "#66d574", PaP: "#ff83b0", NL: "#ff656f",
+  R: "#ed83cf", PiS: "#1A2973", KF: "#939fff", KKP: "#efb641"
+};
+const CSS_CLS = {
+  KO: "ko", RO: "obyw", SR: "sam", ChD: "chd",
+  PL: "pl", PSL: "psl", PaP: "pap", NL: "nl",
+  R: "razem", PiS: "pis", KF: "konf", KKP: "korona"
+};
+const LABEL = {
+  KO: "KO", RO: "Ruch Obywatelski", SR: "Samorządna Rzeczpospolita",
+  ChD: "Chrześcijańska Demokracja", PL: "Polska 2050", PSL: "PSL",
+  PaP: "Partia Postępu", NL: "Nowa Lewica", R: "Razem",
+  PiS: "PiS", KF: "Konfederacja", KKP: "Konfederacja Korony Polskiej"
+};
+
+function calcSeats(st, effect = null) {
+  const s = { PiS: 134, KF: 56, KKP: 52, PSL: 20, R: 14 };
+  let ko = 145;
+  if (st.lib) { ko -= 15; s.PL = 29; } else { s.PL = 14; }
+  if (st.chd) { ko -= 20; s.ChD = 20; }
+  if (st.post) { ko -= 15; s.PaP = 40; } else { s.NL = 25; }
+
+  if (effect === "splitSR") {
+    ko -= 16;
+    s.SR = 16;
+    s.KO = ko;
+  } else if (effect === "reformRO") {
+    s.RO = ko;
+  } else {
+    s.KO = ko;
+  }
+
+  const total = Object.values(s).reduce((a, b) => a + b, 0);
+  if (total !== 460) throw new Error("Suma mandatów != 460: " + total);
+  return s;
+}
+
+function strongRegions(st) {
+  return (st.miasta ? 1 : 0) + (st.kolo ? 1 : 0) + (st.siec ? 1 : 0) >= 2;
+}
+
+function getState() {
+  return {
+    miasta: document.getElementById("sim-miasta").checked,
+    kolo: document.getElementById("sim-kolo").checked,
+    siec: document.getElementById("sim-siec").checked,
+    alarmS: document.getElementById("sim-alarms").checked,
+    lib: document.getElementById("sim-lib").checked,
+    chd: document.getElementById("sim-chd").checked,
+    post: document.getElementById("sim-post").checked,
+    mark: document.getElementById("sim-mark").checked
+  };
+}
+
+function buildProse(st) {
+  const strong = strongRegions(st);
+  const ps = [];
+
+  ps.push({
+    cls: "lead",
+    html: `W pierwszych otwartych prawyborach do zarządu okręgu wygrała burmistrzyni, która w grudniu zgłosiła udział swojego miasta w Kongresie Narodu. Zdobyła większość także wśród członków <span class="partia ko">KO</span>. Zarząd wojewódzki skreślił ją z listy z powodu wcześniejszego pełnomocnictwa od konkurencyjnej organizacji.`
+  });
+
+  ps.push({
+    html: `Zwolennicy utrzymania skreślenia uważają, że udział w Kongresie wyklucza reprezentowanie partii i otwiera drogę do podważenia dyscypliny przed grudniowym głosowaniem w Sejmie. Samorządowcy odpowiadają, że unieważnienie wyniku otwartych prawyborów odbierze lokalnym komitetom powód do wystawiania wspólnych list z <span class="partia ko">KO</span>.`
+  });
+
+  if (st.miasta) {
+    ps.push({
+      cond: "Grudniowe pełnomocnictwa dla miast (T01)",
+      html: `W odwołaniu burmistrzyni powołała się na nasze grudniowe pełnomocnictwo, w którym pozwoliliśmy miastom samodzielnie odpowiadać na propozycje rządu. Jej zdaniem działała zgodnie z tamtym upoważnieniem.`
+    });
+  } else {
+    ps.push({
+      cond: "Decyzje zastrzeżone dla centrali (T01)",
+      html: `W grudniu zastrzegliśmy prawo odpowiedzi na propozycje rządu wyłącznie dla klubu w Warszawie. Burmistrzyni przedstawiła jednak uchwałę własnej rady miejskiej i uważa, że to wystarczyło do udziału w konsultacjach.`
+    });
+  }
+
+  if (strong) {
+    ps.push({
+      cond: "Silne regiony (min. 2 z 3 decyzji)",
+      html: `Struktury samorządowe mają w okręgach wystarczające poparcie, by zwołać nadzwyczajny zjazd. Część prezydentów miast zapowiedziała wniosek o przekazanie przewodnictwa w partii Rafałowi Trzaskowskiemu, jeżeli zarząd krajowy odrzuci wynik prawyborów.`
+    });
+  } else {
+    ps.push({
+      cond: "Słabsze regiony (poniżej 2 z 3 decyzji)",
+      html: `Lokalne komitety nie zebrały w kraju poparcia wystarczającego do zwołania nadzwyczajnego zjazdu. Spór pozostaje w granicach województwa i nie zagraża obecnemu kierownictwu <span class="partia ko">KO</span>.`
+    });
+  }
+
+  if (st.alarmS) {
+    ps.push({
+      cond: "Ultimatum samorządowców",
+      html: `Szesnastu posłów związanych z samorządami zapowiedziało wystąpienie z klubu i utworzenie <span class="partia sam">Samorządnej Rzeczypospolitej</span>, jeżeli zarząd utrzyma skreślenie i rozwiąże miejscowe koło.`
+    });
+  } else {
+    ps.push({
+      cond: "Brak ultimatum samorządowców",
+      html: `Posłowie związani z samorządami nie postawili ultimatum. Przy utrzymaniu skreślenia zapowiadają zgłoszenie zdania odrębnego, lecz pozostaną w klubie.`
+    });
+  }
+
+  return ps;
+}
+
+function buildOptions(st) {
+  const strong = strongRegions(st);
+  const opts = [];
+
+  // 1. Utrzymanie skreślenia i rozwiązanie koła
+  opts.push({
+    id: "rozwiaz",
+    kind: "base",
+    badge: st.alarmS ? "Ryzyko rozłamu KO" : "Zawsze dostępna",
+    badgeCls: st.alarmS ? "risk" : "",
+    title: "Utrzymujemy skreślenie i rozwiązujemy miejscowe koło",
+    meta: st.alarmS
+      ? "Szesnastu posłów odejdzie z KO i utworzy <span class='partia sam'>Samorządną Rzeczpospolitą</span>. Wzrasta też ryzyko utraty zaufania <span class='partia psl'>PSL</span>."
+      : "Centrala utrzymuje pełną kontrolę nad listami. Samorządowcy pozostaną w klubie z większym napięciem.",
+    disabled: false,
+    run: () => ({
+      heading: st.alarmS ? "Powstała Samorządna Rzeczpospolita" : "Koło rozwiązano bez rozłamu w Sejmie",
+      prose: [
+        st.alarmS
+          ? "Zarząd utrzymał skreślenie i rozwiązał miejscowe koło. Szesnastu posłów przeszło do nowego klubu <span class='partia sam'>Samorządnej Rzeczypospolitej</span> i ogłosiło, że w sprawach dotyczących gmin będzie głosować osobno. Rafał Trzaskowski wycofał się z kierowania rozmowami z regionami po stronie <span class='partia ko'>KO</span>."
+          : "Zarząd utrzymał skreślenie i powołał pełnomocnika dla okręgu. Posłowie związani z samorządami nie opuścili klubu, lecz lokalne komitety wycofały część wspólnych deklaracji przed grudniem."
+      ],
+      effects: [
+        { k: "Mandaty i kluby", v: st.alarmS ? "KO −16 · Samorządna RP (16)" : "Bez zmian w składzie Sejmu (460)", c: st.alarmS ? "danger" : "alert" },
+        { k: "Doradca i kierownictwo", v: st.alarmS ? "Utrata doradcy samorządowców · Donald Tusk zostaje przewodniczącym" : "Napięcie samorządowców: +1", c: st.alarmS ? "danger" : "alert" },
+        { k: "Wpływ na T24", v: st.alarmS ? "Samorządna RP wymaga gwarancji z góry · utrata poręczenia dla PSL" : "flaga: rozwiaz · trudniejsze rozmowy z gminami", c: "" }
+      ],
+      tensionDelta: { l: 0, p: 0, k: 0, s: st.alarmS ? 0 : 1 },
+      seatEffect: st.alarmS ? "splitSR" : null,
+      leader: "tusk",
+      lostAdv: st.alarmS
+    })
+  });
+
+  // 2. Ugoda bez zmiany statutu
+  opts.push({
+    id: "ugoda",
+    kind: "base",
+    badge: "Zawsze dostępna",
+    badgeCls: "",
+    title: "Przywracamy zwyciężczynię w drodze ugody, bez zmiany statutu",
+    meta: "Burmistrzyni obejmuje urząd, ale członkostwo i prawo podpisywania umów pozostają w rękach klubu. Mniejsze gminy zastrzegą sobie dystans.",
+    disabled: false,
+    run: () => ({
+      heading: "Spór zakończono miejscową ugodą",
+      prose: [
+        "Burmistrzyni wróciła na stanowisko, a zarząd krajowy zachował dotychczasowy statut partii. Samorządowcy zrezygnowali z wniosku o rozłam, jednak mniejsze gminy zapowiedziały, że przed wyborami nie podpiszą wspólnej listy bez osobnych gwarancji finansowych."
+      ],
+      effects: [
+        { k: "Mandaty i kluby", v: "KO zachowuje wszystkich posłów (460)", c: "good" },
+        { k: "Nastroje frakcji", v: "Samorządowcy: −1", c: "good" },
+        { k: "Wpływ na T24", v: "flaga: ugodaS · status quo przed grudniowym wnioskiem", c: "" }
+      ],
+      tensionDelta: { l: 0, p: 0, k: 0, s: -1 },
+      seatEffect: null,
+      leader: "tusk",
+      lostAdv: false
+    })
+  });
+
+  // 3. Reforma KO w Ruch Obywatelski
+  opts.push({
+    id: "reforma",
+    kind: "base",
+    badge: "Zmiana ustroju partii",
+    badgeCls: "risk",
+    title: "Uznajemy wynik i reformujemy KO w Ruch Obywatelski",
+    meta: "Komitety lokalne dostają prawo zatwierdzania umów. Donald Tusk pozostaje przewodniczącym, lecz grudniowa kandydatura będzie wymagać zgody komitetów.",
+    disabled: false,
+    run: () => ({
+      heading: "Powstał Ruch Obywatelski",
+      prose: [
+        "Zjazd przyjął nowy statut i przekształcił <span class='partia ko'>KO</span> w <span class='partia obyw'>Ruch Obywatelski</span>. Donald Tusk utrzymał stanowisko przewodniczącego, ale komitety miejskie uzyskały prawo ratyfikacji umów koalicyjnych. W grudniu wniosek o zmianę premiera nie przejdzie bez ich osobnej zgody."
+      ],
+      effects: [
+        { k: "Mandaty i kluby", v: "KO → Ruch Obywatelski (wszystkie mandaty zachowane)", c: "good" },
+        { k: "Nastroje frakcji", v: "Samorządowcy: −2 · Liberałowie: +1", c: "alert" },
+        { k: "Wpływ na T24", v: "flaga: reforma + ro · wymagana ratyfikacja komitetów w T21 lub T23", c: "" }
+      ],
+      tensionDelta: { l: 1, p: 0, k: 0, s: -2 },
+      seatEffect: "reformRO",
+      leader: "tusk",
+      lostAdv: false
+    })
+  });
+
+  // 4. WARUNKOWA (Plan VI): Zmiana przewodniczącego na Rafała Trzaskowskiego
+  const swapOk = strong && st.alarmS;
+  const swapWhy = !strong && !st.alarmS
+    ? "Zablokowana: wymaga silnych regionów (min. 2 z 3 decyzji: T01, T04, T14) oraz ultimatum samorządowców."
+    : (!strong
+        ? "Zablokowana: regiony nie mają dość poparcia, by zwołać nadzwyczajny zjazd (potrzebne min. 2 z 3: T01, T04, T14)."
+        : "Zablokowana: bez ultimatum samorządowców zjazd nie poprze zmiany przewodniczącego przed grudniem.");
+  opts.push({
+    id: "trzaskowski",
+    kind: "cond",
+    badge: swapOk ? "Odblokowana · Zjazd" : "Zablokowana",
+    badgeCls: swapOk ? "open" : "lock",
+    title: "Przywracamy zwyciężczynię i oddajemy kierownictwo Rafałowi Trzaskowskiemu",
+    meta: swapOk
+      ? "Uruchomiona przez: <b>silne regiony (2/3)</b> oraz <b>ultimatum samorządowców</b>. Gasi spór bez utraty mandatów i wzmacnia pozycję wobec <span class='partia psl'>PSL</span>."
+      : swapWhy,
+    disabled: !swapOk,
+    run: () => ({
+      heading: "Nowe kierownictwo KO przed grudniem",
+      prose: [
+        "Nadzwyczajny zjazd przywrócił zwyciężczynię prawyborów i wybrał Rafała Trzaskowskiego na przewodniczącego <span class='partia ko'>KO</span>. Klub nie stracił mandatów, a poparcie gmin ułatwi rozmowy z <span class='partia psl'>PSL</span> przed grudniowym głosowaniem. Część centralnych struktur przyjęła zmianę z rezerwą, ale podporządkowała się decyzji zjazdu."
+      ],
+      effects: [
+        { k: "Mandaty i kluby", v: "KO utrzymuje wszystkie mandaty (460)", c: "good" },
+        { k: "Kierownictwo i doradcy", v: "Lider KO: Rafał Trzaskowski · frakcja samorządowa wyznacza zastępcę w radzie", c: "good" },
+        { k: "Wpływ na T24", v: "flaga: liderTrzaskowski · ułatwia porozumienie z PSL", c: "good" }
+      ],
+      tensionDelta: { l: 0, p: 0, k: 0, s: -2 },
+      seatEffect: null,
+      leader: "trzaskowski",
+      lostAdv: false
+    })
+  });
+
+  return opts;
+}
+
+function renderTensions(st, delta, lostAdv) {
+  const base = {
+    l: st.lib ? null : 2,
+    p: st.post ? null : 2,
+    k: st.chd ? null : 2,
+    s: st.alarmS ? 4 : 2
+  };
+  const names = { l: "Liberałowie", p: "Progresywiści", k: "Konserwatyści", s: "Samorządowcy" };
+  document.getElementById("tensions").innerHTML = Object.entries(names).map(([k, name]) => {
+    const gone = base[k] === null || (lostAdv && k === "s");
+    if (gone) {
+      return `<div class="tension-row"><div><span>${name}</span><span style="color:var(--bad)">poza KO</span></div><div class="meter">${'<i class="gone"></i>'.repeat(6)}</div></div>`;
+    }
+    const now = Math.max(0, Math.min(6, base[k] + ((delta && delta[k]) || 0)));
+    const cls = now >= 5 ? "on crit" : now >= 3 ? "on high" : "on";
+    let bars = "";
+    for (let i = 1; i <= 6; i++) bars += `<i class="${i <= now ? cls : ""}"></i>`;
+    const diff = delta && delta[k] ? (delta[k] > 0 ? ` (+${delta[k]})` : ` (${delta[k]})`) : "";
+    return `<div class="tension-row"><div><span>${name}</span><span>${now}/6${diff}</span></div><div class="meter">${bars}</div></div>`;
+  }).join("");
+}
+
+function renderSeats(st, seatEffect) {
+  const s = calcSeats(st, seatEffect);
+  const old = calcSeats(st, null);
+  const order = ["KO", "RO", "SR", "ChD", "PL", "PSL", "PaP", "NL", "R", "PiS", "KF", "KKP"];
+  const bar = document.getElementById("seat-bar");
+  const rows = document.getElementById("seat-rows");
+  bar.innerHTML = "";
+  rows.innerHTML = "";
+  for (const k of order) {
+    if (!s[k]) continue;
+    const sp = document.createElement("span");
+    sp.style.width = (s[k] / 460 * 100).toFixed(2) + "%";
+    sp.style.background = COLOR[k];
+    sp.title = `${LABEL[k]}: ${s[k]}`;
+    bar.appendChild(sp);
+
+    const tr = document.createElement("tr");
+    if (seatEffect && s[k] !== old[k]) tr.className = "changed";
+    tr.innerHTML = `<td><span class="partia ${CSS_CLS[k]}">${LABEL[k]}</span></td><td>${s[k]}</td>`;
+    rows.appendChild(tr);
+  }
+  const own = s.RO || s.KO;
+  const note = document.getElementById("status-note");
+  if (seatEffect === "splitSR") {
+    note.innerHTML = `<strong>Skutek:</strong> 16 posłów utworzyło <span class="partia sam">Samorządną Rzeczpospolitą</span>. Klub <span class="partia ko">KO</span> liczy ${own} mandatów. Suma: 460.`;
+  } else if (seatEffect === "reformRO") {
+    note.innerHTML = `<strong>Skutek:</strong> <span class="partia ko">KO</span> przekształcono w <span class="partia obyw">Ruch Obywatelski</span> (${own}). Suma: 460.`;
+  } else {
+    note.innerHTML = `<strong>Stan wyjściowy:</strong> <span class="partia ko">KO</span> liczy ${own} mandatów. Siła regionów: ${(st.miasta?1:0)+(st.kolo?1:0)+(st.siec?1:0)}/3.`;
+  }
+}
+
+let currentChoice = null;
+
+function render(preserveChoice = false) {
+  const st = getState();
+  if (!preserveChoice) currentChoice = null;
+
+  const strong = strongRegions(st);
+  document.getElementById("kicker").textContent =
+    strong ? "Prawybory w okręgu · Silne regiony" : "Prawybory w okręgu · Słabsze regiony";
+
+  const proseEl = document.getElementById("prose");
+  proseEl.classList.toggle("oznacz", st.mark);
+  proseEl.innerHTML = buildProse(st).map(p =>
+    p.cond ? `<p class="zmienna" data-warunek="Warunek: ${p.cond}">${p.html}</p>` : `<p class="${p.cls || ""}">${p.html}</p>`
+  ).join("");
+
+  const opts = buildOptions(st);
+  const unlockedCond = opts.filter(o => o.kind === "cond" && !o.disabled).length;
+  const lockedCond = opts.filter(o => o.kind === "cond" && o.disabled).length;
+  document.getElementById("opt-summary").textContent =
+    `Otwarte: ${opts.length - lockedCond} (w tym ${unlockedCond} warunkowa) · Zablokowane: ${lockedCond}`;
+
+  const list = document.getElementById("options");
+  list.innerHTML = "";
+  let chosenResult = null;
+  for (const o of opts) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "opt" + (o.kind === "cond" && !o.disabled ? " unlocked" : "");
+    btn.disabled = o.disabled;
+    btn.innerHTML = `
+      <div class="opt-top">
+        <span class="opt-title">${o.title}</span>
+        <span class="opt-badge ${o.badgeCls}">${o.badge}</span>
+      </div>
+      <span class="opt-meta">${o.meta}</span>
+    `;
+    if (!o.disabled) {
+      btn.addEventListener("click", () => {
+        currentChoice = o.id;
+        render(true);
+        document.getElementById("outcome").scrollIntoView({ behavior: "smooth", block: "nearest" });
+      });
+    }
+    if (preserveChoice && currentChoice === o.id && !o.disabled) chosenResult = o.run();
+    list.appendChild(btn);
+  }
+
+  const out = document.getElementById("outcome");
+  const lostAdv = !!(chosenResult && chosenResult.lostAdv);
+  const newLeader = chosenResult && chosenResult.leader === "trzaskowski";
+  const leadImg = document.getElementById("lead-img");
+  const advImg = document.getElementById("adv-img");
+  if (newLeader) {
+    leadImg.src = "../../Gra/Scenariusz/fotografie/trzaskowski.jpg";
+    leadImg.alt = "Rafał Trzaskowski";
+    advImg.src = "fotografie/tusk.jpg";
+    advImg.alt = "Poprzedni lider";
+    advImg.classList.add("absent");
+    document.getElementById("adv-caption").innerHTML = `Przewodniczący: <strong>Rafał Trzaskowski</strong> · Zjazd wybrał nowe kierownictwo.`;
+  } else {
+    leadImg.src = "fotografie/tusk.jpg";
+    leadImg.alt = "Donald Tusk";
+    advImg.src = "../../Gra/Scenariusz/fotografie/trzaskowski.jpg";
+    advImg.alt = "Rafał Trzaskowski";
+    advImg.classList.toggle("absent", lostAdv);
+    document.getElementById("adv-caption").innerHTML = lostAdv
+      ? `Przewodniczący: Donald Tusk · <span style="color:var(--bad)">Rafał Trzaskowski poza sztabem</span>.`
+      : `Przewodniczący: Donald Tusk · Doradca samorządowców: Rafał Trzaskowski.`;
+  }
+
+  if (chosenResult) {
+    out.hidden = false;
+    out.className = "outcome";
+    out.innerHTML = `
+      <div class="outcome-head">Skutek decyzji · ${chosenResult.heading}</div>
+      ${chosenResult.prose.map(t => `<p>${t}</p>`).join("")}
+      <div class="effects-grid">
+        ${chosenResult.effects.map(e => `<div class="eff-box ${e.c}"><small>${e.k}</small><strong>${e.v}</strong></div>`).join("")}
+      </div>
+      <div class="outcome-actions">
+        <span style="font-size:.76em;color:var(--muted)">Stan klubów i kierownictwa zaktualizowano.</span>
+        <button type="button" class="link-btn" id="reset-btn">Zmień decyzję</button>
+      </div>
+    `;
+    document.getElementById("reset-btn").addEventListener("click", () => render(false));
+    renderTensions(st, chosenResult.tensionDelta, lostAdv);
+    renderSeats(st, chosenResult.seatEffect);
+  } else {
+    out.hidden = true;
+    out.innerHTML = "";
+    renderTensions(st, null, false);
+    renderSeats(st, null);
+  }
+}
+
+document.querySelectorAll(".sim select, .sim input").forEach(el => {
+  el.addEventListener("change", () => render(false));
+});
+render(false);
+</script>
+</body>
+</html>

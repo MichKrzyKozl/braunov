@@ -1,0 +1,846 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amnestia · próba stylu VI · Braunov</title>
+<style>
+@font-face {
+  font-family: Minion;
+  src: local("Minion Pro"), local("MinionPro-Regular");
+}
+@font-face {
+  font-family: Minion;
+  font-weight: 600 700;
+  src: local("Minion Pro Bold"), local("MinionPro-Bold"), local("Minion Pro Semibold");
+}
+* { box-sizing: border-box }
+body {
+  --panel: rgba(15, 29, 59, .955);
+  --panel-soft: rgba(10, 20, 42, .84);
+  --line: #a49578;
+  --line-dim: rgba(164, 149, 120, .38);
+  --accent: #ffce89;
+  --muted: #c3c6d1;
+  --ink: #fffaf0;
+  --ok: #9bdeae;
+  --warn: #ffb796;
+  --bad: #ff827b;
+  margin: 0 auto;
+  padding: 1.8vh 2vw 3vh;
+  max-width: 1320px;
+  color: var(--ink);
+  background: #141928;
+  font: 19px/1.34 Minion, "Minion Pro", Georgia, serif;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: center/cover url("fotografie/sejm-chamber.jpg");
+  filter: grayscale(1) brightness(.58);
+}
+header, footer {
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto;
+  text-align: center;
+  background: var(--panel);
+  border: 1px solid var(--line-dim);
+  padding: .42em 1.15em;
+  font-size: .85em;
+}
+header { border-bottom: none }
+header b { color: var(--accent); margin-right: .85em; letter-spacing: .04em }
+header .tag {
+  display: inline-block;
+  margin-left: .85em;
+  padding: .08em .5em;
+  border: 1px solid var(--line);
+  color: var(--accent);
+  font-size: .78em;
+  font-variant: small-caps;
+  letter-spacing: .06em;
+}
+footer { font-size: .68em; color: var(--muted); border-top: none; line-height: 1.45 }
+
+.layout {
+  display: grid;
+  grid-template-columns: 22% 54% 24%;
+  align-items: start;
+}
+aside, main {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  padding: .95em;
+  box-shadow: 0 6px 20px #0006;
+}
+main { min-width: 0; padding: 0 }
+article { padding: 1.15em 1.45em 1.3em }
+aside { text-align: center; font-size: .83em }
+
+h1, h2 {
+  text-align: center;
+  line-height: 1.12;
+  font-variant: small-caps;
+  letter-spacing: .038em;
+}
+h1 { margin: 0 0 .18em; font-size: 1.58em }
+.kicker {
+  text-align: center;
+  color: var(--accent);
+  font-size: .73em;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  margin-bottom: .35em;
+}
+.subtitle {
+  text-align: center;
+  color: var(--muted);
+  font-size: .84em;
+  margin: 0 0 .85em;
+}
+h2 { font-size: 1.08em; margin: .85em 0 .48em }
+aside h2 { border-block: 1px solid var(--line); padding: .26em 0 }
+aside h2:first-child { margin-top: 0 }
+
+/* Barwy z barwy.py */
+.partia { font-weight: 600; letter-spacing: normal }
+.ko { color: #ff9348 }
+.pis { background-color: #1A2973; color: #fff; padding: 0 .2em }
+.psl { color: #66d574 }
+.pl { color: #ffe354 }
+.nl { color: #ff656f }
+.razem { color: #ed83cf }
+.zl { color: #fa698e }
+.pap { color: #ff83b0 }
+.pp { color: #e99dfb }
+.rp { color: #5ad6bd }
+.chd { color: #9bdeae }
+.korona { color: #efb641 }
+.konf { color: #939fff }
+.sld { color: #ff5355 }
+
+/* Proza */
+article p { margin: .6em 0; text-indent: 1.25em; line-height: 1.35 }
+article p.lead { text-indent: 0 }
+.oznacz .zmienna {
+  background: rgba(255, 206, 137, .11);
+  box-shadow: -3px 0 var(--accent);
+  padding: .24em .55em;
+  margin-inline: -.3em;
+  text-indent: 0;
+}
+.oznacz .zmienna::before {
+  content: attr(data-warunek);
+  display: block;
+  font-size: .65em;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: .15em;
+}
+
+/* Opcje */
+.options-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  border-top: 1px solid var(--line);
+  margin-top: 1.05em;
+  padding-top: .65em;
+  margin-bottom: .5em;
+  gap: .5em;
+}
+.options-head strong {
+  font-variant: small-caps;
+  letter-spacing: .06em;
+  color: var(--accent);
+  font-size: .92em;
+}
+.options-head span { font-size: .72em; color: var(--muted) }
+
+.opt-list { display: flex; flex-direction: column; gap: .55em }
+button.opt {
+  font: inherit;
+  color: var(--ink);
+  width: 100%;
+  text-align: left;
+  background: rgba(255, 255, 255, .04);
+  border: 1px solid var(--line);
+  padding: .58em .78em;
+  cursor: pointer;
+  transition: background .15s, border-color .15s;
+}
+button.opt:hover:not(:disabled), button.opt:focus-visible:not(:disabled) {
+  background: rgba(255, 250, 240, .96);
+  color: #0f1d3b;
+  border-color: var(--accent);
+  outline: 2px solid var(--accent);
+}
+button.opt:hover:not(:disabled) .opt-meta,
+button.opt:focus-visible:not(:disabled) .opt-meta { color: #36415c }
+button.opt:hover:not(:disabled) .opt-badge,
+button.opt:focus-visible:not(:disabled) .opt-badge {
+  border-color: #0f1d3b;
+  color: #0f1d3b;
+  background: rgba(15, 29, 59, .08);
+}
+button.opt.unlocked {
+  border-left: 4px solid var(--accent);
+  background: rgba(255, 206, 137, .07);
+}
+button.opt:disabled {
+  cursor: not-allowed;
+  opacity: .56;
+  border-style: dashed;
+  border-color: var(--line-dim);
+  background: rgba(0, 0, 0, .2);
+}
+.opt-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: .5em;
+  margin-bottom: .18em;
+}
+.opt-title { font-weight: 600; line-height: 1.2 }
+.opt-badge {
+  flex-shrink: 0;
+  font-size: .64em;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  padding: .1em .45em;
+  border: 1px solid var(--line-dim);
+  color: var(--muted);
+}
+.opt-badge.open { border-color: var(--accent); color: var(--accent) }
+.opt-badge.lock { border-color: var(--bad); color: var(--bad) }
+.opt-badge.risk { border-color: var(--warn); color: var(--warn) }
+.opt-meta {
+  display: block;
+  font-size: .78em;
+  color: var(--muted);
+  line-height: 1.3;
+}
+.opt-meta b { font-weight: 600; color: inherit }
+
+/* Skutek */
+.outcome {
+  margin-top: .95em;
+  padding: .78em .95em;
+  border: 1px solid var(--accent);
+  background: var(--panel-soft);
+}
+.outcome-head {
+  font-size: .72em;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: .3em;
+}
+.outcome p { text-indent: 0; margin: .45em 0; font-size: .95em }
+.effects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: .45em;
+  margin-top: .7em;
+  padding-top: .6em;
+  border-top: 1px solid var(--line-dim);
+  font-size: .76em;
+}
+.eff-box {
+  border: 1px solid var(--line-dim);
+  padding: .35em .5em;
+  background: rgba(255, 255, 255, .03);
+}
+.eff-box small {
+  display: block;
+  color: var(--muted);
+  font-size: .85em;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+.eff-box strong { color: var(--ink) }
+.eff-box.alert strong { color: var(--warn) }
+.eff-box.good strong { color: var(--ok) }
+.eff-box.danger strong { color: var(--bad) }
+.outcome-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: .75em;
+  gap: .5em;
+}
+.link-btn {
+  font: inherit;
+  font-size: .84em;
+  color: var(--accent);
+  background: none;
+  border: 1px solid var(--line-dim);
+  padding: .28em .7em;
+  cursor: pointer;
+}
+.link-btn:hover, .link-btn:focus-visible {
+  background: var(--accent);
+  color: #0f1d3b;
+  outline: none;
+}
+
+/* Panele boczne */
+.portrait-row { display: flex; justify-content: center; gap: .65em; margin: .55em 0 }
+.portrait-row img {
+  width: 44%;
+  max-width: 92px;
+  aspect-ratio: 4/5;
+  object-fit: cover;
+  object-position: top;
+  border: 2px solid #090c14;
+  filter: grayscale(1);
+}
+.caption-sm { font-size: .74em; color: var(--muted); margin: .2em 0 .6em; line-height: 1.25 }
+
+.tension-list { text-align: left; font-size: .88em; margin: .4em 0 .6em }
+.tension-row { margin: .38em 0 }
+.tension-row div { display: flex; justify-content: space-between; margin-bottom: .15em }
+.meter { height: 5px; background: rgba(255, 255, 255, .1); display: flex; gap: 2px }
+.meter i { flex: 1; background: rgba(255, 255, 255, .08); display: block }
+.meter i.on { background: var(--accent) }
+.meter i.on.high { background: var(--warn) }
+.meter i.on.crit { background: var(--bad) }
+.meter i.gone { background: rgba(255, 130, 123, .22) }
+
+.sim {
+  text-align: left;
+  border-top: 1px solid var(--line);
+  margin-top: .75em;
+  padding-top: .6em;
+  font-size: .88em;
+}
+.sim summary {
+  cursor: pointer;
+  color: var(--accent);
+  text-align: center;
+  font-variant: small-caps;
+  letter-spacing: .05em;
+  list-style: none;
+}
+.sim label { display: block; margin: .55em 0 .18em; color: var(--muted); font-size: .88em }
+.sim select {
+  font: inherit;
+  font-size: .92em;
+  color: var(--ink);
+  width: 100%;
+  padding: .28em .35em;
+  background: #142442;
+  border: 1px solid var(--line);
+}
+.sim .chk {
+  display: flex;
+  align-items: flex-start;
+  gap: .42em;
+  margin: .42em 0;
+  color: var(--ink);
+  font-size: .87em;
+  line-height: 1.22;
+  cursor: pointer;
+}
+.sim input[type="checkbox"] { accent-color: var(--accent); margin-top: .22em; flex-shrink: 0 }
+
+.bar { display: flex; gap: 1px; height: .85em; margin: .65em 0 .55em }
+.bar span { display: block; height: 100% }
+table.seats { width: 100%; text-align: left; border-collapse: collapse; font-size: .93em }
+table.seats td { padding: .15em 0; vertical-align: bottom }
+table.seats td:last-child { text-align: right; font-variant-numeric: tabular-nums }
+table.seats tfoot td { border-top: 1px solid var(--line); padding-top: .4em; color: var(--accent) }
+table.seats tr.changed td { background: rgba(255, 206, 137, .12) }
+.note-box {
+  text-align: left;
+  font-size: .78em;
+  color: var(--muted);
+  border-top: 1px solid var(--line-dim);
+  margin-top: .7em;
+  padding-top: .5em;
+  line-height: 1.3;
+}
+.note-box strong { color: var(--ink) }
+
+@media (max-width: 1020px) {
+  body { font-size: 17px; padding: 1em 2.5vw }
+  .layout { display: flex; flex-wrap: wrap }
+  main { width: 100%; order: -1 }
+  aside { flex: 1; min-width: min(100%, 260px) }
+  header b, header .tag { display: block; margin: .15em 0 }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <b>Braunov</b> · 1 października 2028 · Tura 20 · Próba stylu rzeczowego
+  <span class="tag">Test 2 · Redakcja VI</span>
+</header>
+
+<div class="layout">
+  <aside class="club">
+    <h2>Klub i doradcy</h2>
+    <div class="portrait-row">
+      <img src="fotografie/tusk.jpg" alt="Donald Tusk">
+      <img src="../../Gra/Scenariusz/fotografie/nowacka-2024.jpg" alt="Barbara Nowacka">
+    </div>
+    <p class="caption-sm" id="adv-caption"></p>
+
+    <h2>Nastroje frakcji KO</h2>
+    <div class="tension-list" id="tensions"></div>
+
+    <details class="sim" open>
+      <summary>Symulator wcześniejszych wyborów</summary>
+      <label for="sim-left">Układ na lewicy (T14)</label>
+      <select id="sim-left">
+        <option value="zl">Zjednoczona Lewica (NL + Razem · 39)</option>
+        <option value="pp">Polska Pracująca (Razem + Morawiecki · 23)</option>
+        <option value="sep">Osobne kluby: NL (25) i Razem (14)</option>
+      </select>
+
+      <label class="chk"><input type="checkbox" id="sim-chd"> T18 · Konserwatyści odeszli (ChD · 20)</label>
+      <label class="chk"><input type="checkbox" id="sim-alarmp" checked> T20 · Progresywiści postawili ultimatum</label>
+      <label class="chk"><input type="checkbox" id="sim-protokol" checked> T17 · Oddaliśmy protokół podwykonawcom</label>
+      <label class="chk"><input type="checkbox" id="sim-jawnie"> T09 · Jawne rokowania z PiS</label>
+
+      <label class="chk" style="margin-top:.65em;border-top:1px solid var(--line-dim);padding-top:.5em">
+        <input type="checkbox" id="sim-mark" checked> Wyróżnij akapity warunkowe
+      </label>
+    </details>
+  </aside>
+
+  <main>
+    <article>
+      <div class="kicker" id="kicker"></div>
+      <h1>Amnestia</h1>
+      <p class="subtitle">Uchwała o umorzeniu odpowiedzialności za organizację Kongresu Narodu.</p>
+
+      <div id="prose"></div>
+
+      <div class="options-head">
+        <strong>Decyzja klubu KO</strong>
+        <span id="opt-summary"></span>
+      </div>
+      <div class="opt-list" id="options"></div>
+
+      <div id="outcome" hidden></div>
+    </article>
+  </main>
+
+  <aside class="seats-panel">
+    <h2>Sejm · 460 mandatów</h2>
+    <div class="bar" id="seat-bar" aria-label="Rozkład mandatów"></div>
+    <table class="seats">
+      <tbody id="seat-rows"></tbody>
+      <tfoot>
+        <tr><td>Razem (większość: 231)</td><td id="seat-total">460</td></tr>
+      </tfoot>
+    </table>
+    <div class="note-box" id="status-note"></div>
+  </aside>
+</div>
+
+<footer>
+  Test stylistyczny zgodny z uwagami z 22 XII 2026: bez rekwizytowego dramatyzmu i bez niedopowiedzeń.<br>
+  Wszystkie projekty uchwał i układy klubów są fikcją na potrzeby redakcji VI.
+</footer>
+
+<script>
+"use strict";
+
+const COLOR = {
+  KO: "#ff9348", PiS: "#1A2973", KF: "#939fff", KKP: "#efb641",
+  ZL: "#fa698e", NL: "#ff656f", R: "#ed83cf", PP: "#e99dfb",
+  PaP: "#ff83b0", ChD: "#9bdeae", PSL: "#66d574", PL: "#ffe354"
+};
+const CSS_CLS = {
+  KO: "ko", PiS: "pis", KF: "konf", KKP: "korona",
+  ZL: "zl", NL: "nl", R: "razem", PP: "pp",
+  PaP: "pap", ChD: "chd", PSL: "psl", PL: "pl"
+};
+const LABEL = {
+  KO: "KO", PiS: "PiS", KF: "Konfederacja", KKP: "Konfederacja Korony Polskiej",
+  ZL: "Zjednoczona Lewica", NL: "Nowa Lewica", R: "Razem", PP: "Polska Pracująca",
+  PaP: "Partia Postępu", ChD: "Chrześcijańska Demokracja", PSL: "PSL", PL: "Polska 2050"
+};
+
+// Rozłączne mandaty (zgodne z 21-Rok.js — suma 460)
+function calcSeats(st, effect = null) {
+  const s = { KF: 56, KKP: 52, PSL: 20, PL: 14 };
+  let ko = st.chd ? 125 : 145;
+  if (st.chd) s.ChD = 20;
+
+  if (st.left === "zl") {
+    s.PiS = 134;
+    s.ZL = 39;
+  } else if (st.left === "pp") {
+    s.PiS = 125; // 134 - 9 (grupa Morawieckiego w PP)
+    s.PP = 23;   // 9 + 14 (Razem)
+    s.NL = 25;   // Nowa Lewica nadal działa osobno!
+  } else {
+    s.PiS = 134;
+    s.NL = 25;
+    s.R = 14;
+  }
+
+  if (effect === "progToZL") {
+    ko -= 15;
+    s.ZL += 15;
+  } else if (effect === "progToPaP") {
+    ko -= 15;
+    delete s.NL;
+    s.PaP = 40; // 15 progresywistów + 25 NL
+  }
+
+  s.KO = ko;
+  const total = Object.values(s).reduce((a, b) => a + b, 0);
+  if (total !== 460) throw new Error("Suma mandatów != 460: " + total);
+  return s;
+}
+
+function getState() {
+  return {
+    left: document.getElementById("sim-left").value,
+    chd: document.getElementById("sim-chd").checked,
+    alarmP: document.getElementById("sim-alarmp").checked,
+    protokol: document.getElementById("sim-protokol").checked,
+    jawnie: document.getElementById("sim-jawnie").checked,
+    mark: document.getElementById("sim-mark").checked
+  };
+}
+
+function buildProse(st) {
+  const ps = [];
+
+  ps.push({
+    cls: "lead",
+    html: `Otrzymaliśmy od dawnego <span class="partia sld">SLD</span> projekt uchwały o zbiorowym umorzeniu postępowań wobec urzędników i działaczy, którzy wykonywali polecenia w sprawie Kongresu Narodu. Warunkiem umorzenia jest przekazanie pełnego archiwum decyzji. Uchwała kończy jednocześnie indywidualne wysłuchania poszkodowanych pracowników.`
+  });
+
+  ps.push({
+    html: `Interesy stron są rozbieżne. Zwolennicy amnestii uważają, że bez niej administracja zablokuje wydawanie zaświadczeń i przedłuży spór na kolejne miesiące, a odzyskanie dokumentów jest ważniejsze niż karanie pojedynczych wykonawców. Przeciwnicy odpowiadają, że umorzenie bez wysłuchań pozbawi poszkodowanych jedynej okazji do wskazania osób odpowiedzialnych za zwolnienia i wykluczenia z pracy.`
+  });
+
+  if (st.left === "zl") {
+    ps.push({
+      cond: "Zjednoczona Lewica (T14)",
+      html: `Wewnątrz <span class="partia zl">Zjednoczonej Lewicy</span> uchwała wywołała spór między dawnym <span class="partia sld">SLD</span> a <span class="partia razem">Razem</span>. Kierownictwo dawnego <span class="partia sld">SLD</span> chce zamknąć sprawę przed grudniowym głosowaniem, aby uniknąć postępowań wobec własnych działaczy terenowych. Czternastu posłów <span class="partia razem">Razem</span> zapowiada odejście z klubu, jeżeli do 11 listopada nie odbędzie się publiczne wysłuchanie podwykonawców.`
+    });
+  } else if (st.left === "pp") {
+    ps.push({
+      cond: "Polska Pracująca (T14)",
+      html: `<span class="partia pp">Polska Pracująca</span> nie dzieli się w tej sprawie według dawnych partii. Dziewięciu posłów z grupy Morawieckiego i czternastu z <span class="partia razem">Razem</span> domaga się objęcia ochroną także pracowników zakładów, które organizowały głosowanie do Kongresu. W zamian uzależniają grudniowe poparcie dla naszego wniosku od zabezpieczenia wypłat zaległych pensji.`
+    });
+  } else {
+    ps.push({
+      cond: "Osobne kluby lewicy",
+      html: `<span class="partia nl">Nowa Lewica</span> popiera zbiorowe umorzenie w zamian za szybki dostęp do archiwum. <span class="partia razem">Razem</span> odmawia podpisania uchwały bez gwarancji indywidualnych wysłuchań dla pracowników podwykonawców. W klubie <span class="partia ko">KO</span> oba stanowiska mają swoich zwolenników.`
+    });
+  }
+
+  if (st.alarmP) {
+    ps.push({
+      cond: "Ultimatum progresywistów (T20)",
+      html: `Piętnastu progresywistów z <span class="partia ko">KO</span> zapowiedziało opuszczenie klubu, jeżeli poprzemy zbiorowe umorzenie bez wysłuchań. Nie chodzi o pojedynczą poprawkę, lecz o to, że od stycznia partia odsyłała organizacje pracownicze do późniejszych rozliczeń. Brak kompromisu oznacza utratę doradczyni Barbary Nowackiej i przejście tej grupy do <span class="partia nl">Nowej Lewicy</span> albo <span class="partia zl">Zjednoczonej Lewicy</span>.`
+    });
+  } else {
+    ps.push({
+      cond: "Brak ultimatum progresywistów",
+      html: `Progresywiści w <span class="partia ko">KO</span> sprzeciwiają się zbiorowemu umorzeniu, ale nie postawili ultimatum. W razie przyjęcia uchwały zgłoszą zdanie odrębne i pozostaną w klubie.`
+    });
+  }
+
+  if (st.chd) {
+    ps.push({
+      cond: "Chrześcijańska Demokracja poza KO (T18)",
+      html: `Po sierpniowym odejściu dwudziestu konserwatystów do <span class="partia chd">Chrześcijańskiej Demokracji</span> klub <span class="partia ko">KO</span> liczy 125 posłów. Utrata kolejnych piętnastu mandatów ograniczy naszą pozycję w rozmowach z <span class="partia psl">PSL</span> i <span class="partia pl">Polską 2050</span>.`
+    });
+  }
+
+  if (st.protokol) {
+    ps.push({
+      cond: "Oddany protokół podwykonawców (T17)",
+      html: `W sierpniu przekazaliśmy podwykonawcom oryginał protokołu z listą decyzji kadrowych. Dzięki temu mogą oni doprowadzić do wysłuchania przed komisją samodzielnie, nawet jeżeli Sejm przyjmie dziś zbiorowe umorzenie.`
+    });
+  }
+
+  return ps;
+}
+
+function buildOptions(st) {
+  const opts = [];
+  const isZL = st.left === "zl";
+
+  // 1. Niezależna komisja / wysłuchania
+  opts.push({
+    id: "wysluchanie",
+    kind: "base",
+    badge: "Zawsze dostępna",
+    badgeCls: "",
+    title: "Odrzucamy zbiorowe umorzenie i powołujemy komisję wysłuchań indywidualnych",
+    meta: isZL
+      ? "Progresywiści zostają w KO, a <span class='partia razem'>Razem</span> zachowuje jedność w <span class='partia zl'>Zjednoczonej Lewicy</span>. Urzędy mogą jednak wstrzymać część archiwów, co utrudni spory gospodarcze jesienią."
+      : "Progresywiści zostają w KO. Część urzędów odmówi dobrowolnego przekazania dokumentów i spowolni rozliczenia.",
+    disabled: false,
+    run: () => ({
+      heading: "Przyjęto tryb wysłuchań indywidualnych",
+      prose: [
+        isZL
+          ? "Projekt zbiorowego umorzenia upadł. W <span class='partia zl'>Zjednoczonej Lewicy</span> czternastu posłów <span class='partia razem'>Razem</span> zrezygnowało z zapowiedzi odejścia, ponieważ zachowano publiczne wysłuchania. Progresywiści pozostali w <span class='partia ko'>KO</span>. Trzy urzędy wojewódzkie wstrzymały wydawanie zaświadczeń, ale otrzymaliśmy imienny wykaz osób, którym wcześniej odmówiono odwołania."
+          : "Projekt zbiorowego umorzenia upadł. Progresywiści pozostali w <span class='partia ko'>KO</span>, a <span class='partia razem'>Razem</span> potwierdziło gotowość do rozmów o grudniowym głosowaniu. Kosztem decyzji jest opóźnienie dostępu do części archiwów i spadek nastrojów gospodarczych."
+      ],
+      effects: [
+        { k: "Mandaty i kluby", v: isZL ? "Zjednoczona Lewica (39) utrzymana · bez rozłamów w KO" : "Bez zmian w składzie Sejmu (460)", c: "good" },
+        { k: "Nastroje i gospodarka", v: "Progresywiści: −2 · Gospodarka: −1", c: "alert" },
+        { k: "Skutek na grudzień", v: "flaga: wysluchanie · otwiera poparcie lewicy bez warunków dodatkowych", c: "good" }
+      ],
+      tensionDelta: { l: 0, p: -2, k: 0, s: 0 },
+      seatEffect: null
+    })
+  });
+
+  // 2. Zbiorowe umorzenie za archiwum
+  const splitKO = st.alarmP;
+  opts.push({
+    id: "amnestia",
+    kind: "base",
+    badge: splitKO ? "Ryzyko rozłamu KO" : "Zawsze dostępna",
+    badgeCls: splitKO ? "risk" : "",
+    title: "Przyjmujemy zbiorowe umorzenie w zamian za pełne archiwum",
+    meta: splitKO
+      ? (isZL
+          ? "Piętnastu progresywistów opuści KO i zasili <span class='partia zl'>Zjednoczoną Lewicę</span> (54). Jednocześnie w listopadzie <span class='partia razem'>Razem</span> może zerwać jedność lewicy."
+          : "Piętnastu progresywistów opuści KO i razem z <span class='partia nl'>Nową Lewicą</span> utworzy <span class='partia pap'>Partię Postępu</span> (40).")
+      : "Archiwum trafi do Sejmu w terminie. Progresywiści zgłoszą zdanie odrębne, ale pozostaną w KO.",
+    disabled: false,
+    run: () => {
+      let effect = null;
+      let text = "";
+      let clubNote = "";
+      if (splitKO && isZL) {
+        effect = "progToZL";
+        text = "Uchwała przeszła. Zgodnie z wcześniejszą zapowiedzią piętnastu progresywistów odeszło z <span class='partia ko'>KO</span> i wstąpiło do <span class='partia zl'>Zjednoczonej Lewicy</span>, która liczy teraz 54 posłów. Doradczyni Barbara Nowacka opuściła sztab klubu. Archiwum zostało przekazane w terminie, lecz spór w <span class='partia zl'>Zjednoczonej Lewicy</span> nie wygasł — " + (st.protokol ? "ponieważ podwykonawcy mają oryginał protokołu z sierpnia, mogą jeszcze wymusić wysłuchanie i zatrzymać odejście <span class='partia razem'>Razem</span>." : "bez protokołu z sierpnia posłowie <span class='partia razem'>Razem</span> zapowiedzieli rozłam na 5 grudnia, jeżeli nie oddamy im naszego listopadowego wystąpienia.");
+        clubNote = "KO −15 · Zjednoczona Lewica 54 (ryzyko odejścia Razem w T23)";
+      } else if (splitKO && !isZL) {
+        effect = "progToPaP";
+        text = "Uchwała przeszła. Piętnastu progresywistów opuściło <span class='partia ko'>KO</span> i wspólnie z dwudziestoma pięcioma posłami <span class='partia nl'>Nowej Lewicy</span> utworzyło <span class='partia pap'>Partię Postępu</span> (40 mandatów). Barbara Nowacka przestała pełnić funkcję doradczyni. Archiwum trafiło do Sejmu, ale nowy klub uzależnia grudniowe poparcie od przywrócenia jawnych rozliczeń.";
+        clubNote = "KO −15 · Nowa Lewica → Partia Postępu (40)";
+      } else {
+        text = "Uchwała przeszła. Archiwum trafiło do Sejmu w terminie. Progresywiści zgłosili zdanie odrębne, ale pozostali w klubie. Gospodarka zyskuje na przewidywalności decyzji administracyjnych.";
+        clubNote = "Bez zmian w składzie Sejmu (460)";
+      }
+      return {
+        heading: "Przyjęto zbiorowe umorzenie za archiwum",
+        prose: [text],
+        effects: [
+          { k: "Mandaty i kluby", v: clubNote, c: splitKO ? "danger" : "good" },
+          { k: "Nastroje i gospodarka", v: splitKO ? "Utrata doradczyni progresywistów · Gospodarka: +1" : "Progresywiści: +1 · Gospodarka: +1", c: splitKO ? "danger" : "alert" },
+          { k: "Skutek na grudzień", v: "flaga: amnestia · archiwum odzyskane kosztem wysłuchań", c: "" }
+        ],
+        tensionDelta: { l: 0, p: splitKO ? 0 : 1, k: 0, s: 0 },
+        seatEffect: effect
+      };
+    }
+  });
+
+  // 3. WARUNKOWA: wymaga protokół z T17 + Zjednoczona Lewica
+  const protoOk = st.protokol && isZL;
+  const protoWhy = !isZL
+    ? "Zablokowana: w tym przebiegu nie istnieje Zjednoczona Lewica, więc spór o wyjście Razem nie występuje."
+    : "Zablokowana: w sierpniu (T17) nie przekazaliśmy podwykonawcom oryginału protokołu — nie mają podstawy do uruchomienia wysłuchania bez zgody zarządu.";
+  opts.push({
+    id: "kompromis_protokol",
+    kind: "cond",
+    badge: protoOk ? "Odblokowana · T17" : "Zablokowana",
+    badgeCls: protoOk ? "open" : "lock",
+    title: "Przyjmujemy amnestię karną, ale utrzymujemy publiczne wysłuchanie na podstawie protokołu z sierpnia",
+    meta: protoOk
+      ? "Uruchomiona przez: <b>protokół oddany podwykonawcom (T17)</b> oraz istnienie <b>Zjednoczonej Lewicy</b>. Zatrzymujemy w klubie progresywistów i zapobiegamy rozpadowi lewicy."
+      : protoWhy,
+    disabled: !protoOk,
+    run: () => ({
+      heading: "Przyjęto wariant mieszany: archiwum i wysłuchanie",
+      prose: [
+        "Urzędnicy zachowali gwarancję umorzenia karnego w zamian za wydanie dokumentów, ale na podstawie sierpniowego protokołu podwykonawców komisja dopuściła do publicznego wysłuchania. Progresywiści wstrzymali zapowiedź odejścia z <span class='partia ko'>KO</span>, a posłowie <span class='partia razem'>Razem</span> pozostali w <span class='partia zl'>Zjednoczonej Lewicy</span>. Dawne <span class='partia sld'>SLD</span> przyjęło ten zapis bez entuzjazmu, ponieważ nazwiska części jego lokalnych działaczy trafią do jawnego stenogramu."
+      ],
+      effects: [
+        { k: "Mandaty i kluby", v: "KO utrzymuje progresywistów · Zjednoczona Lewica (39) bez rozłamu", c: "good" },
+        { k: "Nastroje i gospodarka", v: "Progresywiści: −1 · Gospodarka: bez zmian", c: "good" },
+        { k: "Skutek na grudzień", v: "flaga: amnestia + wysluchanieCzesciowe · znosi ryzyko T23 dla lewicy", c: "good" }
+      ],
+      tensionDelta: { l: 0, p: -1, k: 0, s: 0 },
+      seatEffect: null
+    })
+  });
+
+  // 4. WARUNKOWA: wymaga jawne rokowania (T09)
+  const jawneOk = st.jawnie;
+  const jawneWhy = "Zablokowana: w kwietniu (T09) zgodziliśmy się na poufność rokowań — nie możemy dziś złożyć imiennego wniosku o jawność listy urzędników bez zarzutu złamania umowy.";
+  opts.push({
+    id: "jawna_lista",
+    kind: "cond",
+    badge: jawneOk ? "Odblokowana · T09" : "Zablokowana",
+    badgeCls: jawneOk ? "open" : "lock",
+    title: "Publikujemy imienny wykaz decyzji i ograniczamy amnestię do osób bez zarzutu wyrządzenia szkody",
+    meta: jawneOk
+      ? "Uruchomiona przez: <b>jawne rokowania (T09)</b>. Wzmacniamy zaufanie liberałów i progresywistów, ale część administracji odmówi współpracy."
+      : jawneWhy,
+    disabled: !jawneOk,
+    run: () => ({
+      heading: "Przyjęto amnestię ograniczoną z publikacją wykazu",
+      prose: [
+        "Wykaz osób objętych umorzeniem i wyłączonych z niego zostanie opublikowany przed głosowaniem. Rozwiązanie spełnia minimalne żądania liberałów oraz progresywistów w <span class='partia ko'>KO</span>, ale dawne <span class='partia sld'>SLD</span> uznało je za zbyt daleko idące i zapowiedziało osobne warunki w grudniu."
+      ],
+      effects: [
+        { k: "Mandaty i kluby", v: "Bez rozłamów w KO (suma 460)", c: "good" },
+        { k: "Nastroje frakcji", v: "Liberałowie: −1 · Progresywiści: −1", c: "good" },
+        { k: "Skutek na grudzień", v: "flaga: jawnaListaAmnestii · ułatwia porozumienie z liberałami", c: "good" }
+      ],
+      tensionDelta: { l: -1, p: -1, k: 0, s: 0 },
+      seatEffect: null
+    })
+  });
+
+  return opts;
+}
+
+function renderTensions(st, delta, departed) {
+  const base = { l: st.jawnie ? 1 : 2, p: st.alarmP ? 4 : 2, k: st.chd ? null : 2, s: 2 };
+  const names = { l: "Liberałowie", p: "Progresywiści", k: "Konserwatyści", s: "Samorządowcy" };
+  document.getElementById("tensions").innerHTML = Object.entries(names).map(([k, name]) => {
+    const isGone = base[k] === null || (departed && k === "p");
+    if (isGone) {
+      return `<div class="tension-row"><div><span>${name}</span><span style="color:var(--bad)">poza KO</span></div><div class="meter">${'<i class="gone"></i>'.repeat(6)}</div></div>`;
+    }
+    const now = Math.max(0, Math.min(6, base[k] + ((delta && delta[k]) || 0)));
+    const cls = now >= 5 ? "on crit" : now >= 3 ? "on high" : "on";
+    let bars = "";
+    for (let i = 1; i <= 6; i++) bars += `<i class="${i <= now ? cls : ""}"></i>`;
+    const diff = delta && delta[k] ? (delta[k] > 0 ? ` (+${delta[k]})` : ` (${delta[k]})`) : "";
+    return `<div class="tension-row"><div><span>${name}</span><span>${now}/6${diff}</span></div><div class="meter">${bars}</div></div>`;
+  }).join("");
+}
+
+function renderSeats(st, seatEffect) {
+  const s = calcSeats(st, seatEffect);
+  const old = calcSeats(st, null);
+  const order = ["KO", "ChD", "PSL", "PL", "ZL", "PaP", "NL", "R", "PP", "PiS", "KF", "KKP"];
+  const bar = document.getElementById("seat-bar");
+  const rows = document.getElementById("seat-rows");
+  bar.innerHTML = "";
+  rows.innerHTML = "";
+  for (const k of order) {
+    if (!s[k]) continue;
+    const sp = document.createElement("span");
+    sp.style.width = (s[k] / 460 * 100).toFixed(2) + "%";
+    sp.style.background = COLOR[k];
+    sp.title = `${LABEL[k]}: ${s[k]}`;
+    bar.appendChild(sp);
+
+    const tr = document.createElement("tr");
+    if (seatEffect && s[k] !== old[k]) tr.className = "changed";
+    tr.innerHTML = `<td><span class="partia ${CSS_CLS[k]}">${LABEL[k]}</span></td><td>${s[k]}</td>`;
+    rows.appendChild(tr);
+  }
+  const note = document.getElementById("status-note");
+  if (seatEffect === "progToZL") {
+    note.innerHTML = `<strong>Skutek:</strong> 15 progresywistów opuściło <span class="partia ko">KO</span> i przeszło do <span class="partia zl">Zjednoczonej Lewicy</span> (54). Suma: 460.`;
+  } else if (seatEffect === "progToPaP") {
+    note.innerHTML = `<strong>Skutek:</strong> 15 progresywistów z <span class="partia ko">KO</span> i 25 posłów <span class="partia nl">Nowej Lewicy</span> utworzyło <span class="partia pap">Partię Postępu</span> (40). Suma: 460.`;
+  } else {
+    note.innerHTML = `<strong>Stan wyjściowy:</strong> <span class="partia ko">KO</span> ma ${s.KO} mandatów. Po ewentualnym rozłamie progresywistów traci 15 posłów i doradczynię.`;
+  }
+}
+
+let currentChoice = null;
+
+function render(preserveChoice = false) {
+  const st = getState();
+  if (!preserveChoice) currentChoice = null;
+
+  document.getElementById("kicker").textContent =
+    st.left === "zl" ? "Spór o amnestię · Zjednoczona Lewica (39)" :
+    st.left === "pp" ? "Spór o amnestię · Polska Pracująca (23)" :
+    "Spór o amnestię · Osobne kluby lewicy";
+
+  const proseEl = document.getElementById("prose");
+  proseEl.classList.toggle("oznacz", st.mark);
+  proseEl.innerHTML = buildProse(st).map(p =>
+    p.cond ? `<p class="zmienna" data-warunek="Warunek: ${p.cond}">${p.html}</p>` : `<p class="${p.cls || ""}">${p.html}</p>`
+  ).join("");
+
+  const opts = buildOptions(st);
+  const unlockedCond = opts.filter(o => o.kind === "cond" && !o.disabled).length;
+  const lockedCond = opts.filter(o => o.kind === "cond" && o.disabled).length;
+  document.getElementById("opt-summary").textContent =
+    `Otwarte: ${opts.length - lockedCond} (w tym ${unlockedCond} warunkowe) · Zablokowane: ${lockedCond}`;
+
+  const list = document.getElementById("options");
+  list.innerHTML = "";
+  let chosenResult = null;
+  for (const o of opts) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "opt" + (o.kind === "cond" && !o.disabled ? " unlocked" : "");
+    btn.disabled = o.disabled;
+    btn.innerHTML = `
+      <div class="opt-top">
+        <span class="opt-title">${o.title}</span>
+        <span class="opt-badge ${o.badgeCls}">${o.badge}</span>
+      </div>
+      <span class="opt-meta">${o.meta}</span>
+    `;
+    if (!o.disabled) {
+      btn.addEventListener("click", () => {
+        currentChoice = o.id;
+        render(true);
+        document.getElementById("outcome").scrollIntoView({ behavior: "smooth", block: "nearest" });
+      });
+    }
+    if (preserveChoice && currentChoice === o.id && !o.disabled) chosenResult = o.run();
+    list.appendChild(btn);
+  }
+
+  const out = document.getElementById("outcome");
+  const departed = !!(chosenResult && (chosenResult.seatEffect === "progToZL" || chosenResult.seatEffect === "progToPaP"));
+  document.getElementById("adv-caption").innerHTML = departed
+    ? `Przewodniczący: Donald Tusk · <span style="color:var(--bad)">Barbara Nowacka opuściła sztab</span>.`
+    : `Przewodniczący: Donald Tusk · Doradczyni progresywistów: Barbara Nowacka (aktywna).`;
+
+  if (chosenResult) {
+    out.hidden = false;
+    out.className = "outcome";
+    out.innerHTML = `
+      <div class="outcome-head">Skutek decyzji · ${chosenResult.heading}</div>
+      ${chosenResult.prose.map(t => `<p>${t}</p>`).join("")}
+      <div class="effects-grid">
+        ${chosenResult.effects.map(e => `<div class="eff-box ${e.c}"><small>${e.k}</small><strong>${e.v}</strong></div>`).join("")}
+      </div>
+      <div class="outcome-actions">
+        <span style="font-size:.76em;color:var(--muted)">Skład Sejmu i nastroje frakcji zaktualizowano.</span>
+        <button type="button" class="link-btn" id="reset-btn">Zmień decyzję</button>
+      </div>
+    `;
+    document.getElementById("reset-btn").addEventListener("click", () => render(false));
+    renderTensions(st, chosenResult.tensionDelta, departed);
+    renderSeats(st, chosenResult.seatEffect);
+  } else {
+    out.hidden = true;
+    out.innerHTML = "";
+    renderTensions(st, null, false);
+    renderSeats(st, null);
+  }
+}
+
+document.querySelectorAll(".sim select, .sim input").forEach(el => {
+  el.addEventListener("change", () => render(false));
+});
+render(false);
+</script>
+</body>
+</html>

@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drzewko dróg: Polska 2050 i PSL · Braunov V</title>
+<style>
+@font-face { font-family: Minion; src: local("Minion Pro"), local("MinionPro-Regular"); }
+* { box-sizing: border-box }
+body {
+  --panel: rgba(15, 29, 59, .95);
+  --line: #a49578;
+  --line-dim: rgba(164, 149, 120, .35);
+  --accent: #ffce89;
+  --muted: #c3c6d1;
+  --ink: #fffaf0;
+  --ok: #9bdeae;
+  --warn: #ffb796;
+  --bad: #ff827b;
+  margin: 0 auto;
+  padding: 2.2vh 2vw 4vh;
+  max-width: 1180px;
+  color: var(--ink);
+  background: #141928;
+  font: 18px/1.38 Minion, "Minion Pro", Georgia, serif;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: center/cover url("fotografie/sejm-chamber.jpg");
+  filter: grayscale(1) brightness(.45);
+}
+header, section, footer {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  padding: 1.1em 1.4em;
+  margin-bottom: 1.2em;
+  box-shadow: 0 6px 20px #0006;
+}
+header { text-align: center }
+header b { color: var(--accent); letter-spacing: .05em }
+h1, h2 {
+  font-variant: small-caps;
+  letter-spacing: .04em;
+  margin: .1em 0 .45em;
+  line-height: 1.15;
+}
+h1 { font-size: 1.65em }
+h2 { font-size: 1.25em; border-bottom: 1px solid var(--line); padding-bottom: .25em }
+.sub { color: var(--muted); font-size: .88em; margin: 0 }
+
+/* Barwy z barwy.py */
+.partia { font-weight: 600 }
+.ko { color: #ff9348 }
+.psl { color: #66d574 }
+.pl { color: #ffe354 }
+.td { color: #c7e450 }
+.wd { color: #67d9ff }
+.palac { color: #BFC8CC }
+.niez { color: #b7bdcc }
+
+/* Drzewo */
+ul.tree, ul.tree ul {
+  list-style: none;
+  margin: .35em 0;
+  padding-left: 1.35em;
+  position: relative;
+}
+ul.tree { padding-left: .2em }
+ul.tree ul::before {
+  content: "";
+  position: absolute;
+  left: .45em;
+  top: 0;
+  bottom: .55em;
+  border-left: 1px solid var(--line-dim);
+}
+ul.tree li {
+  position: relative;
+  margin: .42em 0;
+  padding-left: .85em;
+}
+ul.tree > li { padding-left: 0 }
+ul.tree ul > li::before {
+  content: "";
+  position: absolute;
+  left: -.9em;
+  top: .82em;
+  width: .8em;
+  border-top: 1px solid var(--line-dim);
+}
+.node {
+  border: 1px solid var(--line-dim);
+  background: rgba(255, 255, 255, .03);
+  padding: .42em .7em;
+  display: block;
+}
+.node.end {
+  border-left: 3px solid var(--accent);
+  background: rgba(255, 206, 137, .06);
+}
+.node.bad {
+  border-left: 3px solid var(--bad);
+  background: rgba(255, 130, 123, .06);
+}
+.node.good {
+  border-left: 3px solid var(--ok);
+  background: rgba(155, 222, 174, .06);
+}
+.turn {
+  display: inline-block;
+  font-size: .72em;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--accent);
+  border: 1px solid var(--line-dim);
+  padding: .05em .35em;
+  margin-right: .45em;
+  font-variant-numeric: tabular-nums;
+}
+.code {
+  font-family: Consolas, ui-monospace, monospace;
+  font-size: .78em;
+  color: #dce4f5;
+  background: rgba(0, 0, 0, .28);
+  padding: .05em .3em;
+}
+.vote {
+  display: block;
+  margin-top: .22em;
+  font-size: .82em;
+  color: var(--muted);
+}
+.vote b { color: var(--ink) }
+.note {
+  margin-top: .85em;
+  padding: .65em .85em;
+  border: 1px dashed var(--line);
+  background: rgba(0, 0, 0, .22);
+  font-size: .85em;
+  color: var(--muted);
+}
+.note strong { color: var(--accent) }
+.cols {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1em;
+}
+code.inline { font-family: Consolas, ui-monospace, monospace; font-size: .8em; color: var(--accent) }
+footer { text-align: center; font-size: .75em; color: var(--muted) }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Drzewko wszystkich dróg: <span class="partia pl">Polska 2050</span> i <span class="partia psl">PSL</span></h1>
+  <p class="sub"><b>Braunov</b> · Zgodne co do warunku i kolejności <code class="inline">if / else if</code> z <code class="inline">Gra/Scenariusz/21-Rok.js</code> (redakcja V)</p>
+</header>
+
+<section>
+  <h2>Wspólne definicje z silnika V</h2>
+  <div class="cols" style="font-size:.86em">
+    <div>
+      <span class="code">zyje</span> = <span class="code">radio</span> (T03) ∨ <span class="code">poradnia</span> (T14) ∨ <span class="code">osobno</span> (T09)<br>
+      <span class="code">f.lib</span> = <span class="code">alarmL</span> (T16, napięcie ≥ 3) ∧ <span class="code">zarzadL</span> (T16)<br>
+      <span class="code">air</span> = <span class="code">przed</span> (T23) ∨ (B ? <span class="code">kolegium</span> (T22B) : (<span class="code">osobno</span> ∨ <span class="code">radio</span> ∨ <span class="code">poradnia</span>))
+    </div>
+    <div>
+      <span class="code">open</span> = <span class="code">guaranteed('l')</span> ∨ <span class="code">jawnie</span> (T09) ∨ <span class="code">oferty</span> (T14) ∨ <span class="code">ksiega</span> (T20)<br>
+      <span class="code">lud</span> = <span class="code">guaranteed('s')</span> ∨ <span class="code">przed</span> (T23) ∨ (¬<span class="code">pslP</span> ∧ ¬<span class="code">ujawniamy</span> (T19C) ∧ (<span class="code">miasta</span> (T01) ∨ <span class="code">gminy</span> (T06) ∨ <span class="code">spoldzielcy</span> (T17C) ∨ <span class="code">hala</span> (T17A)))
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>1. <span class="partia pl">Polska 2050</span> · start: 14 mandatów (<span class="code">pl</span>)</h2>
+  <ul class="tree">
+    <li>
+      <span class="node"><span class="turn">T16 · 28 VII</span> Czy liberałowie odchodzą z <span class="partia ko">KO</span> (<span class="code">f.lib</span>)?</span>
+      <ul>
+        <li>
+          <span class="node"><span class="turn">TAK</span> Liberałowie opuszczają <span class="partia ko">KO</span> (15 mandatów, <span class="code">depart('l')</span> — doradca odchodzi). Sprawdza <span class="code">zyje</span>:</span>
+          <ul>
+            <li>
+              <span class="node end"><span class="turn">zyje = TAK</span> <strong><span class="partia pl">Polska 2050</span> · 29 mandatów</strong> (<span class="code">14 + 15</span>), <span class="code">otwarta = true</span>. Rokowania z <span class="partia psl">PSL</span> odwołane (<span class="partia td">Trzecia Droga</span> zablokowana).
+                <span class="vote">→ <b>T19 (15 IX):</b> zmiana nazwy na <strong><span class="partia pl">Polska Otwarta</span> · 29</strong> (<span class="code">POt</span>). W <b>T23</b> nie może wejść do <span class="partia palac">PdR</span>.<br>
+                → <b>T24 (13 XII):</b> głosuje ZA ⇔ <span class="code">air ∧ open</span> (doradcy liberałów już brak, więc realnie: <span class="code">jawnie ∨ oferty ∨ ksiega</span>).</span>
+              </span>
+            </li>
+            <li>
+              <span class="node bad"><span class="turn">zyje = NIE</span> <strong><span class="partia pl">Polska 2050</span> rozwiązana</strong> → <strong><span class="partia niez">Niezrzeszeni</span> · 14</strong>. Liberałowie zakładają <strong><span class="partia wd">Wolnych Demokratów</span> · 15</strong> (<span class="code">f.wd = true</span>).
+                <span class="vote">→ <b>T24 (13 XII):</b> byli posłowie PL2050 (14, <span class="code">N</span>) ZA ⇔ <span class="code">air ∧ mandaty</span> (w drogach A/C oznacza to wymóg <span class="code">przed ∧ mandaty</span>).<br>
+                → <b>T24 (13 XII):</b> <span class="partia wd">Wolni Demokraci</span> (15) ZA ⇔ <span class="code">open ∧ air</span>.</span>
+              </span>
+            </li>
+          </ul>
+        </li>
+        <li>
+          <span class="node"><span class="turn">NIE</span> Liberałowie zostają w <span class="partia ko">KO</span>. Kolejne gałęzie sprawdzane są w ścisłej kolejności <code class="inline">else if</code>:</span>
+          <ul>
+            <li>
+              <span class="node"><span class="turn">1. duet ∧ weto</span> <strong><span class="partia td">Trzecia Droga</span> (federacja)</strong>: <span class="partia psl">PSL</span> · 20 + <span class="partia pl">Polska 2050</span> · 14 (<span class="code">f.td = true</span>, dwa osobne kluby, wzajemne weto).</span>
+              <ul>
+                <li>
+                  <span class="node good"><span class="turn">T23 · C + patronat</span> <strong>Rozwiązanie <span class="partia td">Trzeciej Drogi</span></strong> (<span class="code">f.td = false, koniecTD = true</span>). Oba kluby odrębne. <span class="partia pl">Polska 2050</span> · 14 <strong>NIE wchodzi do <span class="partia palac">PdR</span></strong> (warunek <span class="code">PdR</span> sprawdza <span class="code">!f.td</span> przed rozwiązaniem!).
+                    <span class="vote">→ <b>T24 (13 XII):</b> ZA ⇔ <span class="code">air</span> (weto <span class="partia psl">PSL</span> zniesione).</span>
+                  </span>
+                </li>
+                <li>
+                  <span class="node end"><span class="turn">T23 · inaczej</span> <strong><span class="partia td">Trzecia Droga</span> trwa</strong> (<span class="code">f.td = true</span>). Oba kluby zachowują odrębność i wzajemne weto.
+                    <span class="vote">→ <b>T24 (13 XII):</b> ZA ⇔ <span class="code">air ∧ lud</span> (musi przejść też warunek <span class="partia psl">PSL</span>).</span>
+                  </span>
+                </li>
+              </ul>
+            </li>
+            <li>
+              <span class="node bad"><span class="turn">2. !zyje</span> <strong><span class="partia pl">Polska 2050</span> rozwiązana</strong> (<span class="code">rozpadPL = true</span>) → <strong><span class="partia niez">Niezrzeszeni</span> · 14</strong>.
+                <span class="vote">→ <b>T24 (13 XII):</b> ZA ⇔ <span class="code">air ∧ mandaty</span> (w A/C bez <span class="code">radio/poradnia/osobno</span> wymaga <span class="code">przed ∧ mandaty</span>; w B wymaga <span class="code">(przed ∨ kolegium) ∧ mandaty</span>).</span>
+              </span>
+            </li>
+            <li>
+              <span class="node end"><span class="turn">3. osobno ∧ czlonkowie</span> <strong><span class="partia pl">Polska 2050</span> · 14</strong>, <span class="code">otwarta = true</span>.
+                <span class="vote">→ <b>T19 (15 IX):</b> zmiana nazwy na <strong><span class="partia pl">Polska Otwarta</span> · 14</strong> (<span class="code">POt</span>). Blokuje wejście do <span class="partia palac">PdR</span>.<br>
+                → <b>T24 (13 XII):</b> ZA ⇔ <span class="code">air</span>.</span>
+              </span>
+            </li>
+            <li>
+              <span class="node"><span class="turn">4. inaczej</span> <strong>Samodzielna <span class="partia pl">Polska 2050</span> · 14</strong> (zachowuje nazwę i klub <span class="code">PL</span>).</span>
+              <ul>
+                <li>
+                  <span class="node bad"><span class="turn">T23 · C + patronat</span> <strong>Wchodzi do <span class="partia palac">PdR</span> · 14 mandatów</strong> (<span class="code">pl → PdR</span>).
+                    <span class="vote">→ <b>T24 (13 XII):</b> <strong>ZAWSZE PRZECIW</strong> (<span class="code">u === 'PdR'</span>).</span>
+                  </span>
+                </li>
+                <li>
+                  <span class="node end"><span class="turn">T23 · inaczej</span> <strong>Samodzielna <span class="partia pl">Polska 2050</span> · 14</strong> poza <span class="partia palac">PdR</span>.
+                    <span class="vote">→ <b>T24 (13 XII):</b> ZA ⇔ <span class="code">air</span>.</span>
+                  </span>
+                </li>
+              </ul>
+            </li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+  </ul>
+  <div class="note"><strong>Subtelność prosto z kodu V:</strong> w linii 519 <code class="inline">21-Rok.js</code> gałąź <span class="code">duet ∧ weto</span> jest sprawdzana <em>przed</em> <span class="code">!zyje</span>. To oznacza, że nawet bez <span class="code">radio</span>, <span class="code">poradnia</span> i <span class="code">osobno</span> klub może przetrwać T16, jeśli wszedł do <span class="partia td">Trzeciej Drogi</span>.</div>
+</section>
+
+<section>
+  <h2>2. <span class="partia psl">PSL</span> · start: 20 mandatów (<span class="code">psl</span> — stały klub, nigdy nie zmienia nazwy w V)</h2>
+  <ul class="tree">
+    <li>
+      <span class="node"><span class="turn">T14 · 27 VI</span> <strong>Rola <span class="partia psl">PSL</span> w sukcesji premiera</strong> (podpisuje najwyżej jeden wniosek)</span>
+      <ul>
+        <li><span class="node"><strong>Popiera Bosaka (droga B)</strong> — gdy <span class="code">bOk</span> ∧ (¬<span class="code">cOk</span> ∨ <span class="code">lokalne</span> [T13]). <span class="vote"><span class="code">bOk = cech (T04) ∧ akta (T12) ∧ (minister [T12] ∨ lista [T13])</span></span></span></li>
+        <li><span class="node"><strong>Popiera Wolskiego (droga C)</strong> — gdy <span class="code">cOk</span> ∧ (¬<span class="code">bOk</span> ∨ <span class="code">kraj</span> [T13]). <span class="vote"><span class="code">cOk = palac (T06) ∧ antena (T13)</span></span></span></li>
+        <li><span class="node"><strong>Brak podpisu <span class="partia psl">PSL</span></strong> — gdy ¬<span class="code">bOk</span> ∧ ¬<span class="code">cOk</span> (bez ich 20 głosów wygrywa droga A lub pozostali).</span></li>
+      </ul>
+    </li>
+    <li>
+      <span class="node"><span class="turn">T16 · 28 VII</span> <strong>Status klubu po sporze o federację</strong></span>
+      <ul>
+        <li>
+          <span class="node"><span class="turn">¬f.lib ∧ duet ∧ weto</span> <strong><span class="partia td">Trzecia Droga</span> (federacja z <span class="partia pl">Polską 2050</span>)</strong> · 20 + 14 (<span class="code">f.td = true</span>).</span>
+          <ul>
+            <li>
+              <span class="node"><span class="turn">T23 · C + patronat</span> <strong>Rozwiązanie <span class="partia td">Trzeciej Drogi</span></strong> (<span class="code">f.td = false, koniecTD = true</span>). Zaraz po tym silnik sprawdza <span class="code">f.jednosc</span>:</span>
+              <ul>
+                <li><span class="node bad"><span class="turn">+ jednosc (T22C)</span> <strong>Wspólna lista z <span class="partia palac">PdR</span></strong> (<span class="code">f.pslP = true</span>, klub nadal własne 20 mandatów).
+                  <span class="vote">→ <b>T24 (13 XII):</b> ZA ⇔ <span class="code">guaranteed('s') ∨ przed</span> (miękkie gwarancje gmin zablokowane!).</span></span></li>
+                <li><span class="node good"><span class="turn">bez jednosc</span> <strong>Samodzielne <span class="partia psl">PSL</span> · 20</strong> (bez listy <span class="partia palac">PdR</span> i bez weta).
+                  <span class="vote">→ <b>T24 (13 XII):</b> ZA ⇔ <span class="code">lud</span>.</span></span></li>
+              </ul>
+            </li>
+            <li>
+              <span class="node end"><span class="turn">T23 · inaczej</span> <strong><span class="partia td">Trzecia Droga</span> trwa</strong> (<span class="code">f.td = true</span>). Nawet przy <span class="code">jednosc</span> <span class="partia psl">PSL</span> nie podpisuje umowy z <span class="partia palac">PdR</span>.
+                <span class="vote">→ <b>T24 (13 XII):</b> ZA ⇔ <span class="code">lud ∧ air</span> (podwójne weto z <span class="partia pl">Polską 2050</span>).</span>
+              </span>
+            </li>
+          </ul>
+        </li>
+        <li>
+          <span class="node"><span class="turn">inaczej</span> <strong>Samodzielne <span class="partia psl">PSL</span> · 20</strong> (<span class="code">f.td = false</span>).</span>
+          <ul>
+            <li>
+              <span class="node bad"><span class="turn">T23 · C + jednosc</span> <strong>Wspólna lista z <span class="partia palac">PdR</span></strong> (<span class="code">f.pslP = true</span>, nadal własny klub 20 mandatów — liczone osobno).
+                <span class="vote">→ <b>T24 (13 XII):</b> ZA ⇔ <span class="code">guaranteed('s') ∨ przed</span> (obietnice gmin nie wystarczają).</span>
+              </span>
+            </li>
+            <li>
+              <span class="node end"><span class="turn">T23 · inaczej</span> <strong>Samodzielne <span class="partia psl">PSL</span> · 20</strong> (bez listy z <span class="partia palac">PdR</span>).
+                <span class="vote">→ <b>T24 (13 XII):</b> ZA ⇔ <span class="code">lud</span> (uwaga: <span class="code">ujawniamy</span> z T19C także odcina miękkie gwarancje!).</span>
+              </span>
+            </li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+  </ul>
+  <div class="note"><strong>Druga subtelność z kodu V:</strong> w linii 556 i 570 <code class="inline">21-Rok.js</code> rozpad <span class="partia td">Trzeciej Drogi</span> (<span class="code">f.td = false</span>) wykonuje się <em>przed</em> sprawdzeniem umowy z <span class="partia palac">PdR</span> (<span class="code">if (f.jednosc &amp;&amp; !f.td)</span>). Dlatego przy kombinacji <span class="code">C + td + patronat + jednosc</span> w jednej turze T23 federacja upada <strong>i</strong> <span class="partia psl">PSL</span> wchodzi na wspólną listę z <span class="partia palac">PdR</span>.</div>
+</section>
+
+<footer>
+  Zestawienie pomocnicze dla autora · Wszystkie warunki i numery tur pobrane bezpośrednio z <code class="inline">Gra/Scenariusz/21-Rok.js</code> (wersja V).
+</footer>
+
+</body>
+</html>

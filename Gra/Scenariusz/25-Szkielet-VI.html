@@ -1,0 +1,807 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trzynaście głosów • Próba VI</title>
+<style>
+@font-face{font-family:Minion;src:local("Minion Pro"),local("MinionPro-Regular")}
+*{box-sizing:border-box}
+:root{color-scheme:dark;--paper:#f6efe3;--dim:#bfc9da;--gold:#e4c087;--rule:#927f61;--line:#acbbcf38;--navy:#101e3a;--ko:#ff994b}
+body{margin:0;background:#0a1322;color:var(--paper);font:clamp(18px,1.42vw,21px)/1.38 Minion,"Minion Pro",Georgia,serif}
+body:before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(#0b1528ba,#0a1427ec),url(fotografie/sejm-chamber.jpg) center/cover;filter:saturate(.38)}
+a{color:var(--gold);text-decoration-thickness:1px;text-underline-offset:.2em}
+a:hover,button:hover{color:white}
+button{font:inherit;color:inherit;cursor:pointer}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid #ffc67b;outline-offset:3px}
+nav,.wrap,footer{width:min(96%,1360px);margin:auto}
+nav,footer{display:flex;align-items:center;gap:.45em 1.4em;flex-wrap:wrap;font-size:.84em;padding:1.04em .4em}
+nav a{text-decoration:none}nav a:first-child{margin-right:auto;letter-spacing:.14em;font-variant:small-caps;font-weight:700;color:var(--paper);font-size:1.14em}
+nav .current{color:white;border-bottom:1px solid var(--gold)}
+footer{color:var(--dim);font-size:.76em;justify-content:center;text-align:center;padding:1em 0 2em}
+main:focus{outline:none}
+h1,h2,h3,p,dl,dd,figure{margin:0}
+h1,h2,h3,.kicker,summary,.cap{font-variant:small-caps;line-height:1.1;letter-spacing:.035em;text-wrap:balance}
+h1{font-size:clamp(2rem,4vw,3rem);font-weight:500;margin:.15em 0 .45em}
+h2{font-size:1.42em;margin:.4em 0 .48em}
+h3{font-size:1.12em;margin:.7em 0 .35em}
+p+p{margin-top:.64em}
+p{hyphens:auto}
+.kicker,.cap{color:var(--gold);font-size:.87em;letter-spacing:.09em}
+.kicker{display:flex;align-items:center;gap:1em}
+.kicker:after{content:"";flex:1;height:1px;background:var(--rule)}
+.panel,.book,.index{background:rgba(15,29,56,.969);border:1px solid var(--rule);box-shadow:0 7px 22px #0003}
+.front{max-width:49em;margin:2.6vh auto 0}
+.cover{height:clamp(145px,29vh,315px);object-fit:cover;object-position:50% 54%;filter:grayscale(100%);display:block;width:100%;border-bottom:1px solid var(--rule)}
+.lead{padding:1.45em clamp(1.05em,4vw,3.2em) 1.7em}
+.lead h1{font-size:clamp(2.5rem,5vw,4.35rem);margin:.12em 0 .17em}
+.lead p{font-size:1.11em}
+.actions{display:flex;flex-wrap:wrap;gap:.55em;margin:1.1em 0 .45em}
+.actions>*{flex:1 1 11em;text-align:center}
+.choice,.actions a{display:block;color:var(--paper);background:#ffffff07;text-decoration:none;padding:.55em .75em;border:1px solid var(--rule);line-height:1.28}
+.actions a:first-child{background:var(--gold);color:#11203a;font-weight:600}
+.choice:hover,.actions a:hover{background:#fff8e9;color:#10203a}
+.choice{margin-top:.53em}
+.choice.hinted{position:relative;padding-right:2em}
+.hinted:after{content:'ⓘ';position:absolute;right:.6em;top:.55em;font-size:.86em}
+.impact{display:flex;flex-direction:column;gap:.18em;color:var(--paper);font-size:.89em;line-height:1.3}
+.impact strong{margin-right:.45em;font-size:1.16em}
+.impact.event{border-left:2px solid var(--gold);padding:.3em .8em;margin:.75em 0;background:#ffffff06}
+.impact .story{color:var(--gold);font-style:italic}
+.hinted .impact{position:absolute;bottom:100%;left:0;z-index:5;max-width:100%;background:#081528;border:1px solid var(--rule);padding:.55em .85em;box-shadow:0 6px 18px #0007;pointer-events:none;visibility:hidden}
+.hinted:hover .impact,.hinted:focus-visible .impact{visibility:visible}
+@media(hover:none){.hinted .impact{position:static;visibility:visible;margin-top:.45em;box-shadow:none}.hinted:after{display:none}}
+.choice i{display:block;font-size:.8em;margin-top:.16em}
+.layout{display:grid;grid-template-columns:23% 54% 23%;align-items:start}
+.scene{padding:1.32em 1.55em}
+.scene h1,.oath h1{font-size:1.73em;text-align:center;margin:.45em 0 .52em}
+.scene .kicker{justify-content:center}
+.scene .kicker:before{content:"";height:1px;background:var(--rule);flex:1}
+.side{padding:.96em;text-align:center;font-size:.86em;background:#0e1c36f5}
+.side h2{border-block:1px solid var(--rule);padding:.26em 0;font-size:1.14em;margin:1em 0 .55em}
+.side h2:first-child{margin-top:0}
+.side strong{font-size:1.07em}
+.side .info{display:block;margin:.48em 0 .07em;color:var(--dim);font-variant:small-caps}
+.line{display:flex;align-items:baseline;justify-content:space-between;gap:.5em;border-bottom:1px solid #ffffff14;padding:.2em .02em;text-align:left}
+.line span:last-child{text-align:right}
+.side .line{display:grid;grid-template-columns:minmax(0,1fr) max-content;line-height:1.2;padding:.21em 0}
+.bar{display:flex;gap:1px;margin:.76em 0;height:.75em}
+.bar b{box-shadow:inset 0 0 0 1px #ffffff38}
+.muted,.notes,.tiny,figcaption{color:var(--dim)}
+.tiny,figcaption{font-size:.78em;line-height:1.29;margin-top:.6em}
+.good{color:#93dcac}.warn{color:#ffcb88}.bad{color:#ffa18d}
+.national{font-weight:700;paint-order:stroke fill;-webkit-text-stroke:1.75px #fff}
+@supports not (paint-order:stroke fill){
+ .national{-webkit-text-stroke:0;text-shadow:1px 0 white,-1px 0 white,0 1px white,0 -1px white}
+}
+.economy{margin:1em 0 .28em}
+.economy strong{font-variant:small-caps;letter-spacing:.04em}
+.cycle{display:grid;grid-template-columns:repeat(9,1fr);align-items:center;gap:3px;margin:.45em .7em 0}
+.cycle span{height:.24em;background:currentColor;opacity:.38}
+.cycle .now{opacity:1;height:.52em;outline:1px solid var(--paper);outline-offset:1px}
+.side .line>span:first-child{min-width:0;overflow-wrap:anywhere}
+.side .line>span:last-child{font-variant-numeric:tabular-nums}
+.notes{font-size:.88em;border-left:2px solid var(--gold);padding:.14em .85em;margin:.85em 0 1.15em}
+.notes p+p{margin-top:.45em}
+.block{padding-top:.8em;margin-top:1em;border-top:1px solid var(--line)}
+.progress{height:3px;background:#ffffff1a;margin-top:1.1em}
+.progress i{display:block;background:var(--gold);height:100%}
+details{margin:.75em 0 .35em}
+summary{cursor:pointer;color:var(--gold);padding:.22em 0}
+details p{font-size:.94em}
+.side details,.side .tiny{text-align:left}
+.oath{max-width:37em;margin:auto;padding:1.3em 1.7em}
+figure{margin:0 0 .9em;text-align:center}
+figure img{display:block;height:clamp(165px,29vh,300px);width:100%;object-fit:cover;filter:grayscale(1);border:2px solid #050915}
+figure figcaption{font-size:.68em}figcaption br{display:none}figcaption a+br:after{content:" "}
+.final img{height:min(40vh,385px);filter:none;object-fit:contain;background:#10131a}
+.final h2{font:bold 1.07em/1.26 Arial,sans-serif;background:#a6192a;padding:.7em;text-transform:uppercase;text-align:center}
+.oath .choice{font-style:italic;font-size:1.09em;color:var(--gold);margin-top:1em}
+.oath .choice:hover{color:var(--navy)}
+.reader{display:grid;grid-template-columns:14.5em minmax(0,43em);justify-content:center;align-items:start;gap:1em}
+.index{position:sticky;top:.7em;padding:1em;max-height:95vh;overflow:auto;font-size:.86em}
+.index a{display:block;text-decoration:none;padding:.25em 0;border-bottom:1px solid var(--line)}
+.book{padding:1.25em 2em}
+.chapter{border-top:1px solid var(--rule);padding:1.6em 0;scroll-margin-top:.45em}
+.chapter:first-child{border-top:0;padding-top:.45em}
+.chapter details{padding:.45em .82em;background:#080e1f4d}
+.alternate{border-left:1px solid var(--rule);padding-left:.8em}
+.alternate small{display:block;font-style:italic;color:var(--gold);line-height:1.24;margin-bottom:.3em}
+.edit{margin:.75em 0;border-left:2px solid var(--rule);padding-left:.8em}
+.edit p{margin:.18em 0;color:var(--dim);font-size:.92em}
+.edit strong{color:var(--gold);font-weight:500}
+.rule{margin:1em 0}
+.rule b{color:var(--gold)}
+.wide{max-width:47em;margin:auto}
+.end{font-size:1.1em}
+.archive{display:flex;flex-wrap:wrap;justify-content:space-between;font-size:.86em;gap:.7em;margin-top:1em}
+table{width:100%;border-collapse:collapse;font-size:.86em}
+td,th{padding:.33em .15em;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{color:var(--gold)}
+td:last-child{padding-left:.65em}
+@media(max-width:1110px){
+.layout{grid-template-columns:24% 52% 24%}.scene{padding:1.05em}.side{padding:.7em;font-size:.8em}.side .line{gap:.3em}
+}
+@media(max-width:920px){
+.layout{grid-template-columns:1fr 1fr}.scene{grid-column:1/-1;grid-row:1}.reader{display:block}.index{position:static;max-height:12em;margin-bottom:.6em}.book{padding:1.1em}.side{font-size:.9em}
+}
+@media(max-width:600px){
+.layout{display:flex;flex-direction:column}.scene{order:-1}.panel{width:100%}.scene,.oath,.book{padding:1em}.front{margin-top:.3em}nav{gap:.42em 1em}nav a:first-child{width:100%}.line{flex-wrap:wrap}.lead h1{font-size:2.6rem}.kicker{font-size:.8em}
+}
+.council{padding:1.15em 1.3em}
+.council h1{margin:.35em 0}
+.council .notes{margin:.5em 0 .9em}
+.roster{display:flex;justify-content:center;align-items:start;gap:2%;margin:1em auto .8em}
+.advisor{width:23.5%;display:block;text-decoration:none;text-align:center;color:var(--paper);font-size:.89em;line-height:1.18}
+.advisor img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 25%;filter:grayscale(1) contrast(1.05)}
+.portrait{display:block;width:85%;max-width:122px;margin:0 auto .6em;border:3px solid var(--tint);padding:3px;background:#0b1528;box-shadow:0 3px 7px #0005}
+.advisor b,.advisor i,.advisor small{display:block}
+.advisor small{color:var(--tint);font-size:.89em;margin:.25em 0}
+.advisor i{font-size:.88em}
+.advisor:hover .portrait,.advisor.chosen .portrait{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold),0 0 14px #f4ba4e66}
+.chosen b{color:var(--gold)}
+.away img{opacity:.55}
+.briefing{border-top:1px solid var(--rule);padding:.55em 0 .1em}
+.briefing h3{text-align:center;font-size:1.07em;margin:.1em 0 .4em}
+.briefing .choice{font-size:.92em;line-height:1.16;padding:.42em .68em}
+.briefing .choice small{display:block;font-size:.88em;margin-top:.22em;line-height:1.23}
+.briefing .choice b{color:var(--gold)}
+.briefing a:hover b{color:inherit}
+.briefing .locked{color:var(--dim);border-color:var(--line);background:#0001}
+.briefing .locked b{color:inherit}
+.council .archive{border-top:1px solid var(--rule);padding-top:.68em;align-items:center}
+.council .skip{font-weight:bold;font-size:1.08em}
+@media(max-width:1110px){.council{padding:1em .74em}.advisor{font-size:.81em}}
+@media(max-width:580px){.roster{flex-wrap:wrap;row-gap:1em}.advisor{width:46%;font-size:.9em}.portrait{max-width:92px}}
+@media print{body{color:black;background:white;font-size:12pt}nav,footer,.index,.actions,.archive{display:none}.reader,.layout{display:block}.book,.panel{background:white;border:0}*{color:black!important;background:transparent!important;box-shadow:none!important}h2,h3{break-after:avoid}.edit{break-inside:avoid}}
+#musicToggle{background:none;border:0;padding:0;color:var(--gold);font-size:.95em}
+
+#openGuide,#guide button{border:0;background:none;color:var(--gold);padding:0}
+#openGuide:hover,#guide button:hover{color:white}
+html:has(#guide[open]){overflow:hidden}
+#guide{width:min(94vw,40em);max-height:88vh;max-height:88dvh;padding:0;overflow:hidden;background:var(--navy);color:var(--paper);border:1px solid var(--rule);box-shadow:0 12px 64px #0009;font-size:.95em}
+#guide[open]{display:flex;flex-direction:column}
+#guide::backdrop{background:#040910c9}
+#guide header,.guide-topics{display:flex;align-items:center;justify-content:space-between;gap:.6em;padding:.65em 1.35em}
+#guide header{border-bottom:1px solid var(--rule)}
+#guide header h2{margin:0;font-size:1.28em}
+#guide .dismiss{font-size:.92em;padding:.35em 0}
+.guide-topics{background:#081528;justify-content:space-around;border-bottom:1px solid var(--line);padding-block:0;gap:.15em}
+#guide .guide-topics button{flex:1;align-self:stretch;border-bottom:2px solid transparent;padding:.67em .1em;line-height:1.2}
+#guide .guide-topics button[aria-pressed=true]{color:white;border-color:var(--gold)}
+.guide-body{padding:1em 1.45em 1.4em;min-height:0;overflow:auto;overscroll-behavior:contain}
+.guide-body:focus-visible{outline:1px solid var(--gold);outline-offset:-2px}
+#guide h3{margin:0 0 .65em;font-size:1.32em;font-weight:500}
+#guide h4{margin:1em 0 .38em;color:var(--gold);font-variant:small-caps;font-size:1.08em}
+#guide ul{padding-left:1.1em;margin:.55em 0}
+#guide li+li{margin-top:.4em}
+#guide p{margin-block:.55em}
+#guide .guide-ko{color:var(--ko)}
+#guide .notes{color:var(--paper);font-size:.97em}
+#guide table b{color:var(--gold)}
+#guide details{margin:.65em 0}
+@media(max-width:600px){#guide header,.guide-body{padding:.75em 1em}.guide-topics{padding-inline:.4em;font-size:.9em}#guide table{font-size:.79em}}
+button.choice{width:100%;text-align:left}
+.passage{margin-top:.64em;scroll-margin-top:1em;outline:none}
+.plan dt{color:var(--gold);margin-top:.85em}
+.plan dd{margin:0}
+.plan table{margin-top:1em;line-height:1.35}
+.plan .sub{color:var(--dim);font-size:.92em}
+.plan .ko{color:var(--ko)}.plan .psl{color:#6ad87c}.plan .pl{color:#f4d367}
+.plan .nl{color:#ff91a9}.plan .r{color:#ffa5df}.plan .nn{color:#33c9e6}.plan .pdr{color:#c3ccd4}
+.plan .pis{background:#1a2973;color:white;padding:0 .2em}
+@media(max-width:680px){.plan table,.plan tbody,.plan tr,.plan td{display:block}.plan thead{display:none}.plan td{padding:.2em 0;border:none}.plan td:first-child{font-weight:bold;color:var(--gold)}.plan tr{margin:1em 0}}
+</style></head>
+<body>
+<nav aria-label="Braunov"><a href="#start">Braunov　·　VI</a><button type="button" id="openGuide" aria-haspopup="dialog" aria-controls="guide" title="Jak działa państwo i KO?">Przewodnik</button><a href="#prolog1">Przysięga</a><a href="#gra">Rozegraj</a><a href="#tekst">Cały scenariusz</a><a href="#reguly">Warunki</a><a href="#zmiany">Co się zmieniło</a><button id="musicToggle" type="button" aria-pressed="false">Muzyka wył.</button></nav>
+<dialog id="guide" aria-labelledby="guide-title">
+ <header>
+  <h2 id="guide-title">Przewodnik</h2>
+  <form method="dialog"><button type="submit" class="dismiss">Zamknij ×</button></form>
+ </header>
+ <div class="guide-topics" role="group" aria-label="Tematy przewodnika">
+  <button type="button" aria-controls="guide-ko" aria-pressed="true" autofocus>Jak działa KO</button>
+  <button type="button" aria-controls="guide-vote" aria-pressed="false">Wybory</button>
+  <button type="button" aria-controls="guide-state" aria-pressed="false">Ustrój RP</button>
+ </div>
+ <div class="guide-body" tabindex="0" role="region" aria-label="Treść przewodnika">
+  <section id="guide-ko" aria-labelledby="guide-ko-title">
+   <h3 id="guide-ko-title">Kto podejmuje decyzje w <span class="guide-ko">KO</span>?</h3>
+   <p>W grze kierujesz całą Koalicją Obywatelską. Donald Tusk zaczyna kampanię jako jej przewodniczący. Kiedy czytasz „nasz klub”, chodzi o parlamentarzystów KO. „Nasze koło” to lokalna organizacja członków partii.</p>
+   <h4>Od koła do władz krajowych</h4>
+   <p><b>Przewodniczącego</b> wybierają wszyscy członkowie KO uprawnieni do głosowania. Kieruje partią, reprezentuje ją publicznie i prowadzi obrady jej władz krajowych. Sama zmiana przewodniczącego nie zmienia składu klubu w Sejmie.</p>
+   <p><b>Koła</b> skupiają członków działających razem, zwykle w jednej miejscowości lub dzielnicy. Struktury powiatowe i regionalne koordynują pracę w terenie. To od nich centrala dowiaduje się, czy lokalni działacze poprą zawartą w Warszawie umowę.</p>
+   <p><b>Rada Krajowa</b> uchwala program i wyznacza kierunki działania. <b>Zarząd Krajowy</b> prowadzi bieżące sprawy i wykonuje uchwały. Zasiadają w nim między innymi przewodniczący partii, szef klubu parlamentarnego i przewodniczący regionów.</p>
+   <p><b>Klub parlamentarny</b> uzgadnia stanowisko przed głosowaniem. <b>Samorządowcy</b> sprawują funkcje w gminach, powiatach i województwach. Klub może obiecać pomoc miast, ale o wydatkach gminy decydują jej własne władze.</p>
+   <h4>Cztery frakcje w grze</h4>
+   <p>To uproszczony podział na potrzeby kampanii. Wszystkie cztery grupy działają wewnątrz jednej partii.</p>
+   <ul>
+    <li><b>Liberałowie</b> bronią jawności umów i prawa członków do kontroli władz partii.</li>
+    <li><b>Progresywiści</b> zabiegają o równe traktowanie i udział osób poszkodowanych w rozliczeniach.</li>
+    <li><b>Konserwatyści</b> bronią swobody sumienia i samodzielności wspólnot, także religijnych.</li>
+    <li><b>Samorządowcy</b> chcą, żeby miasta i lokalne koła miały wpływ na zobowiązania podejmowane w ich imieniu.</li>
+   </ul>
+   <p class="notes">Wysokie niezadowolenie zwiększa ryzyko rozłamu. Kiedy grupa odchodzi, jej posłowie zabierają mandaty. Tracisz też dostęp do jej doradcy i wynegocjowanego przez niego poręczenia.</p>
+   <p class="tiny">Podstawy organizacji partii opisuje <a href="https://bip.koalicjaobywatelska.pl/wp-content/uploads/2025/12/KO-2025-10-25-Statut_Koalicji_Obywatelskiej-tekst-jednolity.pdf" target="_blank" rel="noopener noreferrer">Statut Koalicji Obywatelskiej</a>.</p>
+  </section>
+  <section id="guide-vote" aria-labelledby="guide-vote-title" hidden>
+   <h3 id="guide-vote-title">Jak głosy zamieniają się w mandaty?</h3>
+   <p><b>Sejm</b> liczy 460 posłów. W swoim okręgu wybierasz jednego kandydata z jednej listy. Głos pomaga zarazem jego liście zdobyć mandaty i jemu samemu wyprzedzić innych kandydatów na tej liście.</p>
+   <h4>Najpierw próg krajowy</h4>
+   <p>Co do zasady komitet musi uzyskać w kraju co najmniej <b>5%</b> ważnych głosów, a koalicyjny komitet wyborczy <b>8%</b>. Decyduje forma rejestracji komitetu. Samo słowo „Koalicja” w nazwie partii nie przesądza o progu. Komitety mniejszości narodowych mogą po spełnieniu ustawowych warunków skorzystać ze zwolnienia.</p>
+   <h4>Potem podział w okręgu</h4>
+   <p>W każdym okręgu liczy się głosy list dopuszczonych do podziału. Metoda d’Hondta polega na dzieleniu wyniku każdej listy przez 1, 2, 3 i kolejne liczby. Każdy z najwyższych ilorazów daje jeden mandat, aż zabraknie miejsc.</p>
+   <details><summary>Przykład podziału siedmiu mandatów</summary>
+    <p>Trzy listy zdobyły 42 tys., 27 tys. i 16 tys. głosów. Złotym kolorem zaznaczono siedem wyników dających mandaty.</p>
+    <table aria-label="Ilorazy w tysiącach głosów">
+     <thead><tr><th>Lista</th><th>÷ 1</th><th>÷ 2</th><th>÷ 3</th><th>÷ 4</th><th>Mandaty</th></tr></thead>
+     <tbody>
+      <tr><th>A</th><td><b>42</b></td><td><b>21</b></td><td><b>14</b></td><td><b>10,5</b></td><td>4</td></tr>
+      <tr><th>B</th><td><b>27</b></td><td><b>13,5</b></td><td>9</td><td>6,75</td><td>2</td></tr>
+      <tr><th>C</th><td><b>16</b></td><td>8</td><td>5,33</td><td>4</td><td>1</td></tr>
+     </tbody>
+    </table>
+    <p>Na liście A wchodzą cztery osoby z największą liczbą głosów. Kandydat z ostatniego miejsca może więc wyprzedzić lidera listy.</p>
+   </details>
+   <p><b>Senat</b> liczy 100 senatorów. W każdym jednomandatowym okręgu wygrywa kandydat z największą liczbą głosów.</p>
+   <p><b>Prezydenta RP</b> wybieramy bezpośrednio na pięć lat. Do zwycięstwa w pierwszej turze trzeba ponad połowy ważnych głosów. Jeśli nikt jej nie zdobędzie, do drugiej tury przechodzi dwóch najlepszych kandydatów.</p>
+   <p class="notes">W grze wybory już się odbyły. „Poparcie partii” to bieżący sondaż. „Sejm XI kadencji” pokazuje, ilu posłów zasiada dziś w każdym klubie. Spadek poparcia sam w sobie nie odbiera mandatów.</p>
+   <p class="tiny">Zasady podziału mandatów opisuje <a href="https://eli.gov.pl/api/acts/DU/2026/1261/text/O/D20261261.pdf#page=73" target="_blank" rel="noopener noreferrer">Kodeks wyborczy, art. 196–198 i 232–233</a>. Zasady wyboru prezydenta określa <a href="https://www.senat.gov.pl/o-senacie/wybrane-akty-prawne/konstytucja/" target="_blank" rel="noopener noreferrer">art. 127 Konstytucji RP</a>.</p>
+  </section>
+  <section id="guide-state" aria-labelledby="guide-state-title" hidden>
+   <h3 id="guide-state-title">Dlaczego największy klub może być w opozycji?</h3>
+   <p>Wyborcy wybierają posłów. Premier potrzebuje poparcia w Sejmie. Kilka mniejszych klubów może wspólnie utworzyć większość.</p>
+   <div class="notes"><b>Na początku gry</b><p><span class="guide-ko">KO</span> ma 145 mandatów. Wraz z pozostałymi klubami opozycji ma ich 218. PiS, Konfederacja i Konfederacja Korony Polskiej mają łącznie 242. Do odwołania rządu brakuje nam <b>13 głosów</b>.</p></div>
+   <h4>Prezydent i rząd</h4>
+   <p>W pierwszym kroku prezydent desygnuje premiera, a następnie powołuje go wraz z zaproponowanymi ministrami. Premier przedstawia program i prosi Sejm o <b>wotum zaufania</b>. W tym głosowaniu głosów za musi być więcej niż głosów przeciw i wstrzymujących się łącznie. Wymagana jest obecność co najmniej 230 posłów.</p>
+   <p>Rząd prowadzi politykę państwa. Premier kieruje jego pracami. Prezydent może wpływać na gabinet politycznie, ale nie może sam wymienić premiera, który ma poparcie Sejmu.</p>
+   <h4>Dwa różne głosowania</h4>
+   <p><b>Odwołanie ministra.</b> Co najmniej 69 posłów może złożyć taki wniosek. Jeżeli za wotum nieufności zagłosuje co najmniej 231 posłów, prezydent odwołuje ministra. Premier i reszta gabinetu pozostają.</p>
+   <p><b>Zmiana rządu.</b> Co najmniej 46 posłów musi wskazać we wniosku wspólnego kandydata na premiera. Jeżeli poprze go co najmniej 231 posłów, prezydent przyjmuje dymisję rządu i powołuje wybranego przez Sejm premiera. To konstruktywne wotum nieufności. Nie wymaga nowych wyborów.</p>
+   <h4>Sejm, Senat i ustawy</h4>
+   <p>Obradom Sejmu przewodniczy marszałek. Ustawę uchwaloną przez Sejm rozpatruje Senat. Może ją przyjąć bez zmian, wprowadzić poprawki lub odrzucić w całości. Sejm może odrzucić poprawki albo uchwałę Senatu o odrzuceniu ustawy. Senatorowie nie głosują nad wotum nieufności.</p>
+   <p>Przy zwykłej ustawie prezydent może skorzystać z weta. Do jego odrzucenia potrzeba większości 3/5 głosów w obecności co najmniej połowy ustawowej liczby posłów. Przy 460 głosujących to <b>276 głosów</b>. Na początku gry sama koalicja rządowa ma ich o 34 za mało.</p>
+   <p class="notes"><b>Fikcja kampanii.</b> Kongres Narodu i Izba Wspólnot to projekty polityczne w świecie gry. Rząd może uzależnić własne decyzje od ich opinii. Sama umowa koalicyjna nie daje im uprawnień Senatu.</p>
+   <p class="tiny">Podstawą są <a href="https://www.senat.gov.pl/o-senacie/wybrane-akty-prawne/konstytucja/" target="_blank" rel="noopener noreferrer">art. 95–97, 110, 121–122, 146–148 i 154–159 Konstytucji RP</a>.</p>
+  </section>
+ </div>
+</dialog>
+
+<template id="planVI"><article class="book wide plan"><small>TRZYNAŚCIE GŁOSÓW　/　VI　/　SZKIELET DO OCENY</small>
+<h1>Komu zależy na współpracy z nami?</h1>
+<p>W styczniu bronimy głosu kolejarzy. W czerwcu to związani z nimi posłowie <b class="pis">PiS</b> mogą dać nam większość do odwołania ministra.</p>
+<p><a href="#kolej">Rozegraj „O siedem minut” →</a>　·　<a href="#gra">Od pierwszego czytania</a></p>
+<p class="sub">Próba VI wykorzystuje kampanię V i jej panele. Rozwijanie fragmentów w styczniu nie zużywa decyzji. Projekt powiązań poniżej czeka na redakcję scenariusza.</p>
+<h2>Do czego wróci sprawa kolejarzy</h2>
+<dl>
+<dt>Styczeń · Precedens</dt>
+<dd>Braun łączy prawo do rokowań z miejscem w Kongresie. Spór dotyczy kontroli nad związkami. Zmienia sojusze i zaufanie załóg, bez bezpośredniej zmiany gospodarki.</dd>
+<dt>Luty · Ta sama zasada, inny zwycięzca</dt>
+<dd>W cechu w Siedlcach pominięci wyborcy nie mogli odwrócić wyniku. Wygrał narodowiec. Związkowcy z PiS oceniają, czy KO potrafi obronić tę samą zasadę również wtedy, gdy korzysta na niej przeciwnik.</dd>
+<dt>4 czerwca · Cena trzynastego głosu</dt>
+<dd>Dwunastu posłów poprze odwołanie ministra za ingerencję w wybory. Ostatni żąda dowodu, że po odwołaniu ministra załogi będą mogły dokończyć rokowania. Po proteście można wynegocjować gwarancję wypłat, po ugodzie uzyskać poparcie dla wspólnej poprawki. Bez porozumienia zostaje 230 głosów. Odwołanie ministra otwiera spór o przywództwo na prawicy, lecz samo nie odwołuje premiera.</dd>
+<dt>Sierpień · Mandat Teresy Wójcik</dt>
+<dd>Teresa wygrywa powtórzone wybory. Konserwatyści w KO domagają się uznania jej mandatu. Styczniowe stanowisko przesądza, czy poparliśmy prawo zwycięzcy do prowadzenia rokowań, czy tylko do udziału w Kongresie.</dd>
+</dl>
+<h2>Kiedy można poprosić o pomoc</h2>
+<p><b>Dobre relacje oznaczają, że drugiej partii zależy na utrzymaniu współpracy z KO.</b> Może z własnej inicjatywy ostrzec nas przed ruchem rywala, poręczyć umowę lub zaryzykować konflikt wewnętrzny. Nadal ma własny program.</p>
+<p>Przy każdej prośbie sprawdź, czy partner nadal istnieje, ma potrzebne wpływy, chce współpracować i czy nie złamaliśmy konkretnej obietnicy. Jeżeli obietnica wyklucza pomoc, pokaż powód odmowy. Gdy możliwe jest porozumienie za cenę ustępstwa, daj graczowi osobną decyzję.</p>
+<p><b>Przykład.</b> Przy dobrych relacjach z PSL możemy poprosić ludowców o zwołanie wspólnej konferencji gmin. Aby podpisali gwarancję wydatków, musimy jeszcze uzyskać zgodę samych gmin. Bez PSL możemy zebrać własnych prezydentów miast. Nie wypowiedzą się w imieniu wsi.</p>
+<h2>Rok kampanii bez sztywnej liczby tur</h2>
+<dl>
+<dt>Grudzień · Gabinet Brauna</dt>
+<dd>Przysięga → wotum 242 do 218 → osobne wystąpienie Brauna. Premier chce zastąpić Senat Izbą Wspólnot. Do tego czasu obiecuje jej wpływ na projekty rządu. PiS wierzy, że może go odwołać.</dd>
+<dt>Zima · Kto wybiera przedstawicieli</dt>
+<dd>Rząd uznaje wybrane organizacje za reprezentantów całych zawodów. Konflikty o delegatów otwierają rozmowy KO ze związkami, ludowcami i lewicą. Osobno rząd rozstrzyga finansowanie krajowego programu zamówień. Dopiero skutek w skali kraju zmienia gospodarkę.</dd>
+<dt>Wiosna · Kongres i walka o prawicę</dt>
+<dd>Bosak chce powszechnej reprezentacji zawodów. Mentzen broni prawa wystąpienia z izb. Braun oferuje narodowcom wpływ na statut. Po zamknięciu jednodniowego Kongresu przez Nawrockiego premier utrzymuje jego prezydium jako stały organ.</dd>
+<dt>4 i 27 czerwca · Dwa odrębne rozstrzygnięcia</dt>
+<dd>Najpierw głosowanie nad odwołaniem ministra odpowiedzialnego za rejestr. Później walka o stanowisko premiera. Gdy Bosak ani Wolski nie zdobędą 231 głosów, pozostaje Braun. KO jeszcze nie przejmuje władzy.</dd>
+<dt>Lato i jesień · Trzy możliwe rządy</dt>
+<dd>Braun próbuje przejąć nominacje na listy PiS. Bosak daje kierownictwom klubów kontrolę nad dostępem do debaty. Wolski uzależnia pomoc dla gmin od porozumienia z Pałacem. Każdy ruch wywołuje inne prośby o pomoc i inne spory w KO.</dd>
+<dt>13 grudnia · Wniosek opozycji</dt>
+<dd>Przed głosowaniem przypomnieć, którą zmianę ustrojową można jeszcze zatrzymać. Sejm głosuje nad odwołaniem rządu i powołaniem marszałkini Senatu na premierkę. Epilog rozlicza partnerów, którzy przesądzili o wyniku.</dd>
+</dl>
+<h2>Dodatkowe decyzje wynikające z wcześniejszej gry</h2>
+<p class="sub">Każdy wiersz to okazja do osobnej decyzji. Nie wszystkie wystąpią w jednej kampanii. Jeśli warunek nie zachodzi, główny spór nadal można rozegrać. Prośby do różnych partnerów mogą się łączyć.</p>
+<table>
+<thead><tr><th>Sprawa</th><th>Co ją otwiera</th><th>Decyzja i jej dalszy skutek</th></tr></thead>
+<tbody>
+<tr><td>1 · Pełnomocnictwa <b class="psl">PSL</b></td><td>KO uznała samodzielność miast. Ludowcy chcą wspólnie bronić samorządów.</td><td>Poprosić PSL o włączenie wójtów do rozmów. Zgodzić się na ich prawo odmowy lub podpisać deklarację samych miast. Wspólny podpis otwiera 6 i 9C.</td></tr>
+<tr><td>2 · Biura <b class="pl">Polski 2050</b></td><td>KO utrzymała biura powiatowe. Wolontariusze tracą lokale po wyborach.</td><td>Udostępnić lokale pod warunkiem wspólnej obsługi skarg albo oddać je do samodzielnego użytku. Druga opcja wzmacnia niezależność partnera i poprawia relacje z nim.</td></tr>
+<tr><td>3 · Głos nocnej zmiany</td><td>KO zażądała powtórzenia wyborów przed podpisaniem ugody. <b class="r">Razem</b> chce współpracować i ma kontakt z załogą.</td><td>Poprosić Razem o udział podwykonawców w rokowaniach. Jeśli KO udzieli im gwarancji wysłuchania, wrócą z nią jesienią. Bez pomocy prowadzimy samo odwołanie kolejarzy.</td></tr>
+<tr><td>4 · Odmowy ministra</td><td>Dobre relacje z <b class="pl">Polską 2050</b> i działające lokalne biura. Minister odmawia organizacjom wpisu do rejestru.</td><td>Poprosić o zebranie odmów z całego kraju. Partner żąda ochrony danych. Przyjąć warunek albo poprzestać na jawnych sprawach KO. Zbiorcze dowody otwierają 5.</td></tr>
+<tr><td>5 · Warunki trzynastu</td><td>Mamy zbiorcze dowody. Ostatni z trzynastu posłów PiS żąda poufności rozmów.</td><td>Dać mu wgląd w zanonimizowane akta albo ujawnić nazwiska dla wywarcia presji. Poufność otwiera rozmowy o wypłatach lub poprawce. Publikacja łamie obietnicę z 4 i kosztuje nas współpracę Polski 2050. Wtedy negocjacje może wznowić delegat cechu, jeśli obroniliśmy jego wybór w Siedlcach.</td></tr>
+<tr><td>6 · Wspólne poręczenie</td><td>PSL nadal ceni współpracę z KO. Mamy wspólną deklarację z 1. Pałac i Bosak ubiegają się o poparcie ludowców.</td><td>Poprosić PSL o uzależnienie głosów od zgody gmin. Przyjąć warunki lokalne, ogólnokrajowe lub odmówić poręczenia. Decyzję o poparciu podejmuje PSL. Bez wspólnej deklaracji negocjuje samodzielnie.</td></tr>
+<tr><td>7 · Los centrum</td><td><b class="pl">Polska 2050</b> przetrwała i chce nadal współpracować z KO. PSL proponuje federację.</td><td>Zaproponować niezależną umowę o dostępie do anteny albo wspólną umowę z PSL. Jeśli później do Polski 2050 przystąpią liberałowie KO, powstanie Polski Otwartej zamyka powrót Trzeciej Drogi. Słabe relacje z KO zostawiają inicjatywę ludowcom.</td></tr>
+<tr><td>8 · Gwarancja załóg</td><td>Powstała <b class="nl">Zjednoczona Lewica</b>. Załogi mają gwarancję z 3.</td><td>Przekazać załogom protokół z prawem samodzielnego zwołania wysłuchania albo zachować kontrolę w klubie KO. Po amnestii protokół może uratować jedność lewicy.</td></tr>
+<tr><td>9A · Listy PiS</td><td>Braun pozostaje premierem. Obrona wyboru delegata cechu przekonała związkowców z PiS do współpracy. Dochowaliśmy poufności w rozmowach o ministrze.</td><td>Poprosić trzynastu o protokoły z ich okręgów. Zgodzić się na wspólne odwołanie albo prowadzić jawną kampanię KO. Wspólne odwołanie może zatrzymać przejęcie list przez Izbę.</td></tr>
+<tr><td>9B · Debata pod rządami Bosaka</td><td>Po rozpadzie Konfederacji istnieje <b class="nn">Nowa Nadzieja</b>. Mentzen pamięta, że KO broniła dobrowolności składek.</td><td>Poprosić jego klub o podpis pod wnioskiem otwierającym debatę dla organizacji bez poręczenia partii. Zgoda odbiera także kierownictwu KO prawo blokowania własnych krytyków. Bez podpisu można oddać im własny czas.</td></tr>
+<tr><td>9C · Umowy Pałacu</td><td>Rządzi Wolski. PSL chce utrzymać porozumienie z 1. <b class="pdr">Pałac</b> oferuje gminom spłatę długów za wspólną listę.</td><td>Poprosić wójtów o wspólne odrzucenie oferty. Zabezpieczyć ich udział w nadzorze nad funduszem albo zostawić każdej gminie wolną rękę. Jeśli samorządowcy odeszli, ich zgodę trzeba uzyskać osobno.</td></tr>
+<tr><td>10 · Amnestia</td><td>Dawne SLD zabiega o archiwa. Dobre relacje z obecnym klubem lewicy pozwalają negocjować warunki wydania dokumentów.</td><td>Poprosić o wydanie akt partiami i zachować wysłuchania kosztem opóźnienia. Bez porozumienia wraca wybór między pełną amnestią a dalszymi przesłuchaniami.</td></tr>
+<tr><td>11 · Ostatnie wysłuchanie</td><td>Po amnestii Zjednoczonej Lewicy grozi rozłam. Załogi nie otrzymały protokołu z 8.</td><td>Oddać załogom listopadowe wystąpienie KO albo przedstawić kandydatkę. Jeżeli wysłuchanie nie dojdzie do skutku, Razem wychodzi ze wspólnej partii. Gdy powstała Polska Pracująca, ten konflikt odpada.</td></tr>
+<tr><td>12 · Podpisy po rozłamie</td><td><b class="r">Razem</b> odzyskało samodzielność. KO poparła wysłuchania, lecz dawni działacze SLD przyjęli amnestię głosami prawicy. Razem nadal zależy na współpracy z nami.</td><td>Poprosić o poparcie krótkiego mandatu za gwarancję wysłuchania na pierwszym posiedzeniu. Jeśli to KO złamała obietnicę z 3, Razem odmawia kolejnej umowy. Dawny partner Razem głosuje oddzielnie.</td></tr>
+</tbody></table>
+<h2>Próba spójności przed pisaniem scen</h2>
+<p>Do sprawdzenia są zwłaszcza dwie drogi do amnestii. Gdy KO odrzuci warunki z 10, dawne SLD może poszukać większości na prawicy, jeśli ma jej obietnicę ochrony urzędników. Gdy zabraknie głosów, amnestia upada i sprawy 11–12 nie występują. Przyjęcie amnestii bez głosów KO pozwala sprawdzić, czy Razem po rozłamie nadal zechce z nami negocjować.</p>
+<ul>
+<li><b>Jedna różnica.</b> Przy tych samych biurach i dobrych relacjach porównać dochowanie poufności i jej złamanie. Po zdradzie Polska 2050 sama szuka sojusznika. Gracz ma zobaczyć dlaczego.</li>
+<li><b>Partner bez KO.</b> Sprawdzić drogę PSL do federacji bez pomocy gracza i drogę KO do grudnia bez przychylności centrum. Dobre relacje z jednym partnerem nie zobowiązują drugiego.</li>
+<li><b>Zmiana klubu.</b> Po zjednoczeniu sprawdzić, kto może wykonać dawną obietnicę. Po rozłamie ustalić, komu KO dochowała słowa. Nie kopiować jednej oceny relacji na wszystkich następców.</li>
+<li><b>Więcej decyzji w pojedynczej grze.</b> V miała 47 decyzji fabularnych. Policzyć wybory na pełnych drogach A, B i C po połączeniu szkiców. Osobno policzyć prośby, odmowy i nowe negocjacje. Nie zaliczać przeczytanych komunikatów ani przycisku „Dalej”.</li>
+</ul>
+<p class="sub">Do ustalenia po próbie pozostają konkretne progi, koszty, odstępy między naradami i rachunek głosów. Nie ma jeszcze pełnego scenariusza VI.</p>
+<p><a href="24-Wnioski-po-alfie.md">Uwagi po alfie</a>　·　<a href="23-Plan-VI.html">Wcześniejszy plan</a>　·　<a href="21-Rok.html">Grywalna V</a></p>
+</article></template>
+<main id="screen" class="wrap" tabindex="-1"></main>
+<noscript>Włącz JavaScript, aby otworzyć scenariusz. Plik 21-Rok.js powinien być obok tego dokumentu.</noscript>
+<footer>Polska 2027–2028　·　Historia alternatywna　·　<a href="#zrodla">Źródła</a>　<a href="#kolej">O siedem minut</a>　<a href="21-Rok.html#gra">Redakcja V</a>　<a href="../../START.html">Projekt</a></footer>
+<script src="21-Rok.js"></script>
+<script>
+'use strict';
+const opening=[
+ [
+  "<figure>\n      <img src=\"fotografie/tusk-cabinet.jpg\" alt=\"Trzeci rząd Donalda Tuska, 2023\" loading=\"lazy\">\n      <figcaption><a href=\"https://commons.wikimedia.org/wiki/File:Third_Government_of_Donald_Tusk.jpg\">Trzeci rząd Donalda Tuska, 2023</a> · KPRM · <a href=\"https://creativecommons.org/licenses/by/3.0/pl/\">CC BY 3.0 PL</a></figcaption>\n    </figure>",
+  "„Obejmując urząd Prezesa Rady Ministrów, uroczyście przysięgam…”",
+  "Przekazanie władzy",
+  "Już w noc wyborczą wiedzieliśmy, że oddamy władzę. Przez następne siedem tygodni z pewną satysfakcją obserwowaliśmy, jak trzy zwycięskie ugrupowania usiłują ustalić, komu właściwie mamy ją oddać.",
+  "Dziś, w czwartą rocznicę zaprzysiężenia naszego rządu, prezydent Karol Nawrocki odbiera przysięgę od nowego premiera."
+ ],
+ [
+  "<figure>\n      <img src=\"fotografie/sejm-chamber.jpg\" alt=\"Sala posiedzeń Sejmu, 2023\" loading=\"lazy\">\n      <figcaption><a href=\"https://commons.wikimedia.org/wiki/File:Sejm_Sala_Plenarna_AB.jpg\">Sala posiedzeń Sejmu, 2023</a> · Andrzej Barabasz · <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a></figcaption>\n    </figure>",
+  "„…że dochowam wierności postanowieniom Konstytucji i innym prawom Rzeczypospolitej Polskiej…”",
+  "Pierwszy tydzień",
+  "Kiedy na pierwszym posiedzeniu Sejmu część posłów PiS odmówiła poparcia własnemu kandydatowi na marszałka, z naszych ław długo oklaskiwano buntowników.",
+  "Po przerwie na ich wniosek niemal cały klub Prawa i Sprawiedliwości zagłosował za Krzysztofem Bosakiem."
+ ],
+ [
+  "<figure>\n      <img src=\"fotografie/kaczynski.jpg\" alt=\"Jarosław Kaczyński w Sejmie, 2016\" loading=\"lazy\">\n      <figcaption><a href=\"https://commons.wikimedia.org/wiki/File:Jaros%C5%82aw_Kaczy%C5%84ski_przemawia_w_Sejmie_RP.jpg\">Jarosław Kaczyński w Sejmie, 2016</a> · Krzysztof Białoskórski, Sejm RP · <a href=\"https://creativecommons.org/licenses/by/2.0/\">CC BY 2.0</a></figcaption>\n    </figure>",
+  "„…a dobro Ojczyzny oraz pomyślność obywateli…”",
+  "Okręgi",
+  "Kiedy upadł pomysł utworzenia mniejszościowego gabinetu PiS, Jarosław Kaczyński opowiedział się za ponownymi wyborami. W ciągu dwóch dni większość zarządów okręgowych jego partii zażądała wznowienia rokowań z obiema Konfederacjami.",
+  "Odpisy uchwał przesłano prezydentowi. Dalsze rokowania odbywały się już w Pałacu."
+ ],
+ [
+  "<figure>\n      <img src=\"fotografie/sejm-chamber.jpg\" alt=\"Sala posiedzeń Sejmu, 2023\" loading=\"lazy\">\n      <figcaption><a href=\"https://commons.wikimedia.org/wiki/File:Sejm_Sala_Plenarna_AB.jpg\">Sala posiedzeń Sejmu, 2023</a> · Andrzej Barabasz · <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a></figcaption>\n    </figure>",
+  "„…będą dla mnie zawsze najwyższym nakazem.”",
+  "Załącznik do umowy",
+  "Nasza prasa doliczyła się w PiS dwudziestu trzech posłów, którzy wykluczyli udział w rządzie ze skrajną prawicą. Przed południem przyjechali do Warszawy przedstawiciele wszystkich ich okręgów.",
+  "Przywieźli ze sobą dyrektorów zakładów, delegacje załóg i rozkład dostaw taboru na dziesięć lat. Na rokowania w sprawie składu rządu nie zostali."
+ ],
+ [
+  "<figure>\n      <img src=\"fotografie/sejm-wiejska.jpg\" alt=\"Wejście do Sejmu, 2007\" loading=\"lazy\">\n      <figcaption><a href=\"https://commons.wikimedia.org/wiki/File:Sejm_rp_front_20070103.jpg\">Wejście do Sejmu, 2007</a> · Piotr Waglowski · <a href=\"https://creativecommons.org/publicdomain/mark/1.0/\">Domena publiczna</a></figcaption>\n    </figure>",
+  "„Tak mi dopomóż Bóg.”",
+  "Podział tek",
+  "PiS obejmie większość ministerstw. Konfederacja oprócz fotela marszałka otrzyma resort finansów. Klubowi, który odmówił wejścia do każdego z dwóch poprzednich gabinetów proponowanych przez prawicę, przypadły dwie teki.",
+  "Jeden z jego posłów przygotuje obrady Kongresu Narodu. Drugi właśnie kończy składać przysięgę."
+ ],
+ [
+  "<figure>\n      <img src=\"fotografie/grzegorz-braun.jpg\" alt=\"Grzegorz Braun, 2024\" loading=\"lazy\">\n      <figcaption><a href=\"https://multimedia.europarl.europa.eu/en/photo/polish-meps-official-portraits-10th-parliamentary-term_20240624_BRAUN_Grzegorz_PL_004\">Grzegorz Braun, 2024</a> · © Unia Europejska, Parlament Europejski · <a href=\"https://multimedia.europarl.europa.eu/en/photo/polish-meps-official-portraits-10th-parliamentary-term_20240624_BRAUN_Grzegorz_PL_004\">Warunki PE</a></figcaption>\n    </figure>",
+  "",
+  "13 grudnia 2027",
+  "Bez 52 posłów Konfederacji Korony Polskiej pozostałym partiom prawicy zostaje 190 głosów. Jej przewodniczący oświadczył, że jeżeli premierem będzie ktokolwiek inny, z przyjemnością zasiądzie w ławach opozycji.",
+  "Jutro wotum zaufania. Zaraz po nim mamy odebrać od premiera projekt nowej konstytucji."
+ ]
+];
+const screenEl=document.getElementById('screen');
+const escape=t=>String(t).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+const palette=Object.fromEntries(Object.entries(parties).map(([k,v])=>[v[0],k]));
+Object.assign(palette,{'Koalicja Obywatelska':'KO','Koalicji Obywatelskiej':'KO','Prawa i Sprawiedliwości':'PS','Konfederacji Korony Polskiej':'KKP','Konfederację Korony Polskiej':'KKP','Konfederacji':'KF','Rozwoju Plus':'RP','Nowej Lewicy':'NL','Polski 2050':'PL','Polskę 2050':'PL','Zjednoczonej Lewicy':'ZL','Ruchu Obywatelskiego':'RO','Unii Narodowej':'UN','Ruchu Narodowego':'RN','Porozumienie dla Rzeczypospolitej':'PdR','Porozumienia dla Rzeczypospolitej':'PdR','Blok Prezydencki':'PdR'});
+const reParty=new RegExp('(?<![\\p{L}\\d])('+Object.keys(palette).sort((a,b)=>b.length-a.length).join('|')+')(?![\\p{L}\\d])','gu');
+function ink(k,label=parties[k][0]){
+  if(k==='RN')return '<span class="national" style="color:'+parties[k][1]+'">'+escape(label)+'</span>';
+  const dark=k==='PS';
+  return '<span style="'+(dark?'background:'+parties[k][1]+';padding:0 .13em;color:white':'color:'+parties[k][1])+'">'+escape(label)+'</span>';
+}
+const paint=t=>escape(t).replace(reParty,m=>ink(palette[m],m));
+const para=t=>'<p>'+paint(t)+'</p>';
+const line=(a,b)=>'<div class="line"><span>'+a+'</span><span>'+b+'</span></div>';
+const link=(url,str)=>'<a href="#'+url+'">'+str+'</a>';
+const caps=t=>'<div class="kicker">'+t+'</div>';
+const panel=(str,cl='wide')=>'<section class="panel '+cl+'">'+str+'</section>';
+const chapter=(id,sub,title,txt)=>'<section id="part-'+id+'" class="chapter">'+caps(sub)+'<h2>'+paint(title)+'</h2>'+txt+'</section>';
+const details=(summary,txt)=>'<details><summary>'+summary+'</summary>'+txt+'</details>';
+const railwayTrial={"sections":[{"text":["Rząd Brauna uznał, że w sporze o zaległe pensje kolejarzy będzie rozmawiał wyłącznie z delegatem wybranym na Kongres Narodu. Po raz pierwszy od wyniku wyborów do Kongresu zależy, kto może podpisać umowę płacową w imieniu całej załogi."],"more":"Dlaczego kolejarze zwrócili się do nas?"},{"text":["W Gdańsku zarząd związku zamknął głosowanie siedem minut przed przyjazdem nocnej zmiany. Jej głosy wystarczyłyby do zmiany wyniku. Wybrany pod ich nieobecność przewodniczący zgodził się już rozłożyć wypłatę zaległości na raty.","Minister odrzucił skargę załogi. Teresa Wójcik, dyżurna ruchu, prosi nas o zwołanie sejmowej komisji, przed którą minister musiałby uzasadnić odmowę. Zarząd ostrzega, że powtórzenie wyborów opóźni wypłatę pierwszej raty."],"more":"Jak zareagowali posłowie PiS?"},{"text":["Trzynastu posłów PiS związanych z „Solidarnością” obawia się, że minister zastosuje tę samą zasadę w kopalniach i hutach. Zgodzili się z nami rozmawiać o ograniczeniu jego uprawnień. Dzieli nas sprawa wypłat.","Opozycja ma 218 głosów. Gdyby cała trzynastka poparła wniosek o odwołanie ministra, mielibyśmy wymagane 231."]}],"options":[{"text":"Wezwijmy ministra przed komisję. Zażądajmy nowych wyborów, zanim delegat podpisze ugodę.","reply":"Załoga odkłada podpisanie ugody. Teresa prosi o dopuszczenie podwykonawców do rokowań. Jeśli Razem chce z nami współpracować, możemy poprosić partię o ich zorganizowanie. Posłowie PiS żądają terminu wypłat, zanim poprą odwołanie ministra."},{"text":"Zabiegajmy o wypłatę pierwszej raty teraz. Powtórzmy wybory wyłącznie na Kongres.","reply":"Przewodniczący podpisał ugodę i kolej wypłaciła pierwszą ratę. Posłowie PiS proponują wspólną poprawkę rozdzielającą wybór delegatów na Kongres od rokowań płacowych. Nocna zmiana odmawia nam poparcia w sporze o reprezentację podwykonawców."}]};
+// Fragment ładowany w szablonie V po utworzeniu scen i funkcji formatujących.
+const rail=scenes['02'];
+rail.sections=railwayTrial.sections;
+rail.text=rail.sections.flatMap(section=>section.text.map(text=>({text,when:''})));
+rail.steps[0].options.forEach((option,i)=>{
+ Object.assign(option,railwayTrial.options[i]);
+ // Porozumienie w jednym zakładzie nie wpływa na koniunkturę kraju.
+ option.changes=option.changes.filter(change=>change!=='G+');
+});
+
+function passages(sc,notes,options,impactHtml){
+ const last=sc.sections.length-1;
+ let body='';
+ for(let i=last;i>=0;i--){
+  const section=sc.sections[i];
+  const action=i===last
+   ?impactHtml+'<div class="block">'+caps('Stanowisko KO')+options+'</div>'
+   :'<button type="button" class="choice" aria-controls="part-'+(i+1)+'">'+paint(section.more)+'</button>';
+  const content=section.text.map(para).join('')+action+body;
+  body=i?'<div class="passage" id="part-'+i+'" hidden tabindex="-1">'+content+'</div>':content;
+ }
+ return notes+body;
+}
+
+// Odczytanie akapitu nie uruchamia render(), nie zmienia zapisu ani muzyki.
+screenEl.addEventListener('click',event=>{
+ const button=event.target.closest('button[aria-controls]');
+ if(!button)return;
+ const paragraph=document.getElementById(button.getAttribute('aria-controls'));
+ if(!paragraph||!paragraph.hidden)return;
+ button.remove();
+ paragraph.hidden=false;
+ paragraph.focus({preventScroll:true});
+ const box=paragraph.getBoundingClientRect();
+ if(box.bottom>window.innerHeight||box.top<0)
+  paragraph.scrollIntoView({block:box.height>window.innerHeight*.8?'start':'nearest'});
+});
+
+const seq=[...Object.values(scenes)].sort((a,b)=>a.key.localeCompare(b.key));
+const choices=Object.fromEntries(seq.flatMap(sc=>sc.steps.flatMap(k=>k.options.map(a=>[a.flag,a.text]))));
+const labels={A:'Braun pozostaje',B:'Rząd Bosaka',C:'Gabinet Wolskiego',unia:'Powstała Unia Narodowa',minister:'Odwołano ministra',pp:'Powstała Polska Pracująca',zl:'Powstała Zjednoczona Lewica',ro:'KO zmieniła się w Ruch Obywatelski',alarmL:'Ultimatum liberałów',alarmP:'Ultimatum progresywistów',alarmK:'Ultimatum konserwatystów',alarmS:'Ultimatum samorządowców'};
+const when=t=>t.split('&').map(k=>(k.startsWith('!')?'Brak warunku • ':'')+(labels[k.replace('!','')]||choices[k.replace('!','')]||k)).join(' + ');
+function effect(token){
+ const [a,b]=token.split('>');
+ if(b)return ink(a)+' → '+ink(b)+' (0,6 pkt proc.)';
+ if(a[0]==='G')return 'gospodarka '+(a[1]==='+'?'+1':'−1');
+ return frakcje[a[1]]+' '+(a[0]==='+'?'↑':'↓');
+}
+function front(){
+ return panel('<img class="cover" src="fotografie/sejm-chamber.jpg" alt="Sala posiedzeń Sejmu"><div class="lead">'+
+ caps('Próba VI　 /　 13 XII 2027 – 13 XII 2028')+'<h1>Trzynaście głosów</h1>'+
+ para('Cztery lata temu PiS zajęło pierwsze miejsce, a my utworzyliśmy rząd. Tym razem pierwsze miejsce przypadło nam.')+
+ para('Nawet z głosami Razem mamy 218 mandatów. Prawica ma 242.')+
+ '<div class="actions">'+link('prolog1','Przechodzimy do opozycji →')+link('tekst','Czytaj wszystkie warianty')+'</div>'+
+ '<div class="tiny">24 tury　·　47 decyzji i 23 narady　·　12 zakończeń</div><div class="archive">'+link('gra','Pomiń przysięgę')+link('gra/00~','Pierwsza narada')+link('zmiany','Szkielet VI')+'<a href="../../Mockupy/Podglad/Wyniki-wyborow.html#wyniki">Wyniki 2027 w demie IV ↗</a></div></div>','front');
+}
+function oath(i){
+ const [photo,verse,title,...ps]=opening[i-1];
+ const next=i<6?'prolog'+(i+1):'gra';
+ return panel(caps('Warszawa　 /　 13 grudnia 2027　 /　 '+i+' z 6')+'<h1>'+title+'</h1>'+photo.replace(/<figcaption>[\s\S]*?<\/figcaption>/,'')+ps.map(para).join('')+
+ (i===6?'<h2>Grzegorz Braun premierem Rzeczypospolitej Polskiej</h2>':'')+
+ '<a class="choice" href="#'+next+'">'+(verse||'14 grudnia　·　Wotum zaufania →')+'</a>',i===6?'oath final':'oath');
+}
+const mood=(n)=>n===null?'<i class="bad">po rozłamie</i>':n<2?'<i class="good">spokojni</i>':n===2?'<i class="warn">zaniepokojeni</i>':n<5?'<i class="bad">niezadowoleni</i>':'<i class="bad">w buncie</i>';
+const funds=['załamanie','recesja','przestoje','spowolnienie','stabilna','ożywienie','wzrost','dobra','rozkwit'];
+function economy(g){
+ const tone=v=>v<0?'bad':v>0?'good':'warn';
+ const ticks=funds.map((_,i)=>'<span class="'+tone(i-4)+(i===g+4?' now':'')+'"></span>').join('');
+ return '<section class="economy"><h2>Gospodarka</h2><strong class="'+tone(g)+'">'+funds[g+4]+'</strong><div class="cycle" aria-hidden="true">'+ticks+'</div></section>';
+}
+// Następcy klubów zajmują miejsce poprzedników na liście partnerów KO.
+const partners=['PL','POt','WD','PSL','NL','PaP','ZL','R','PP','SR','CH','RP','PS','NN','KF','PdR','RN','UN','KKP'];
+const relationTone={'dobre':'good','rozmowy':'warn','ostrożne':'warn','chłodne':'bad','napięte':'bad','wrogie':'bad'};
+const date=s=>{
+ const month=[1,3,5,7,9,11,14,16,18,19,21,22,24].findIndex(last=>s.t<=last);
+ return daty[month]+(month?' 2028':'');
+};
+function relation(f,k){
+  if(k==='PdR'||k==='KKP'||k==='UN'||k==='RN')return 'wrogie';
+  if(k==='PS')return f.trzynastu||f.oferty?'rozmowy':'napięte';
+  if(k==='PSL')return f.przed||f.miasta?'dobre':f.pslP||f.ujawniamy?'napięte':'ostrożne';
+  if(k==='PL'||k==='POt')return f.lib?'chłodne':f.radio||f.poradnia?'dobre':'ostrożne';
+  if(k==='R'||k==='ZL'||k==='PP'||k==='NL')return f.zwloka||f.teresa?'dobre':f.wylacznosc?'napięte':'rozmowy';
+  if(k==='KF'||k==='NN')return f.wolnosc?'rozmowy':'napięte';
+  if(k==='RP')return f.przemysl?'dobre':'rozmowy';
+  return 'chłodne';
+}
+function impact(old,next,story=false,event=false){
+ const rows=[];
+ function arrow(name,d,inverse=false){
+  if(!d)return;
+  const good=(d>0)!==inverse;
+  rows.push('<span><strong class="'+(good?'good':'bad')+'" aria-label="'+(d>0?'Wzrost':'Spadek')+'">'+(d>0?'↑':'↓')+'</strong>'+escape(name)+'</span>');
+ }
+ arrow('Gospodarka',next.g-old.g);
+ for(const k in frakcje)if(old.n[k]!=null&&next.n[k]!=null)
+  arrow('Niezadowolenie · '+frakcje[k],next.n[k]-old.n[k],true);
+ const scale=['wrogie','napięte','chłodne','ostrożne','rozmowy','dobre'];
+ for(const k of partners)if(old.clubs[k]&&next.clubs[k])
+  arrow('Relacje · '+parties[k][0],scale.indexOf(relation(next.f,k))-scale.indexOf(relation(old.f,k)));
+ if(story)rows.push('<span class="story">Istotne fabularnie</span>');
+ return rows.length?'<span class="impact'+(event?' event':'')+'">'+rows.join('')+'</span>':'';
+}
+function eventImpact(s){
+ return s.beforeEvent&&!s.step?impact(s.beforeEvent,beforeEvent(s),false,true):'';
+}
+function preview(s,o){
+ const old=beforeEvent(s),next=beforeEvent(s);
+ if(o.flag)next.f[o.flag]=true;
+ for(const token of o.changes)if(!token.includes('>'))shift(next,token);
+ return impact(old,next,!!o.flag&&o.changes.length<=1);
+}
+function choice(url,text,hint){
+ return '<a class="choice'+(hint?' hinted':'')+'" href="#gra/'+url+'">'+text+hint+'</a>';
+}
+function aside(s){
+ const f=s.f, mine=party(s,'ko'), num=seats(s),ids=Object.keys(num).sort((a,b)=>num[b]-num[a]);
+ const pm=s.route==='C'?'Jan Wolski (bezpartyjny)':s.route==='B'?'Krzysztof Bosak ('+ink(party(s,'bos'))+')':'Grzegorz Braun ('+ink(party(s,'bra'))+')';
+ const rel=k=>relation(f,k);
+ const label=k=>({KKP:'Konfederacja Korony Polskiej',SR:'Samorządna RP',CH:'Chadecja',RO:'Ruch Obywatelski'})[k]||parties[k][0];
+ const relations=partners.filter(k=>k!==mine&&num[k]>0).map(k=>{
+   const state=rel(k);
+   return line(ink(k,label(k)),'<i class="'+relationTone[state]+'">'+state+'</i>');
+ }).join('');
+ const polls=ids.slice().sort((a,b)=>s.poll[b]-s.poll[a]).concat('inni');
+ const left=panel('<h2>'+date(s)+'</h2><strong>'+ink(mine,mine==='KO'?'Koalicja Obywatelska':parties[mine][0])+'</strong><br><i>'+(f.stol?'Opozycja przy stole Pałacu':f.fotel&&!f.kolegium?'Opozycja z prawem weta':'W opozycji')+'</i><span class="info">Przywództwo partii</span>Donald Tusk'+(f.ro?'<br><i>Pod kontrolą komitetów</i>':'')+
+ '<h2>Nastroje frakcji</h2>'+Object.entries(frakcje).map(([k,v])=>line(v,mood(s.n[k]))).join('')+
+ '<h2>Relacje z partiami</h2>'+relations+
+ (f.td?'<p class="tiny">Trzecia Droga • dwa odrębne kluby</p>':'')+
+ economy(s.g),'side');
+ const right=panel('<h2>Władze RP</h2><span class="info">Prezydent</span>Karol Nawrocki (bezpartyjny)<span class="info">Premier</span>'+pm+
+ '<h2>Poparcie partii</h2>'+polls.map(k=>line(ink(k,label(k)),(s.poll[k]/10).toFixed(1).replace('.',',')+'%')).join('')+
+ '<h2>Sejm XI kadencji</h2><div class="bar">'+ids.map(k=>'<b style="background:'+parties[k][1]+';flex:'+num[k]+'"></b>').join('')+'</div>'+
+ ids.map(k=>line(ink(k,label(k)),num[k])).join('')+line('Ogółem','460'),'side');
+ return [left,right];
+}
+function voteHtml(v){
+ return '<div class="block">'+caps(v.label)+'<h2>'+v.total+' głosów za</h2>'+details('Kto poparł',Object.entries(v.rows).map(([k,n])=>line(paint(k),n)).join(''))+'</div>';
+}
+function forecastHtml(v){
+ return '<table><thead><tr><th>Delegacja</th><th>Za</th><th>Warunek</th></tr></thead><tbody>'+v.votes.map(w=>'<tr><td>'+ink(w.u)+' · '+w.n+'</td><td>'+(w.yes?w.n:'—')+'</td><td>'+paint(w.reason)+'</td></tr>').join('')+'</tbody></table>';
+}
+function closing(s,path,journal){
+ const [title,...body]=endings[s.end];
+ const earned=badges.filter(([,,check])=>check(s));
+ return panel(caps('13 grudnia 2028　 /　 '+rywali(s)+'　 /　 '+s.end)+
+ '<h1>'+title+'</h1>'+s.votes.map(voteHtml).join('')+
+ '<p class="cap">'+(s.f.win?'Sejm wybrał nową premierkę.':'Wniosek upadł.')+'</p><div class="end block">'+body.map(para).join('')+'</div>'+
+ (earned.length?'<h2 class="block">Osiągnięcia</h2>'+earned.map(([n,d])=>'<h3>'+n+'</h3>'+para(d)).join(''):'')+
+ details('Protokół imienny grup poselskich',forecastHtml(s.final))+
+ '<div class="actions">'+link('gra','Nowa próba')+link('gra/'+path.slice(0,-1),'Wróć do głosowania')+'</div>'+link('finaly','Pozostałe zakończenia')+historyLinks(journal),'scene wide');
+}
+function rywali(s){return rywale[s.route]||'Braun'}
+function historyLinks(journal){
+ return details('Wróć do wcześniejszej decyzji',journal.map(([url,id,text])=>'<p>'+link('gra/'+url,id+'　'+escape(text))+'</p>').join(''));
+}
+function council(s,path,journal,selected){
+ const prefix=path.slice(0,-1), available=Object.keys(advisors).filter(k=>retained(s,k));
+ const active=available.includes(selected)?selected:available.find(k=>duties(s,k).some(d=>!d.blocked))||available[0];
+ const roster=available.map(k=>{
+   const a=advisors[k],busy=s.ready[k]>s.t;
+   const state=busy?(s.ready[k]>23?'W delegacji':'Po turze '+s.ready[k]):'Do dyspozycji';
+   return '<a href="#gra/'+path+k+'" style="--tint:'+a.color+'" class="advisor'+(busy?' away':'')+(active===k?' chosen':'')+'"'+(active===k?' aria-current="true"':'')+'>'+
+     '<span class="portrait"><img src="fotografie/'+a.photo+'.jpg" alt=""></span><b>'+a.name.replace(' ','<br>')+'</b><small>'+frakcje[k]+'</small><i class="'+(busy?'warn':'good')+'">'+state+'</i></a>';
+ }).join('');
+ const jobs=active?duties(s,active).map(d=>{
+   const desc='<b>'+d.name+'</b><small>'+(d.blocked||d.desc)+'</small>';
+   return d.blocked?'<div class="choice locked">'+desc+'</div>':choice(prefix+d.id,desc,preview(s,{changes:[(d.id===active?'-':'+')+active]}));
+ }).join(''):'';
+ const brief=active?'<div class="briefing"><h3>'+frakcje[active]+'　·　'+mood(s.n[active])+'</h3>'+jobs+'</div>':para('Wszystkie frakcje opuściły klub. Nie mamy już komu powierzyć zadania.');
+ const [left,right]=aside(s);
+ const mid=panel(caps('Po turze '+s.t+' z 24　·　'+at(s).date)+'<h1>Narada klubu</h1>'+
+   '<div class="notes">'+s.log.map(para).join('')+'</div>'+eventImpact(s)+
+   (active?'<p style="text-align:center">Wybierz doradcę i jedno zadanie. Po zleceniu doradca będzie zajęty przez dwie kolejne narady.</p><div class="roster">'+roster+'</div>':'')+brief+
+   '<div class="archive">'+link('gra/'+prefix.slice(0,-1),'← Cofnij')+'<a class="skip" href="#gra/'+prefix+'-">Do kolejnej tury bez zlecenia →</a></div>'+
+   details('Porozumienia frakcji',Object.keys(advisors).map(k=>line(frakcje[k],!retained(s,k)?'po rozłamie':guaranteed(s,k)?'zawarte':'bez umowy')).join('')+para('Odejście frakcji oznacza utratę doradcy i jego poręczenia. Reforma KO zachowuje doradców pozostających w partii.'))+
+   historyLinks(journal),'scene council');
+ return '<div class="layout">'+left+mid+right+'</div>';
+}
+function play(path){
+ const selected=path.match(/~([lpks])$/)?.[1];
+ if(selected)path=path.slice(0,-1);
+ const result=readGame(path);
+ if(!result)return panel('<h1>Niepełny zapis</h1>'+link('gra','Wróć do początku'),'scene wide');
+ const {s,journal}=result;
+ cue=score(s);
+ if(s.meeting)return council(s,path,journal,selected);
+ if(s.end)return closing(s,path,journal);
+ const [left,right]=aside(s),sc=at(s),step=sc.steps[s.step];
+ const notes=s.log.length?'<div class="notes">'+s.log.map(para).join('')+'</div>':'';
+ let body=sc.text.filter(p=>matches(s,p.when)).map(p=>para(p.text)).join('');
+ const state=s.step?notes+details('Przebieg wydarzenia',body)+'<div class="block">'+para(step.prompt)+'</div>':notes+body+s.votes.map(voteHtml).join('');
+ const test=s.t===24?details('Szacunek klubu przed głosowaniem',step.options.map((o,i)=>{
+   const v=forecast(s,!i);return '<h3>'+(i?'Pełna kadencja':'Sto dni')+' • '+v.total+' za</h3>'+forecastHtml(v);
+ }).join('')):'';
+ const options=step.options.map((o,i)=>choice(path+i+(s.step?'~':''),paint(o.text),preview(s,o))).join('');
+ const prompt=state+eventImpact(s)+test+'<div class="block">'+caps(s.step?'Praca partii':'Stanowisko KO')+options+'</div>';
+ const mid=panel(caps('Tura '+s.t+' z 24　·　'+sc.date)+'<h1>'+sc.title+'</h1>'+(sc.sections&&!s.step?passages(sc,notes,options,eventImpact(s)):prompt)+
+ '<div class="progress"><i style="width:'+s.history.length/47*100+'%"></i></div><div class="archive">'+(path?link('gra/'+path.slice(0,-1)+(/[012]$/.test(path)?'':'~'),'← Cofnij'):'<span></span>')+'<span>Decyzja '+(s.history.length+1)+' z 47</span></div>'+
+ (path?historyLinks(journal):'')+'<p class="tiny">Adres strony zawiera dotychczasowe wybory. Dodaj go do zakładek, żeby tu wrócić.</p>','scene');
+ return '<div class="layout">'+left+mid+right+'</div>';
+}
+const rules=[
+ ['01–06 · Tury i pamięć','W każdej turze podejmujemy decyzję polityczną i rozstrzygamy jedną sprawę organizacyjną. Ostatniego dnia pozostaje tylko głosowanie. Wybory mają ustaloną kolejność i nie ma losowań. Zmiany poparcia wynikają z przepływu 0,6 punktu między wskazanymi środowiskami. Po rozłamie program dzieli dotychczasowe poparcie proporcjonalnie do mandatów. Wskaźniki są robocze.',
+ 'Po drugiej decyzji otwiera się narada. Wybierz portret i zleć jedno zadanie albo przejdź dalej. Doradca wróci po dwóch kolejnych naradach. Ugoda obniża niezadowolenie o jeden i przysługuje raz w turach 1–13 oraz raz w turach 14–23. Wystąpienie odbiera partii premiera do 0,3 pkt proc. na rzecz partii gracza. Zarówno wystąpienie, jak i porozumienie podnoszą niezadowolenie o jeden.',
+ 'Każda frakcja może dać jedno poręczenie na grudzień. Liberałowie zapewniają jawność, progresywiści reprezentację załóg, samorządowcy gwarancje dla PSL. Konserwatyści mogą zastąpić protokół w parafiach przy poparciu dla Wójcik i krótkim mandacie. Żadne poręczenie nie wiąże PdR. Przy rozłamie tracimy doradcę i jego poręczenie. Zmiana KO w Ruch Obywatelski zachowuje pozostałych doradców.',
+ 'Każda frakcja zaczyna z jednym punktem niezadowolenia. Strzałka w górę oznacza wzrost o jeden, w dół spadek o jeden. Zakres od 0 do 6. Przy 2 pojawia się ostrzeżenie. Liczba co najmniej 3 na początku właściwej tury otwiera ultimatum. Odmowa przy mniejszym napięciu nie rozbija klubu. Przed każdą groźbą rozłamu można ustąpić. O kierunku odejścia decydują także losy pozostałych klubów.',
+ 'Gospodarka startuje od zera, między −4 a +4. Po udzieleniu gwarancji hucie realizacja Porozumienia Gdańskiego kosztuje w marcu dodatkowy punkt. Na początku tur 6, 10, 14, 18 i 22 każdy punkt przesuwa 0,3 pkt proc. z partii gracza do obozu urzędującego premiera przy wzroście lub odwrotnie przy kryzysie. Zegar gospodarczy w turze 14 działa jeszcze przed zmianą premiera.'],
+ ['07–11 · Poparcie dla przeciwnika','Rozwój Plus powstaje po uchwaleniu funduszu w lutym i złamaniu obietnicy przez PiS w marcu. Przechodzi dziewięciu posłów. Bez gwarancji zostają. Początkowe 242 zmienia się w 233. Grupa związkowa trzynastu w PiS jest od nich odrębna.',
+ 'Jeżeli KO obroniła wybór cechu w Siedlcach i zapewniła dobrowolność izb lub pierwszeństwo zjazdu, Braun przyjmuje prawo odwoływania władz. Bosak kończy współpracę z Mentzenem. Ruch Narodowy (26) i Konfederacja Korony Polskiej (52) od razu tworzą Unię Narodową (78). Nowa Nadzieja zachowuje 30. Bez precedensu ani przy przymusie uchwalonym przed zjazdem nie ma rozłamu.'],
+ ['12–14 · Dwie większości','4 czerwca pięć klubów ma 218. Dwunastu z PiS na pewno poprze usunięcie ministra. Ostatni dochodzi przy krótkiej gwarancji albo po obronie cechu. Zwolnienie ministra zmienia dostęp do dowodów i późniejszą gotowość posłów do zmiany premiera.',
+ '27 czerwca oba projekty gabinetu liczą na 125 z PiS, 9 ludzi Morawieckiego i 56 z dotychczasowej Konfederacji, także po rozpadzie. Oddzielny Rozwój Plus odmawia, gdy gospodarka jest poniżej zera i KO nie wybrała rachunków 4 czerwca.',
+ 'Bosak potrzebuje obrony cechu, imiennych akt oraz odwołania ministra lub emisji listy 11 czerwca. Dostaje wówczas 21 spośród 52 ludzi Brauna. Wolski po ugodzie w Pałacu i łączonej transmisji ma 7 spośród tej samej grupy oraz 14 Polski 2050. O wyborze między gotowymi ofertami przesądza PSL (20). Poręczenie powiatowe daje pierwszeństwo Bosakowi, krajowe Wolskiemu. Przy jednej gotowej ofercie PSL wybiera ją. Bez 231 zostaje Braun. Oba zestawienia są alternatywnymi deklaracjami.'],
+ ['14–16 · Przemysł i centrum','Po sukcesji samodzielny Rozwój Plus i Razem tworzą Polskę Pracującą (23), jeśli KO odmówiła załogom głosu w radzie funduszu. W przeciwnym razie obrona powtórki na kolei, pełny mandat i wyłączność huty dają Zjednoczoną Lewicę (39). Ludzie Razem mogą podpisać tylko jeden statut.',
+ 'Liberałowie. Przy ultimatum w turze 16 ratyfikacja w kołach ratuje klub. Odmowa oznacza odejście 15. Jeśli działały audycje kół, odrębne pasma lub poradnia, liberałowie dołączą do Polski 2050. Wyklucza to Trzecią Drogę. Gdy zabrakło zaplecza, czternastu posłów ruchu zostaje niezrzeszonych, a piętnastu tworzy Wolnych Demokratów.',
+ 'Bez odejścia liberałów wspólna koncesja i wzajemne weto tworzą federację PSL i Polski 2050. To nadal dwa kluby. W pozostałych wariantach brak zaplecza rozwiązuje ruch, a odrębna antena i głosowanie członków lub przyjęcie liberałów daje w turze 19 Polskę Otwartą.'],
+ ['17–21 · Koszt własnego podpisu','Konserwatyści. W turze 18 odmowa uznania Wójcik przy ultimatum oddaje 20 mandatów Chrześcijańskiej Demokracji. Ta sama decyzja po wcześniejszych ustępstwach może skończyć się protestem. Uznanie delegatki zachowuje klub.',
+ 'Progresywiści. W turze 20 zbiorowa amnestia w obliczu ultimatum oznacza 15 odejść. Z odrębną Nową Lewicą powstaje Partia Postępu (40). Jeżeli lewica już się zjednoczyła, posłowie wchodzą do jej klubu (54). Osobne wysłuchania chronią KO.',
+ 'Samorządowcy. W turze 21 po ultimatum i rozwiązaniu koła 16 posłów zakłada Samorządną Rzeczpospolitą. Ugoda zostawia dawny statut. Reforma zawsze daje Ruch Obywatelski, z mandatem wyłącznie pozostałych posłów. W grudniu wymaga ratyfikacji.'],
+ ['22–23 · Jesienne zjazdy','Za Wolskiego siedmiu dawnych posłów Brauna zakłada PdR. Przy patronacie nad radą wierzycieli może dołączyć samodzielna Polska 2050. Trzecia Droga w tym sporze pęka, lecz wstrzymuje włączenie ruchu. Chrześcijańska Demokracja wymaga patronatu i protokołu u związkowców. Odrębny Rozwój Plus wymaga zamówień z sierpnia.',
+ 'Po istnieniu Unii i ogłoszeniu protokołów wybór gwarancji prezydenta 11 listopada oddaje PdR także Ruch Narodowy. W innym razie po tym samym sporze Bosak zachowuje odrębny klub. Przy rozpadzie Unii Braun prowadzi 45 posłów. PiS dołącza do PdR, jeśli KO przyjęła patronat, zachowała poufność i zwolniła miasta z poręczeń. PSL może podpisać umowę wyborczą przy zwolnieniu miast i braku trwającej federacji. Samorządna Rzeczpospolita może zrobić to po przyjęciu patronatu. Partnerzy utrzymują własne mandaty.',
+ 'Wybory w 2029 i 308 mandatów w osobnym mockupie to ilustracja skrajnej przyszłości. Przez rok kampanii nie przeprowadzamy państwowych wyborów.'],
+ ['23–24 · Odebrać większość','Za Brauna trzynastu wróci po odstąpieniu sali lub po wejściu do Izby, wystąpieniu o rewizję i zabezpieczeniu dowodu z Siedlec, czerwcowej listy albo sierpniowego liczenia. Za Bosaka wystarczy kolegium lub dopuszczenie kolejarzy wraz z otwarciem komisji albo nagraniem z reżyserki. Za Wolskiego potrzebne są odrębne PiS i ochrona miast. Do tego dochodzi ujawnienie protokołu z dowodem lub pozostanie poza stołem i niezależny dziennik. Dowód daje miejsce przy stole, środowa kopia, emisja sierpniowa albo mandat Wójcik.',
+ 'Przed finałem otwórz szacunek klubu. Każda z 18 grup rozlicza swój mandat tylko raz. Przy głosowaniu za zmianą gabinetu potrzeba co najmniej 231. Wygrana z krótkim mandatem, spełnioną z góry gwarancją, dotrzymanym paktem i gospodarką powyżej −3 daje wariant 1. Inna wygrana daje 2. Porażka z niezależnym dziennikiem, posiedzeniem na schodach, kolegium lub ujawnieniem czwartkowego protokołu daje 3, pozostałe porażki dają 4.']
+];
+function renderBook(rows,intro){
+ const start=rows.findIndex(([id])=>id===location.hash.slice(1));
+ if(start>=0){
+    const goBack=link(rows[0][0]==='rota'?'tekst':'reguly','↑ Od początku');
+    intro='<div class="archive">'+(start?link(rows[start-1][0],'← Poprzedni fragment'):goBack)+(start?goBack:'')+'</div>';
+ }
+ return '<div class="reader"><aside class="index">'+caps('Spis treści')+rows.map(([id,n])=>link(id,n)).join('')+'</aside><article class="book">'+intro+rows.slice(Math.max(0,start)).map(r=>r[2]).join('')+'</article></div>';
+}
+function manuscript(){
+ let rows=[['rota','Przysięga',chapter('rota','13 grudnia 2027','Przysięga',opening.map(([,verse,title,...ps],i)=>'<h3>'+title+'</h3>'+ps.map(para).join('')+'<p class="cap">'+(verse||'Grzegorz Braun premierem Rzeczypospolitej Polskiej')+'</p>').join(''))]];
+ for(const sc of seq){
+  const route=rywale[sc.key[2]];
+  const title=sc.key+'　'+sc.title;
+  const text=sc.text.map(p=>p.when?'<p class="alternate"><small>'+escape(when(p.when))+'</small>'+paint(p.text)+'</p>':para(p.text)).join('');
+  const decisions=sc.steps.map(step=>(step.prompt?'<h3>Praca partii</h3>'+para(step.prompt):'')+step.options.map(o=>'<div class="edit"><strong>'+paint(o.text)+'</strong>'+para(o.reply)+(o.changes.length?'<div class="tiny">'+o.changes.map(effect).join('　·　')+'</div>':'')+'</div>').join('')).join('');
+  rows.push(['t'+sc.key,title,chapter('t'+sc.key,sc.key+'　 /　 '+sc.date+(route?'　 /　 '+route:''),sc.title,text+decisions)]);
+ }
+ rows.push(['finaly','12 zakończeń',chapter('finaly','13 grudnia 2028','Po ogłoszeniu wyniku',Object.entries(endings).map(([k,[name,...ps]])=>'<div class="block"><div class="cap">'+k+'　·　'+rywale[k[0]]+'　·　'+['','wygrana','wygrana z ustępstwami','ocalona instytucja','porażka'][+k[1]]+'</div><h2>'+name+'</h2>'+ps.map(para).join('')+'</div>').join(''))]);
+ rows.push(['osiagniecia','12 osiągnięć',chapter('osiagniecia','Jedno przejście','Osiągnięcia',badges.map(([n,d])=>'<h3>'+n+'</h3>'+para(d)).join(''))]);
+ return renderBook(rows,caps('Próba VI　 /　 Tekst z wariantami')+'<h1>Trzynaście głosów</h1>'+para('Czytaj sceny wspólne i jedną literę od lipca. A oznacza Brauna, B Bosaka, C gabinet Pałacu. Wcięty akapit podaje warunek, złoty tekst to wybór KO. Strzałki przy frakcjach dotyczą niezadowolenia.')+'<div class="actions">'+link('reguly','Warunki przemian')+link('gra','Próba przejścia')+'</div>');
+}
+function ruleBook(){
+ const rows=rules.map(([n,...p],i)=>['r'+i,n,chapter('r'+i,'Zasady próby',n,p.map(para).join(''))]);
+ return renderBook(rows,'<h1>Warunki i skutki</h1>'+para('Każda próba dotyczy jednego roku. Wynikające z niej liczby służą ocenie scenariusza. Zmiana przynależności klubowej sama nie oznacza poparcia dla naszego wniosku.'));
+}
+function changes(){return document.getElementById('planVI').innerHTML}
+function sources(){
+ return '<article class="book wide"><h1>Źródła</h1>'+para('Wybory, decyzje partii, Jan Wolski i wydarzenia lat 2027–2028 są fikcją. Archiwalne zdjęcia ilustrują postacie i miejsca. Fragmenty przysięgi tworzą pełną rotę z dodatkiem religijnym.')+
+ musicCredits()+'<h2>Cytaty i dokumenty</h2><p><a href="https://www.senat.gov.pl/o-senacie/wybrane-akty-prawne/konstytucja/">Konstytucja RP, art. 151</a></p><p><a href="https://www.ipn.gov.pl/download/1/1197795/WystawaJanOlszewskimniejsza.pdf#page=13">Jan Olszewski, wystąpienie z 4 na 5 czerwca 1992 · IPN</a>　·　tura 12</p><p><a href="https://oko.press/marsz-4-czerwca-warszawa-tusk-opozycja">Donald Tusk, 4 czerwca 2023 · zapis OKO.press</a>　·　tura 20</p><h2>Doradcy</h2><p>Role doradców i przypisane im decyzje są fikcyjne. Portrety pokazujemy w kadrach w odcieniach szarości.</p><p><a href="https://www.europarl.europa.eu/meps/en/23781/JANUSZ_LEWANDOWSKI/home">Janusz Lewandowski</a> · © Unia Europejska, Parlament Europejski</p><p><a href="https://commons.wikimedia.org/wiki/File:Barbara_Nowacka_3.jpg">Barbara Nowacka</a> · Tomasz Leśniowski · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></p><p><a href="https://commons.wikimedia.org/wiki/File:Min._Radosław_Sikorski_2024_(cropped).jpg">Radosław Sikorski</a> · MSZ RP · Gov.pl · <a href="https://creativecommons.org/licenses/by/3.0/pl/">CC BY 3.0 PL</a></p><p><a href="https://commons.wikimedia.org/wiki/File:Rafal_Trzaskowski_2020_Bytom.jpg">Rafał Trzaskowski</a> · Adrian Tync · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></p><h2>Zdjęcia</h2>'+
+ [...new Set(opening.map(o=>o[0].match(/<figcaption>(.*?)<\/figcaption>/)[1]))].map(t=>'<p>'+t+'</p>').join('')+'</article>';
+}
+
+const preludes=[
+ [2,'a-moll','https://commons.wikimedia.org/wiki/File:Ivan_Ili%C4%87-Chopin_-_Prelude_no._2_in_A_minor.ogg'],
+ [3,'G-dur','https://commons.wikimedia.org/wiki/File:Ivan_Ili%C4%87-Chopin_-_Prelude_no._3_in_G_major.ogg'],
+ [4,'e-moll','https://commons.wikimedia.org/wiki/File:Ivan_Ili%C4%87-Chopin_Prelude_Opus_28_n.4.ogg'],
+ [6,'h-moll','https://commons.wikimedia.org/wiki/File:Ivan_Ili%C4%87-Chopin_-_Prelude_no._6_in_B_minor.ogg'],
+ [9,'E-dur','https://commons.wikimedia.org/wiki/File:Ivan_Ili%C4%87-Chopin_-_Prelude_no._9_in_E_major.ogg']
+];
+const extraTracks={marsz:'marsz.ogg',polonez:'polonez.ogg',walka:'fortepian.mp3',chor:'chor.ogg',ase:'ase.ogg',brygada:'brygada.ogg',warszawa:'warszawa.ogg'};
+function musicCredits(){
+ return '<h2>Muzyka</h2><p>Fryderyk Chopin · <a href="https://commons.wikimedia.org/wiki/File:Chopin_Sonata_no_2_3rd_movement.ogg">Marsz żałobny z Sonaty b-moll op. 35</a> · Bernd Krueger, Pianoteq · <a href="https://creativecommons.org/licenses/by-sa/3.0/de/">CC BY-SA 3.0 DE</a></p><p>Fryderyk Chopin · <a href="https://commons.wikimedia.org/wiki/File:Chopin-Polonez_A-dur-Greiss.ogg">Polonez A-dur op. 40 nr 1</a> · Romuald Greiss</p><p><a href="https://www.youtube.com/watch?v=AMw244QiBoE">Freikorps voran · Piano Cover</a></p><p>Fryderyk Chopin · Preludia op. 28<br>Fortepian · Ivan Ilić</p><ul>'+
+ preludes.map(([n,key,url])=>'<li><a href="'+url+'">Preludium nr '+n+' '+key+'</a> · Wikimedia Commons</li>').join('')+'</ul>'+
+ '<p><a href="https://commons.wikimedia.org/wiki/File:Bogurodzica_-_Collegium_Vocale.ogg">Bogurodzica</a> · Collegium Vocale</p>'+
+ '<p><a href="https://commons.wikimedia.org/wiki/File:Jan_Stern_-_Warszawianka_1905.ogg">Warszawianka 1905</a> · Jan Stern</p>'+
+ '<p><a href="https://commons.wikimedia.org/wiki/File:Eugeniusz_Mossakowski,_Chór_Waclawa_Lechmana_-_My_Pierwsza_Brygada.ogg">My, Pierwsza Brygada</a> · Eugeniusz Mossakowski i chór Wacława Lachmana</p>'+
+ '<p>Edvard Grieg · <a href="https://commons.wikimedia.org/wiki/File:Peer_Gynt_Suite_No._1,_Op._46_-_II._Aase%27s_Death.ogg">Śmierć Åse</a> · Musopen Symphony Orchestra</p>';
+}
+function score(s){
+ if(s.end)return [0,'polonez',9,4,'marsz'][Number(s.end[1])];
+ if(s.t===1)return 'marsz';
+ const split={16:'l',18:'k',20:'p',21:'s'};
+ if(s.meeting && split[s.t] && s.n[split[s.t]]===null)return 'ase';
+ if(s.t===6)return 'warszawa';
+ if(s.t===18)return 'chor';
+ if(s.t===22&&s.route==='C')return 'brygada';
+ if(s.t===24)return 2;
+ if(s.t===23)return s.f.trzynastu?9:4;
+ if(s.t===14)return {A:4,B:2,C:9}[s.route];
+ if(s.t===12)return s.f.minister?'walka':4;
+ if(s.t===13)return 2;
+ if(s.g<=-3)return 'ase';
+ if(s.t>=15)return {A:2,B:6,C:9}[s.route];
+ if(s.t>=9)return 3;
+ if(s.t>=5)return 6;
+ return 2;
+}
+let cue=0,playing=null,enabled=true,activated=false;
+const toggle=document.getElementById('musicToggle');
+try{enabled=localStorage.getItem('braunov-music')!=='off'}catch{}
+window.addEventListener('click',event=>{
+ if(event.target.closest('#musicToggle,#openGuide,#guide'))return;
+ activated=true;
+ if(enabled&&!playing)syncMusic();
+},true);
+function fade(a,target){
+ cancelAnimationFrame(a.frame);
+ const start=performance.now(),from=a.volume;
+ function step(now){
+  const t=Math.min(1,Math.max(0,(now-start)/1100));
+  a.volume=from+(target-from)*t;
+  if(t<1)a.frame=requestAnimationFrame(step);
+  else if(!target)a.pause();
+ }
+ a.frame=requestAnimationFrame(step);
+}
+const voices=new Map();
+function syncMusic(){
+ toggle.textContent=enabled&&activated?'Wycisz muzykę':'Włącz muzykę';
+ toggle.setAttribute('aria-pressed',String(enabled&&activated));
+ const n=enabled&&activated?cue:0;
+ if((playing?.track||0)===n)return;
+ if(playing)fade(playing,0);
+ playing=null;
+ if(!n)return;
+ if(!voices.has(n)){
+  const file='muzyka/'+(extraTracks[n]||'op28-'+n+'.ogg');
+  const a=new Audio(file);
+  a.track=n;
+  a.loop=!['walka','chor','warszawa','brygada'].includes(n);
+  voices.set(n,a);
+ }
+ const a=playing=voices.get(n);
+ if(a.paused){a.volume=0;a.currentTime=n==='walka'?2.9:0}
+ a.play().catch(err=>{
+  if(playing!==a||err.name==='AbortError')return;
+  playing=null;enabled=false;
+  syncMusic();
+  if(err.name!=='NotAllowedError')toggle.textContent='Błąd muzyki · ponów';
+ });
+ fade(a,['chor','warszawa','brygada'].includes(n)?.32:.48);
+}
+toggle.onclick=()=>{
+ enabled=!activated||!enabled;
+ activated=true;
+ try{localStorage.setItem('braunov-music',enabled?'on':'off')}catch{}
+ if(!cue && renderedHash==='start')cue=6;
+ syncMusic();
+};
+
+let renderedHash='';
+function render(){
+ const hash=location.hash==='#kolej'?'gra/00-':location.hash.slice(1)||'gra';
+ if(hash===renderedHash)return;
+ renderedHash=hash;
+ const book=/^(tekst|rota|t\d\d[ABC]?|finaly|osiagniecia)$/.test(hash);
+ const guide=/^(reguly|r\d)$/.test(hash);
+ const sameMeeting=hash.includes('~')&&document.querySelector('.council')&&screenEl.dataset.meeting===hash.split('~')[0];
+ screenEl.dataset.meeting=hash.includes('~')?hash.split('~')[0]:'';
+ const mode=book?'tekst':guide?'reguly':hash.split('/')[0];
+ {
+  cue=hash==='start'?6:hash==='prolog6'?'marsz':/^prolog[1-5]$/.test(hash)?2:0;
+  const pro=hash.match(/^prolog([1-6])$/);
+  screenEl.innerHTML=book?manuscript():guide?ruleBook():pro?oath(+pro[1]):hash==='zmiany'?changes():hash==='zrodla'?sources():/^gra(\/[0-2lpksLPKSabcd~-]{0,71})?$/.test(hash)?play(hash.slice(4)):front();
+
+ }
+ syncMusic();
+ document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('current',a.hash==='#'+mode));
+ screenEl.focus({preventScroll:true});
+ if(!sameMeeting)window.scrollTo(0,0);
+ const indexLink=document.querySelector('.index a[href="#'+(book||guide?hash:'')+'"]');
+ if(indexLink){
+   indexLink.style.color='white';
+   indexLink.style.fontWeight='bold';
+   const el=indexLink.parentNode;
+   el.scrollTop+=indexLink.getBoundingClientRect().top-el.getBoundingClientRect().top-50;
+ }
+}
+// Okno żyje poza #screen. Zmiana tematu nie przerywa sceny ani nie tworzy zapisu.
+{
+ const guide=document.getElementById('guide');
+ const opener=document.getElementById('openGuide');
+ const topics=guide.querySelectorAll('.guide-topics button');
+ const body=guide.querySelector('.guide-body');
+ opener.addEventListener('click',()=>guide.showModal());
+ guide.addEventListener('close',()=>opener.focus({preventScroll:true}));
+ guide.addEventListener('click',event=>{
+  if(event.target!==guide)return;
+  const box=guide.getBoundingClientRect();
+  if(event.clientX<box.left||event.clientX>box.right||event.clientY<box.top||event.clientY>box.bottom)guide.close();
+ });
+ for(const topic of topics){
+  topic.addEventListener('click',()=>{
+   for(const button of topics){
+    const active=button===topic;
+    button.autofocus=active;
+    button.setAttribute('aria-pressed',String(active));
+    document.getElementById(button.getAttribute('aria-controls')).hidden=!active;
+   }
+   body.scrollTop=0;
+  });
+ }
+}
+
+window.addEventListener('hashchange',render);
+render();
+</script>
+</body></html>

@@ -1,6 +1,22 @@
 # Stan prac | Braunov
 
-**[Dwa porządki · V](21-Rok.html)** · [Wszystkie sceny](21-Rok.html#tekst) · [Różnice względem IV](21-Rok.html#zmiany)
+**[Trzynaście głosów · IX](28-Rok-IX.html#prolog1)** · [Otoczenie premiera](28-Rok-IX.html#otoczenie) · [Losy partii](28-Rok-IX.html#losy)
+
+158 etapów w całym scenariuszu, w tym 106 miejsc na decyzje, 39 komunikatów i wyników, 12 narad i epilog w 12 wariantach. W 3000 symulacji było od 53 do 77 decyzji z wyborem, średnio 65,7. Osobno przetestowano 238 odpowiedzi, trzy gabinety oraz podział 460 mandatów w każdym z 12 przykładowych finałów. Test interfejsu w Node. Trzeba jeszcze ocenić wygląd na ekranie i tempo w rozgrywce.
+
+**[Trzynaście głosów · VIII](27-Rok-VIII.html#prolog1)** · [Godzina opozycji](27-Rok-VIII.html#zmiany) · [Warunki](27-Rok-VIII.html#reguly)
+
+VIII ma 106 miejsc na decyzje, 33 komunikaty i wyniki, 12 narad oraz epilog w 12 wariantach. W 3000 prób wypadło od 53 do 77 decyzji z co najmniej dwiema dostępnymi odpowiedziami, średnio 65,8. Osobno wykonano 238 odpowiedzi ze stanów sprzed decyzji. Przykład dwóch przebiegów różniących się wyłącznie wyborem z 29 X daje 231 albo 218 głosów. Testy wykonano w Node i symulacji interfejsu. Odsłuch i ocenę balansu pozostawiono do próby w przeglądarce.
+
+**[Trzynaście głosów · VII](26-Rok-VII.html#gra)** · [Kalendarz](26-Rok-VII.html#tekst) · [Warunki](26-Rok-VII.html#reguly)
+
+Nowy rok w VII ma 95 miejsc na decyzje w całym scenariuszu, 30 komunikatów i wyników, do 12 narad oraz epilog w 12 wariantach. To suma rozgałęzień. Po dodaniu budżetu w 3000 próbach w jednym przebiegu było od 49 do 71 decyzji z co najmniej dwiema odpowiedziami, średnio 60,1. W osobnym teście wykonano 209 odpowiedzi. Poprzednia alfa nadal bazuje na V. Aktualne instrukcje są na początku [przekazania](00-Przekazanie.md).
+
+## Wcześniejsze prace
+
+**[Trzynaście głosów · V](21-Rok.html)** · [Wszystkie sceny](21-Rok.html#tekst) · [Różnice względem IV](21-Rok.html#zmiany)
+
+23 XII 2026 · [Analiza notatek z alfy 0.1](24-Wnioski-po-alfie.md). Odtworzono trzy przypadki w V. Uwagi czekają na redakcję VI.
 
 Grywalna wersja robocza obejmuje przysięgę i cały rok do 13 XII 2028. Każde przejście ma 24 tury, 47 decyzji fabularnych i 23 [narady doradców](21-Rok.html#gra/00~) z opcjonalnym zleceniem. 27 czerwca rozstrzyga się sukcesja. Jesienią cztery frakcje KO mogą postawić własne warunki. Finał liczy głosy osiemnastu grup i prowadzi do jednego z dwunastu epilogów.
 

@@ -1,10 +1,28 @@
 # Braunov | Od czego zacząć
 
+**[Redakcja IX · od przysięgi](28-Rok-IX.html#prolog1)** · [Rozegraj](28-Rok-IX.html#gra) · [Otoczenie premiera](28-Rok-IX.html#otoczenie) · [Losy partii](28-Rok-IX.html#losy) · [Kalendarz](28-Rok-IX.html#tekst)
+
+[Izba Wspólnot](28-Rok-IX.html#gra/000) i pierwsze ruchy rządu mają dłuższe teksty. Reszta roku pozostaje grywalnym szkieletem.
+
+## Wcześniejsze wersje
+
+**[Redakcja VIII · od przysięgi](27-Rok-VIII.html#prolog1)** · [Rozegraj](27-Rok-VIII.html#gra) · [Co się zmieniło](27-Rok-VIII.html#zmiany) · [Bosak](27-Rok-VIII.html#bosak) · [Kalendarz](27-Rok-VIII.html#tekst) · [Warunki](27-Rok-VIII.html#reguly)
+
+Nowym wątkiem jest Godzina opozycji. [Wróć do rozmowy z 29 października](27-Rok-VIII.html#umowa), żeby sprawdzić, czy związkowcy poprą zmianę rządu.
+
+**[Redakcja VII · od przysięgi](26-Rok-VII.html#prolog1)** · [Rozegraj](26-Rok-VII.html#gra) · [Kalendarz i zakończenia](26-Rok-VII.html#tekst) · [Warunki](26-Rok-VII.html#reguly) · [Co się zmieniło](26-Rok-VII.html#zmiany)
+
+VII jest grywalnym szkieletem. Tekst do redakcji po ocenie mechaniki. Poniżej są poprzednie wersje.
+
+**[Próba VI w układzie V](25-Szkielet-VI.html#gra)** · [O siedem minut](25-Szkielet-VI.html#kolej) · [Szkielet VI i warunki decyzji](25-Szkielet-VI.html#zmiany)
+
+[Ocena alfy przez Pawła i analiza scen](24-Wnioski-po-alfie.md) · [Wskazówki stylistyczne](Uwagi-styl-VI.md)
+
 [Plan redakcji VI · W czyim imieniu?](23-Plan-VI.html) · Propozycje do oceny. Grywalna pozostaje wersja V.
 
 **[Przekazanie kolejnemu modelowi](00-Przekazanie.md)** · [Partie i rozłamy KO](20-Partie.html) · [Otwarte propozycje](20-Partie.html#decyzje)
 
-**[Dwa porządki · redakcja V](21-Rok.html)** · [Czytaj całość](21-Rok.html#tekst) · [Reguły](21-Rok.html#reguly) · [Porównaj z IV](21-Rok.html#zmiany)
+**[Trzynaście głosów · redakcja V](21-Rok.html)** · [Czytaj całość](21-Rok.html#tekst) · [Reguły](21-Rok.html#reguly) · [Porównaj z IV](21-Rok.html#zmiany)
 
 **[Do trzynastego grudnia · poprzednia redakcja IV](19-Rok.html)** · Rok kryzysu 2027–2028. [27 czerwca](19-Rok.html#noc) · [Trzej przeciwnicy](19-Rok.html#lato) · [Finał](19-Rok.html#final)
 
