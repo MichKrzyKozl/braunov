@@ -13,7 +13,7 @@ function compare27(){
 }
 function changes(){
  return bookPage('Otoczenie premiera',para('Kto może zatrzymać zamówienia rządu? Dlaczego prezydent wysłał drugi formularz? Odpowiedzi przyniosą pierwsze cztery dni po przysiędze.')+
- '<p>'+link('prolog1','Rozpocznij od przysięgi →')+'　'+demoLink('izba','Izba Wspólnot')+'</p>'+
+ '<p>'+link('wybory','Wyniki 2027 →')+'　'+link('prolog1','Przysięga →')+'　'+demoLink('izba','Izba Wspólnot')+'</p>'+
  '<h2>Trzy rządy</h2>'+para('Po prawej widać otoczenie premiera. Po lewej możesz przełączać się między partią i relacjami a sondażami i składem Sejmu.')+
  '<p>'+demoLink('lipiecA','Braun')+'　'+demoLink('lipiecB','Bosak')+'　'+demoLink('lipiecC','Wolski i Nawrocki')+'</p>'+
  '<h2>Po głosowaniu</h2>'+para('Losy partii pokazują, dokąd przeszli posłowie każdego z ośmiu klubów. W budżecie można gromadzić składki bez górnej granicy.')+

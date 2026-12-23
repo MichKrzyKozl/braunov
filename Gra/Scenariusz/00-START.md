@@ -1,8 +1,10 @@
 # Braunov | Od czego zacząć
 
-**[Redakcja IX · od przysięgi](28-Rok-IX.html#prolog1)** · [Rozegraj](28-Rok-IX.html#gra) · [Otoczenie premiera](28-Rok-IX.html#otoczenie) · [Losy partii](28-Rok-IX.html#losy) · [Kalendarz](28-Rok-IX.html#tekst)
+**[Redakcja IX · początek](28-Rok-IX.html#start)** · [Wybory 2027](28-Rok-IX.html#wybory) · [Przysięga](28-Rok-IX.html#prolog1) · [Rozegraj](28-Rok-IX.html#gra) · [Otoczenie premiera](28-Rok-IX.html#otoczenie) · [Losy partii](28-Rok-IX.html#losy) · [Kalendarz](28-Rok-IX.html#tekst)
 
 [Izba Wspólnot](28-Rok-IX.html#gra/000) i pierwsze ruchy rządu mają dłuższe teksty. Reszta roku pozostaje grywalnym szkieletem.
+
+[Zjazd PdR](Zapisy/IX/02-Nawrocki-wrzesien.html) · [Edycja gry i testy](../Projekt/README.md)
 
 ## Wcześniejsze wersje
 

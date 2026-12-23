@@ -1,8 +1,8 @@
 # Stan prac | Braunov
 
-**[Trzynaście głosów · IX](28-Rok-IX.html#prolog1)** · [Otoczenie premiera](28-Rok-IX.html#otoczenie) · [Losy partii](28-Rok-IX.html#losy)
+**[Trzynaście głosów · IX](28-Rok-IX.html#start) · [Wybory 2027](28-Rok-IX.html#wybory)** · [Otoczenie premiera](28-Rok-IX.html#otoczenie) · [Losy partii](28-Rok-IX.html#losy)
 
-158 etapów w całym scenariuszu, w tym 106 miejsc na decyzje, 39 komunikatów i wyników, 12 narad i epilog w 12 wariantach. W 3000 symulacji było od 53 do 77 decyzji z wyborem, średnio 65,7. Osobno przetestowano 238 odpowiedzi, trzy gabinety oraz podział 460 mandatów w każdym z 12 przykładowych finałów. Test interfejsu w Node. Trzeba jeszcze ocenić wygląd na ekranie i tempo w rozgrywce.
+158 etapów w całym scenariuszu, w tym 106 miejsc na decyzje, 39 komunikatów i wyników, 12 narad i epilog w 12 wariantach. W 3000 symulacji było od 53 do 77 decyzji z wyborem, średnio 65,7. Osobno przetestowano 238 odpowiedzi, trzy gabinety oraz podział 460 mandatów w każdym z 12 przykładowych finałów. Wybory otwierające grę są poza licznikiem etapów. W Chrome sprawdzono wynik dla szerokości od 320 do 1366 pikseli oraz zjazd PdR i zakładkę sondaży. [Test wykresów](../Projekt/testy/wykres.cjs) sprawdza animację, oba zapisy Nawrockiego, wotum wobec ministra i finały. Pozostaje ocena tempa podczas pełnej rozgrywki.
 
 **[Trzynaście głosów · VIII](27-Rok-VIII.html#prolog1)** · [Godzina opozycji](27-Rok-VIII.html#zmiany) · [Warunki](27-Rok-VIII.html#reguly)
 

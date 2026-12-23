@@ -1,12 +1,20 @@
+const pages={
+ start:front,wybory:electionResults,tekst:manuscript,reguly:rulesPage,zmiany:changes,zrodla:sources,
+ losy:()=>play(demos.byEnd.C1),otoczenie:()=>play(''),bosak:()=>play(demos.goals.przesluchanieBosaka),
+ umowa:()=>play(pair27.start),kolej:()=>play(demos.paths.kolej)
+};
 function render(){
- const hash=location.hash.slice(1)||'gra';
+ const hash=location.hash.slice(1)||'start';
  if(hash===renderedHash)return;
  const same=hash.includes('~')&&hash.split('~')[0]===renderedHash.split('~')[0];
  renderedHash=hash;
  const pro=hash.match(/^prolog([1-6])$/);
- cue=hash==='start'||pro?'backroom':0;
- screenEl.innerHTML=pro?oath(+pro[1]):hash==='tekst'?manuscript():hash==='reguly'?rulesPage():hash==='zmiany'?changes():hash==='zrodla'?sources():hash==='losy'?play(demos.byEnd.C1):hash==='otoczenie'?play(''):hash==='bosak'?play(demos.goals.przesluchanieBosaka):hash==='umowa'?play(pair27.start):hash==='kolej'?play(demos.paths.kolej):/^gra(\/[0-9a-z]*(~[lkps])?)?$/.test(hash)?play(hash.slice(4)):front();
+ cue=hash==='start'||hash==='wybory'||pro?'backroom':0;
+ if(pro)screenEl.innerHTML=oath(+pro[1]);
+ else if(/^gra(\/[0-9a-z]*(~[lkps])?)?$/.test(hash))screenEl.innerHTML=play(hash.slice(4));
+ else screenEl.innerHTML=Object.hasOwn(pages,hash)?pages[hash]():front();
  highlightNames(screenEl);highlightNames(document.getElementById('guide'));
+ mountChambers();
  syncMusic();
  document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('current',a.hash==='#'+hash.split('/')[0]));
  screenEl.focus({preventScroll:true});

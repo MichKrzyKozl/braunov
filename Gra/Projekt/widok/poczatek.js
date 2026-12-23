@@ -1,10 +1,10 @@
 function front(){
  return panel('<img class="cover" src="fotografie/sejm-chamber.jpg" alt="Sala posiedzeń Sejmu"><div class="lead">'+
- caps('Redakcja IX　 /　 13 XII 2027 – 13 XII 2028')+'<h1>Trzynaście głosów</h1>'+
- para('Cztery lata temu PiS zajęło pierwsze miejsce, a my utworzyliśmy rząd. Tym razem pierwsze miejsce przypadło nam.')+
- para('Nawet z głosami Razem mamy 218 mandatów. Prawica ma 242.')+
- '<div class="actions">'+link('prolog1','Przechodzimy do opozycji →')+link('tekst','Przejrzyj kalendarz wydarzeń')+'</div>'+
- '<div class="tiny">Rok kampanii　·　Trzy możliwe rządy　·　12 zakończeń</div><div class="archive">'+link('gra','Pomiń przysięgę')+link('zmiany','Zmiany w IX')+'<a href="../../Mockupy/Podglad/Wyniki-wyborow.html#wyniki">Wyniki 2027 w demie IV ↗</a></div></div>','front');
+ caps('Warszawa　·　Październik 2027')+'<h1>Trzynaście głosów</h1>'+
+ para('W ostatnim tygodniu kampanii wszystkie sondaże dawały nam zwycięstwo. Żaden nie dawał większości partiom naszego rządu.')+
+ para('Od zamknięcia lokali wyborczych minęły dwie doby. Państwowa Komisja Wyborcza ogłosiła wyniki z ostatniego okręgu.')+
+ '<div class="actions">'+link('wybory','Poznajmy wyniki →')+link('tekst','Przejrzyj kalendarz wydarzeń')+'</div>'+
+ '<div class="tiny">Rok kampanii　·　Trzy możliwe rządy　·　12 zakończeń</div><div class="archive">'+link('prolog1','Przysięga')+link('gra','Pomiń wstęp')+link('zmiany','Zmiany w IX')+'</div></div>','front');
 }
 function oath(i){
  const [photo,verse,title,...ps]=opening[i-1];

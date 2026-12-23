@@ -4,7 +4,7 @@ Alternatywna historia Polski z perspektywy Koalicji Obywatelskiej. Kampania jest
 
 | Folder | Zawartość |
 | --- | --- |
-| [Gra](Gra/) | Miejsce na kod kampanii. W [Scenariusz](Gra/Scenariusz/00-START.md) są teksty, reguły i plan. [Narzedzia](Gra/Narzedzia/) zawierają generatory i style. |
+| [Gra](Gra/) | [Źródła i instrukcja budowy IX](Gra/Projekt/README.md) · [Kampania i dokumentacja](Gra/Scenariusz/00-START.md) · [Testy i generatory](Gra/Narzedzia/) |
 | [Mockupy](Mockupy/) | [Podgląd](Mockupy/Podglad/00-START.html), demo, projekty interfejsu i zrzuty. |
 | Inspiracje | Lokalne materiały odniesienia i screeny. |
 | Archiwum | Poprzednie wersje i rozmowy. Zachowujemy je bez zmian. |
@@ -13,11 +13,15 @@ Alternatywna historia Polski z perspektywy Koalicji Obywatelskiej. Kampania jest
 
 [Przekazanie kolejnemu modelowi](Gra/Scenariusz/00-Przekazanie.md) · [Partie i rozłamy](Gra/Scenariusz/20-Partie.html)
 
+[Trzynaście głosów · IX](Gra/Scenariusz/28-Rok-IX.html#start) · [Wybory 2027](Gra/Scenariusz/28-Rok-IX.html#wybory) · [Wydarzenia według miesięcy](Gra/Projekt/wydarzenia/)
+
+Po edycji uruchom `node Gra/Projekt/buduj.cjs` i `node Gra/Narzedzia/sprawdz_26.cjs --ix`.
+
+### Poprzednie wersje
+
 [Dwa porządki · redakcja V](Gra/Scenariusz/21-Rok.html) · [Całość z wariantami](Gra/Scenariusz/21-Rok.html#tekst) · [Zmiany względem IV](Gra/Scenariusz/21-Rok.html#zmiany)
 
 Tekst tur i reguły V są w `Gra/Scenariusz/21-Rok.js`. Przysięgę i widok czytelnika zawiera sąsiedni plik HTML. Do próby służy `node Gra/Narzedzia/sprawdz_21.cjs`.
-
-### Poprzednie wersje
 
 [Do trzynastego grudnia · IV](Gra/Scenariusz/19-Rok.html) · [Trzynastu · III](Gra/Scenariusz/18-Trzynastu.html) · [Redakcja II](Gra/Scenariusz/17-Scenariusz.html) · [Kalendarz II](Gra/Scenariusz/12-Plan-wydarzen.html) · [Postęp](Gra/Scenariusz/03-Postep.md) · [Warsztat](Gra/Scenariusz/04-Warsztat.md)
 

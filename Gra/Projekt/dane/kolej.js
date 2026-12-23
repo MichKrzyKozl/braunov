@@ -2,7 +2,7 @@ const railData={
   "sections": [
     {
       "text": [
-        "Rząd Brauna uznał, że w sporze o zaległe pensje kolejarzy będzie rozmawiał wyłącznie z delegatem wybranym na Kongres Narodu. Po raz pierwszy od wyniku wyborów do Kongresu zależy, kto może podpisać umowę płacową w imieniu całej załogi."
+        "Głosowanie w Gdańsku zakończono. Minister uznał wynik. Zwycięzca zdążył już podpisać ugodę o wypłacie zaległych pensji."
       ],
       "more": "Dlaczego kolejarze zwrócili się do nas?"
     },
@@ -30,6 +30,4 @@ const railData={
       "reply": "Przewodniczący podpisał ugodę i kolej wypłaciła pierwszą ratę. Posłowie PiS proponują wspólną poprawkę rozdzielającą wybór delegatów na Kongres od rokowań płacowych. Nocna zmiana odmawia nam poparcia w sporze o reprezentację podwykonawców."
     }
   ]
-}
-;
-railData.sections[0].text[0]='Głosowanie w Gdańsku zakończono. Minister uznał wynik. Zwycięzca zdążył już podpisać ugodę o wypłacie zaległych pensji.';
+};

@@ -30,7 +30,7 @@ function highlightNames(root){
  const walker=document.createTreeWalker(root,4),todo=[];
  while(walker.nextNode()){
   const node=walker.currentNode;
-  if(node.parentElement.closest('.partyName,script,style,.money'))continue;
+  if(node.parentElement.closest('.partyName,script,style,svg,.money'))continue;
   reParty.lastIndex=0;
   if(reParty.test(node.data))todo.push(node);
  }

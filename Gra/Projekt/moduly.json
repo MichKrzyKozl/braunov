@@ -1,6 +1,7 @@
 {
   "game": [
     "dane/partie.js",
+    "dane/wybory.js",
     "silnik/sejm.js",
     "dane/doradcy.js",
     "dane/kolej.js",
@@ -39,10 +40,21 @@
     "widok/losy.js",
     "widok/decyzje.js",
     "widok/zmiany.js",
+    "widok/wybory.js",
     "widok/nawigacja.js"
   ],
   "styles": [
     "style/gra.css",
-    "style/panele.css"
+    "style/panele.css",
+    "style/wybory.css"
+  ],
+  "libraries": [
+    "vendor/d3.v7.min.js",
+    "vendor/d3-parliament.js"
+  ],
+  "licenses": [
+    "vendor/D3-LICENSE.txt",
+    "vendor/Dynamic-LICENSE.txt",
+    "vendor/Parliament-LICENSE.txt"
   ]
 }

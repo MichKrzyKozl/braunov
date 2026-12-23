@@ -44,7 +44,7 @@ function aside(s){
   '<h2>Nastroje frakcji</h2>'+Object.entries(frakcje).map(([k,v])=>line(v,mood(s.n[k]))).join('')+
   '<h2>Relacje z partiami</h2>'+relations+(f.td?'<p class="tiny">'+paint('Trzecia Droga')+' • dwa odrębne kluby</p>':'')+economy(s.g);
  const polling='<h2>Poparcie partii</h2>'+polls.map(k=>line(compactInk(k),(s.poll[k]/10).toFixed(1).replace('.',',')+'%')).join('')+
-  '<h2>Sejm XI kadencji</h2><div class="bar" aria-hidden="true">'+ids.map(k=>'<b style="background:'+parties[k][1]+';flex:'+num[k]+'"></b>').join('')+'</div>'+
+  '<h2>Sejm XI kadencji</h2>'+plot(chamberGroups(s),'Bieżący skład Sejmu')+
   ids.map(k=>line(compactInk(k),mandates(num[k]))).join('')+line('Ogółem',mandates(460));
  const tabs=[['party','Partia i relacje',partyInfo],['polls','Sondaże i Sejm',polling]];
  const controls=tabs.map(([key,title])=>'<button type="button" role="tab" data-side="'+key+'" id="tab-'+key+'" aria-controls="view-'+key+'" tabindex="'+(activeSide===key?0:-1)+'" aria-selected="'+(activeSide===key)+'">'+title+'</button>').join('');
