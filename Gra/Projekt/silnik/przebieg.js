@@ -75,7 +75,7 @@ function step(s,o){
  if(replies[o.key])s.note.push(replies[o.key]);
  return advance(s);
 }
-function readGame(path){
+function readGame(path,visit){
  const s=begin(),journal=[];
  for(let i=0;i<path.length;i++){
   const ev=calendar[s.i],opts=available(s),index=parseInt(path[i],36);
@@ -83,6 +83,7 @@ function readGame(path){
   if(!affordable(s,opts[index]))return {s,journal,blockedAt:i};
   if(ev.type==='decision')journal.push([path.slice(0,i),ev.day,resolve(opts[index].label,s)]);
   step(s,opts[index]);
+  visit?.(s);
  }
  return {s,journal};
 }

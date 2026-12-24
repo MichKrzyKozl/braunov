@@ -1,0 +1,27 @@
+// Sprawdzane po wejściu w scenę. Wczytanie zapisu odtwarza też wcześniejsze osiągnięcia.
+const achievements=[
+ ['trzynasty','Trzynasty nie zawiódł','Odwołaj Rudzkiego dokładnie 231 głosami.',
+  (s,f)=>f.minister],
+ ['excel','Czterej pancerni i Excel','Doprowadź do grudniowego głosowania bez odejścia żadnej z czterech frakcji KO.',
+  s=>calendar[s.i].id==='final'&&Object.values(s.n).every(n=>n!==null)],
+ ['otwarta','Drzwi otwarte na oścież','Strać liberałów na rzecz Polski 2050 i doprowadź do powstania Polski Otwartej.',
+  (s,f)=>f.otwarta],
+ ['zmiana','Nocna zmiana','Zastąp Tuska Trzaskowskim po przywróceniu wyniku prawyborów.',
+  (s,f)=>f.trzask],
+ ['fabryka','Kapitał i praca','Połącz posłów Razem i grupę Morawieckiego w Polsce Pracującej.',
+  (s,f)=>f.pp],
+ ['honorowy','Założyciel honorowy','Doprowadź do tego, by Unia Narodowa i Zjednoczona Lewica zasiadały w tym samym Sejmie.',
+  s=>party(s,'bos')==='UN'&&party(s,'raz')==='ZL',true],
+ ['bis','Premierem jest kolega','Pozwól Braunowi odzyskać przywództwo w Unii Narodowej, gdy premierem pozostaje Bosak.',
+  (s,f)=>f.B&&f.braunGora],
+ ['palac','Bezpartyjny, 167 posłów','Zgromadź co najmniej 167 posłów w prezydenckim PdR.',
+  (s,f)=>f.C&&seats(s).PdR>=167,true],
+ ['osobno','Razem, ale osobno','Po rozpadzie Zjednoczonej Lewicy wynegocjuj poparcie samodzielnego Razem dla rządu na sto dni.',
+  (s,f)=>s.end&&f.rozpadZL&&f.sto&&s.final.votes.some(v=>v.id==='raz'&&v.yes)],
+ ['ostatni','Proszę nie wychodzić z sali','Zmień rząd w grudniu dokładnie 231 głosami.',
+  s=>s.end&&s.final.total===231],
+ ['czwartek','Oddajemy głos opozycji','Zmień rząd po zagwarantowaniu przeciwnikom pierwszego czwartku na antenie.',
+  (s,f)=>s.end&&f.win&&f.pierwszyCzwartek],
+ ['gratis','Za darmo to uczciwa cena','Zmień rząd bez wydania choćby jednego punktu budżetu partii.',
+  (s,f)=>s.end&&f.win&&!s.records.some(r=>r.amount<0),true]
+];

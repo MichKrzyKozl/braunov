@@ -1,5 +1,11 @@
 # Braunov | Od czego zacząć
 
+**[Redakcja X · początek](30-Rok-X.html#start)** · [Rozegraj](30-Rok-X.html#gra) · [Kalendarz](30-Rok-X.html#tekst) · [Osiągnięcia](30-Rok-X.html#osiagniecia)
+
+[Drzewka partii](31-Drogi-X.html) · [Porównanie z IX i 8 zapisów](32-Raport-X.html) · [Kod i testy](../ProjektX/README.md) · [Zatwierdzony plan X](29-Plan-X.html)
+
+## Zachowana redakcja IX
+
 **[Redakcja IX · początek](28-Rok-IX.html#start)** · [Wybory 2027](28-Rok-IX.html#wybory) · [Przysięga](28-Rok-IX.html#prolog1) · [Rozegraj](28-Rok-IX.html#gra) · [Otoczenie premiera](28-Rok-IX.html#otoczenie) · [Losy partii](28-Rok-IX.html#losy) · [Kalendarz](28-Rok-IX.html#tekst)
 
 [Izba Wspólnot](28-Rok-IX.html#gra/000) i pierwsze ruchy rządu mają dłuższe teksty. Reszta roku pozostaje grywalnym szkieletem.

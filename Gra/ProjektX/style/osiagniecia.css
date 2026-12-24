@@ -1,0 +1,17 @@
+.awards h1{text-align:center;margin:.45em auto}
+.awardBar,.medalHead{display:flex;justify-content:space-between;align-items:baseline;gap:.45em;flex-wrap:wrap}
+.awardBar{border-block:1px solid var(--rule);padding:.5em 0}
+.awardBar b{font-variant:small-caps;letter-spacing:.04em}
+.medals{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 1.65em;margin:1.2em 0 0}
+.medal{padding:.75em 0 1em;border-top:1px solid var(--line);break-inside:avoid}
+.medalHead{color:var(--dim);font-size:.77em;letter-spacing:.09em;font-variant:small-caps}
+.medal.earned{border-color:var(--gold)}
+.earned .medalHead,#newAwards{color:#93dcac}
+.earned .medalHead span:last-child:before{content:"✓　"}
+.medal h3{margin:.28em 0 .4em;font-size:1.13em;color:var(--paper)}
+.earned h3{color:var(--gold)}
+.medal p,.medal summary{font-size:.92em;line-height:1.28}
+.medal p{color:var(--dim)}
+.medal details{margin:0;border:0;padding:0}
+.medal details[open] p{margin-top:.45em}
+@media(max-width:680px){.medals{grid-template-columns:1fr}.awardBar{font-size:.9em}}

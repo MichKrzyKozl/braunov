@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="pl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Izba Wspólnot · Sześć układów sali</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--gold:#e4c087;--rule:#927f61;--line:#acbbcf38;--muted:#c0ccdf}
+body{margin:0;background:#0b1528;color:#f6efe3;font:19px/1.26 "Minion Pro",Georgia,serif}
+main{width:min(97%,1380px);margin:14px auto;background:#101e38;border:1px solid var(--rule);padding:17px 30px}
+header{text-align:center}
+.strap{display:flex;align-items:center;gap:1em;font-variant:small-caps;letter-spacing:.13em;font-size:17px;color:var(--gold)}
+.strap:after,.strap:before{content:"";height:1px;background:var(--rule);flex:1}
+h1,h2{font-variant:small-caps;letter-spacing:.04em;font-weight:500;line-height:1.04}
+h1{font-size:clamp(34px,3.8vw,52px);margin:8px 0}
+h2{font-size:27px;margin:6px 0 0}
+h2 span{color:var(--gold);font-size:.77em;margin-right:.65em}
+.legend{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:5px 25px;margin:14px 0 17px;font-size:17px}
+.legend span{white-space:nowrap}
+.legend i{display:inline-block;width:.7em;height:.7em;background:var(--color);margin-right:.45em}
+.legend b{margin-left:.35em;color:var(--color)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+section{padding:9px 10px 12px;text-align:center}
+section:not(:nth-child(3n+1)){border-left:1px solid var(--line)}
+section:nth-child(n+4){border-top:1px solid var(--line)}
+svg{margin:6px auto;display:block;width:100%;height:clamp(210px,19.5vw,286px);overflow:visible}
+p{margin:0 auto 3px;color:var(--muted);font-size:16px;text-wrap:balance;max-width:38ch}
+footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:16px;padding-top:14px}
+button{color:var(--gold);font:inherit;background:none;border:1px solid var(--rule);padding:5px 14px;cursor:pointer}
+button:hover{background:#ffffff0b}
+footer i{display:inline-block;border:1px solid var(--gold);width:1.5em;height:.8em;margin-right:.5em;vertical-align:-.05em}
+@keyframes enter{from{transform:translate(var(--x),var(--y)) scale(.05);opacity:.2}to{transform:none;opacity:1}}
+circle{transform-box:fill-box;transform-origin:center;animation:enter var(--t) cubic-bezier(.16,.68,.28,1) both}
+.bureau circle{animation-delay:.45s}
+@keyframes podkowa{from{transform:scale(0)}to{transform:scale(1)}}
+section:first-child circle{transform-box:view-box;transform-origin:center;animation:podkowa var(--flight) cubic-bezier(.65,0,.35,1) both}
+@media(prefers-reduced-motion:reduce){section:first-child circle,circle{animation:none}}
+@media(max-width:1000px){main{padding:15px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}section:nth-child(n){border-left:0}section:nth-child(even){border-left:1px solid var(--line)}section:nth-child(n+3){border-top:1px solid var(--line)}}
+@media(max-width:630px){.grid{display:block}section:nth-child(n){border:0;border-bottom:1px solid var(--line)}.strap{font-size:14px}.legend{font-size:15px;gap:5px 12px}main{margin:6px auto;padding:10px}footer{justify-content:center;text-align:center}}
+</style>
+<main><header><div class="strap">Braunov　·　3 maja 2028</div><h1>Izba Wspólnot</h1><div class="legend"></div></header>
+<div class="grid"></div>
+<footer><span><i></i>Złota ramka wyróżnia 15 członków prezydium wybranych spośród 144 delegatów.</span><button type="button">Powtórz animację</button></footer></main>
+<script>
+const groups=[{"id":"rzad","name":"Lista Brauna","color":"#efb845","org":19,"delegates":48,"bureau":5},{"id":"narodowi","name":"Narodowcy Bosaka","color":"#51b698","org":8,"delegates":27,"bureau":3},{"id":"cechy","name":"Wolne cechy","color":"#72c7ef","org":4,"delegates":5,"bureau":0},{"id":"gminy","name":"Samorządowcy","color":"#bcabf3","org":20,"delegates":36,"bureau":4},{"id":"zwiazki","name":"Związki niezależne","color":"#ed8086","org":21,"delegates":28,"bureau":3}];
+const tau=2*Math.PI;
+const seq=(n,fn)=>Array.from({length:n},(_,i)=>fn(i));
+const row=(n,y,dx=1)=>seq(n,i=>[(i-(n-1)/2)*dx,y]);
+const polar=(a,r)=>[r*Math.sin(a),-r*Math.cos(a)];
+const circle=(n,r,cx=0,cy=0)=>seq(n,i=>{const [x,y]=polar(i*tau/n,r);return [x+cx,y+cy]});
+const ordered=(dots,key)=>dots.sort((p,q)=>key(...p)-key(...q));
+const bearing=(x,y)=>(Math.atan2(x,-y)+tau)%tau;
+const frame=(x,y,w,h,rx=.25)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+rx+'"/>';
+const roundFrame=r=>'<circle cx="0" cy="0" r="'+r+'" style="animation:none"/>';
+const lineDesk=y=>[row(15,y),frame(-7.82,y-.77,15.64,1.54)];
+function horseshoe(){
+ const dots=[];
+ for(let k=0;k<4;k++){
+  const n=16+k*4,r=n/Math.PI;
+  for(let j=0;j<7;j++)dots.push([-r,-j-.5],[r,-j-.5]);
+  dots.push(...seq(n,i=>polar(Math.PI/2+Math.PI*(i+.5)/n,r)));
+ }
+ return [ordered(dots,(x,y)=>bearing(x,y)),...lineDesk(-8.3)];
+}
+function benches(){
+ const dots=[];
+ for(let i=0;i<5;i++)dots.push(...row(15,-6+i));
+ for(let i=0;i<5;i++)dots.push(...row(i===4?13:14,2+i));
+ return [dots,...lineDesk(0)];
+}
+function diamond(){
+ const dots=[];
+ for(const n of [10,12,14]){
+  const r=n/Math.SQRT2;
+  for(let i=0;i<n;i++){
+   const h=i/Math.SQRT2;
+   dots.push([h,h-r],[r-h,h],[-h,r-h],[h-r,-h]);
+  }
+ }
+ return [ordered(dots,bearing),circle(15,2.65),roundFrame(3.47)];
+}
+function fan(){
+ const dots=[];
+ for(let j=0;j<4;j++){
+  const mid=(j-1.5)*.775;
+  for(let r=0;r<6;r++){
+   const n=[4,5,6,6,7,8][r];
+   dots.push(...seq(n,i=>polar(mid+(i-(n-1)/2)*(.72/n),5.95+r*1.14)));
+  }
+ }
+ return [dots,...lineDesk(1.35)];
+}
+function rosette(){
+ const dots=[];
+ for(let i=0;i<6;i++){
+  const [x,y]=polar((i+.5)*tau/6,6.6);
+  dots.push(...ordered([[x,y],...circle(8,1.31,x,y),...circle(15,2.49,x,y)],(a,b)=>bearing(a-x,b-y)));
+ }
+ return [dots,circle(15,2.56),roundFrame(3.33)];
+}
+function crown(){
+ const dots=[...row(17,4),...row(17,3),...row(17,2),...row(19,1),...row(19,0)];
+ const tiers=[
+  [0,1,2,3,4,5,6,7,8,9],
+  [0,1,2,4,5,6,8,9],
+  [0,1,4,5,6,8,9],
+  [0,1,5,9],
+  [0]
+ ];
+ tiers.forEach((xs,i)=>xs.forEach(x=>{dots.push([x,-i-1]);if(x)dots.push([-x,-i-1])}));
+ return [ordered(dots,(x,y)=>x+y*.07),...lineDesk(5.85)];
+}
+const variants=[
+ ['I','Podkowa','Prezydium zamyka otwarty koniec sali.',horseshoe],
+ ['II','Dwie strony sali','Braun i Bosak naprzeciw pozostałych delegacji.',benches],
+ ['III','Romb','Cztery strony stołu, prezydium w środku.',diamond],
+ ['IV','Wachlarz','Cztery sektory schodzą się przy trybunie.',fan],
+ ['V','Rozeta','Sześć stołów po 24 miejsca wokół prezydium.',rosette],
+ ['VI','Korona','Delegaci tworzą koronę nad ławą prezydium.',crown]
+];
+function dots(points,key){
+ const seats=groups.flatMap(g=>Array(g[key]).fill(g.color));
+ if(seats.length!==points.length)throw Error(key+' '+points.length);
+ return points.map(([x,y],i)=>'<circle cx="'+x+'" cy="'+y+'" r=".398" fill="'+seats[i]+'" style="--flight:'+(1000+(i*137)%800)+'ms;--x:'+(-x)+'px;--y:'+(-y)+'px;--t:'+(590+(i*137)%540)+'ms"/>').join('');
+}
+function draw(){
+ document.querySelector('.grid').innerHTML=variants.map(([id,title,caption,make])=>{
+  const [outer,inner,outline]=make(),all=[...outer,...inner];
+  const xs=all.map(p=>p[0]),ys=all.map(p=>p[1]),minX=Math.min(...xs)-1,minY=Math.min(...ys)-1;
+  const box=[minX,minY,Math.max(...xs)+1-minX,Math.max(...ys)+1-minY].join(' ');
+  return '<section><h2><span>'+id+'</span>'+title+'</h2><svg role="img" aria-label="'+title+'" viewBox="'+box+'"><g fill="#0a162b" stroke="#e4c087" stroke-width=".065">'+outline+'</g><g class="delegates">'+dots(outer,'delegates')+'</g><g class="bureau">'+dots(inner,'bureau')+'</g></svg><p>'+caption+'</p></section>';
+ }).join('');
+}
+document.querySelector('.legend').innerHTML=groups.map(g=>'<span style="--color:'+g.color+'"><i></i>'+g.name+'<b>'+g.delegates+'</b></span>').join('');
+document.querySelector('button').onclick=draw;
+draw();
+</script></html>

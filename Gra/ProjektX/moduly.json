@@ -1,0 +1,67 @@
+{
+  "game": [
+    "dane/partie.js",
+    "dane/wybory.js",
+    "silnik/sejm.js",
+    "dane/doradcy.js",
+    "dane/kolej.js",
+    "silnik/izba.js",
+    "silnik/kalendarz.js",
+    "silnik/partie.js",
+    "silnik/budzet.js",
+    "silnik/przebieg.js",
+    "silnik/wotum.js",
+    "wydarzenia/2027-12.js",
+    "wydarzenia/2028-01.js",
+    "wydarzenia/2028-02.js",
+    "wydarzenia/2028-03.js",
+    "wydarzenia/2028-04.js",
+    "wydarzenia/2028-05.js",
+    "wydarzenia/2028-06.js",
+    "wydarzenia/2028-07.js",
+    "wydarzenia/2028-08.js",
+    "wydarzenia/2028-09.js",
+    "wydarzenia/2028-10.js",
+    "wydarzenia/2028-11.js",
+    "wydarzenia/2028-12.js",
+    "silnik/redakcja.js", "wydarzenia/wiosna.js", "wydarzenia/lato.js", "wydarzenia/kluby.js", "wydarzenia/jesien.js", "wydarzenia/grudzien.js", "dane/przejscia.js",
+    "dane/osiagniecia.js"
+  ],
+  "view": [
+    "widok/przysiega.js",
+    "widok/tekst.js",
+    "widok/poczatek.js",
+    "widok/panele.js",
+    "widok/zrodla.js",
+    "widok/muzyka.js",
+    "widok/wydarzenie.js",
+    "widok/kalendarz.js",
+    "widok/zdjecia.js",
+    "widok/glosowania.js",
+    "widok/wplywy.js",
+    "widok/otoczenie.js",
+    "widok/losy.js",
+    "widok/decyzje.js",
+    "widok/zmiany.js",
+    "widok/wybory.js",
+    "widok/osiagniecia.js",
+    "widok/izba.js",
+    "widok/nawigacja.js"
+  ],
+  "styles": [
+    "style/gra.css",
+    "style/panele.css",
+    "style/wybory.css",
+    "style/osiagniecia.css",
+    "style/izba.css"
+  ],
+  "libraries": [
+    "../Projekt/vendor/d3.v7.min.js",
+    "../Projekt/vendor/d3-parliament.js"
+  ],
+  "licenses": [
+    "../Projekt/vendor/D3-LICENSE.txt",
+    "../Projekt/vendor/Dynamic-LICENSE.txt",
+    "../Projekt/vendor/Parliament-LICENSE.txt"
+  ]
+}

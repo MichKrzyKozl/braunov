@@ -1,6 +1,18 @@
 # Braunov · Przekazanie kolejnemu modelowi
 
-## Aktualna redakcja IX · Izba Wspólnot
+## Redakcja X · grywalna
+
+Paweł zatwierdził [plan X](29-Plan-X.html). Aktualne są [gra X](30-Rok-X.html#start), [drzewka](31-Drogi-X.html), [raport i zapisy porównawcze](32-Raport-X.html) oraz [źródła i testy](../ProjektX/README.md). IX i jej zapisy zostały zachowane. Fragmenty poniżej dotyczą historii projektu.
+
+W grze są 243 etapy w całym kalendarzu, 401 odpowiedzi, 18 finałów i 32 osiągnięcia. Wynik prologu z października jest ustalony. Wybory 3 maja dotyczą wyłącznie Izby. 27 czerwca rząd może utrzymać Braun, przejąć Bosak lub objąć Wolski z poparciem Nawrockiego. Gramy zbiorową KO do 13 grudnia. Nie dopisuj okresu własnego rządu bez uzgodnienia z Pawłem.
+
+Najważniejsza próba prowadzi przez Siedlce. Obrona wyniku może przynieść dziewięć mandatów delegatów narodowcom, zerwanie z Mentzenem i w czerwcu 231 głosów dla Bosaka. W raporcie są osobne pary dla Izby, odwołania Rudzkiego i ostatecznego wotum. Zmiana kolejności odpowiedzi nie zmienia zapisów X. Nie używaj ponownie istniejących kluczy w innym znaczeniu.
+
+Do sprawdzenia z graczem pozostają zrozumiałość kosztów i tempo. W próbie mieszanej często pęka co najmniej jedna frakcja. Algorytm zawsze preferujący uspokojenie liberałów nie wygrał w 2000 próbach. Nie oznacza to, że nie da się wygrać z liberałami. Podtrzymanie kontaktów i ugody są istotne. Zwykły spór uruchamia się od czterech punktów, złamanie konkretnej gwarancji może go wywołać wcześniej. Wydatki KO i gospodarka pozostają osobne. Zmiany gospodarki może wprowadzić tylko rząd.
+
+Do kolejnej redakcji wróć do [uwag Pawła](../../notatki.txt), [wniosków po alfie](24-Wnioski-po-alfie.md) i [stylu](Uwagi-styl-VI.md). Teksty drugorzędne pozostają szkicowe. Oceniaj skutek i zrozumiałość, zanim wydłużysz akapity. Układ IX i wybory z podkową pozostają. Bez dopisywania klasycznej muzyki. Wykaz źródeł jest na stronie gry.
+
+## Poprzednia redakcja IX · Izba Wspólnot
 
 [Wybory 2027](28-Rok-IX.html#wybory) · [Przysięga](28-Rok-IX.html#prolog1) · [Pierwsze dni](28-Rok-IX.html#gra) · [Otoczenie premiera](28-Rok-IX.html#otoczenie) · [Trzy rządy](28-Rok-IX.html#zmiany) · [Losy partii](28-Rok-IX.html#losy)
 

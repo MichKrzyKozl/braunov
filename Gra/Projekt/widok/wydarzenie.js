@@ -41,7 +41,7 @@ function paragraphs(s){
  const body=resolve(calendar[s.i].body,s);
  return Array.isArray(body)?body:body?[body]:[];
 }
-function sections(items,tail){
+function sections(items,tail,reveal=''){
  const blocks=[''],questions=[];
  for(const text of items){
   if(text.startsWith('?')){questions.push(text.slice(1));blocks.push('')}
@@ -50,12 +50,12 @@ function sections(items,tail){
  let html=blocks.pop()+tail;
  while(blocks.length){
   const n=blocks.length;
-  html=blocks.pop()+'<button type="button" class="choice" aria-controls="part-'+n+'">'+paint(questions.pop())+'</button><div class="passage" id="part-'+n+'" hidden tabindex="-1">'+html+'</div>';
+  html=blocks.pop()+'<button type="button" class="choice" aria-controls="part-'+n+'">'+paint(questions.pop())+'</button><div class="passage" id="part-'+n+'" hidden tabindex="-1">'+(n===1?reveal:'')+html+'</div>';
  }
  return html;
 }
 function play(url){
- const [saved,selected]=url.split('~'),result=readGame(saved);
+ const [saved,selected]=url.split('~'),result=readCampaign(saved);
  if(!result)return panel('<h1>Niepełny zapis</h1>'+link('gra','Wróć do początku IX'));
  const path=saved.slice(0,result.blockedAt??saved.length);
  const {s,journal}=result,ev=calendar[s.i],opts=available(s),[left,right]=aside(s);
@@ -69,7 +69,7 @@ function play(url){
   title=endings[s.route][+s.end[1]-1];
   body=eventChamber(s)+endingText(s).map(para).join('')+tail+details('Głosy posłów i warunki',forecastHtml(s.final))+paths28(s)+
    '<div class="notes">'+para('Decyzje z wyborem · '+s.count+'　 W tym prośby · '+s.requests)+para('Jedna możliwa odpowiedź · '+s.forced+'　 Narady · '+s.round)+'</div>'+
-   '<div class="actions">'+link('wybory','Nowa rozgrywka')+link('gra/'+path.slice(0,-1),'Wróć do głosowania')+'</div>';
+   '<div class="actions">'+link('osiagniecia','Osiągnięcia')+link('wybory','Nowa rozgrywka')+link('gra/'+path.slice(0,-1),'Wróć do głosowania')+'</div>';
  }else{
   if(ev.id==='final')tail+=details('Szacunek klubu przed głosowaniem',[true,false].map(short=>{
    const v=forecast(s,short);
@@ -78,7 +78,8 @@ function play(url){
   if(ev.type==='decision')tail+='<div class="block">'+(legal(s).length===1?caps('Jedyne możliwe stanowisko'):'')+
    decisionRows(s,path,opts)+'</div>';
   else tail+=choice(path+'0',nextCaption(s)||({wotum:'Pierwsze decyzje premiera →',minister:'Odpowiedź Brauna →',sukcesja:'Stanowisko lewicy →'})[ev.id]||'Dalej →','');
-  body=info+illustration(s)+eventChamber(s)+sections(paragraphs(s),tail);
+  const photo=illustration(s),inCongress=ev.id==='kongres';
+  body=info+(inCongress?'':photo)+eventChamber(s)+sections(paragraphs(s),tail,inCongress?photo:'');
  }
  const tag=paint(ev.type==='decision'&&s.f.ro?'Ruch Obywatelski':ev.tag);
  const mid=panel(caps(tag+'　·　'+dateFull(ev.day))+'<h1>'+paint(title)+'</h1>'+body+

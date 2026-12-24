@@ -25,7 +25,7 @@
 .swatch{display:inline-block;width:.87em;height:.87em;vertical-align:-.05em;margin-right:.45em;border:1px solid #ffffff47}
 .returns .neutral{color:var(--dim)}
 .night{border-top:1px solid var(--rule);margin-top:1em;padding-top:.85em}
-.threshold{color:var(--dim);text-align:center;font-size:.88em}
+.divisionChart .seatLabel b{white-space:nowrap;font-size:6.2cqw;font-variant-numeric:tabular-nums}
 .divisionChart{margin:0 auto 1em;max-width:23em}
 .divisionChart .chamberPlot{margin-bottom:.55em}
 @media(max-width:580px){

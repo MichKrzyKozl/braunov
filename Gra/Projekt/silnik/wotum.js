@@ -36,9 +36,24 @@ function forecast(s,short){
  return {votes,ledger,total:votes.reduce((a,v)=>a+(v.yes?v.n:0),0)};
 }
 const endings={
- A:['Koniec weta Izby','Biuro zostaje','Senat publikuje sprzeciwy','Rząd za zgodą Izby'],
- B:['Otwarta debata','Pierwszeństwo klubów','Głos poza kolegium','Tylko za poręczeniem'],
- C:['Gminy bez patrona','Umowy zostają','Umowy do wglądu','Podpis prezydenta']
+ A:[
+  'Braun odwołany. Izba Wspólnot traci wpływ na rząd',
+  'Braun odwołany. Izba Wspólnot zachowuje głos doradczy',
+  'Braun zostaje. Senat ujawnia, które projekty blokuje Izba',
+  'Braun zostaje. Każdy projekt rządu wymaga zgody Izby'
+ ],
+ B:[
+  'Bosak odwołany. Organizacje zabiorą głos bez zgody klubów',
+  'Bosak odwołany. Pierwsze słowo nadal należy do klubów',
+  'Bosak zostaje. Niezależne audycje przetrwały',
+  'Bosak zostaje. Tylko kluby mogą zapraszać do konsultacji'
+ ],
+ C:[
+  'Wolski odwołany. Gminy mogą wystąpić o pomoc z pominięciem Pałacu',
+  'Wolski odwołany. Ugody z Nawrockim pozostają w mocy',
+  'Wolski zostaje. Gminy mogą wspólnie zaskarżyć umowy z Pałacem',
+  'Wolski zostaje. Nawrocki decyduje o pomocy dla gmin'
+ ]
 };
 function finish(f,s){
  const v=s.final=forecast(s,!!f.sto);

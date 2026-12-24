@@ -1,5 +1,13 @@
 # Stan prac | Braunov
 
+## Redakcja X
+
+**[Trzynaście głosów · X](30-Rok-X.html#start)** · [Drzewka](31-Drogi-X.html) · [Raport](32-Raport-X.html) · [Edycja i sprawdzanie](../ProjektX/README.md)
+
+162 miejsca na decyzję, 68 komunikatów i wyników, 12 narad, jeden epilog z 18 wariantami. Razem 243 etapy w kalendarzu wszystkich dróg. Średnio 84,3 decyzji z wyborem w próbie 20 000 rozgrywek. Nowe są między innymi sprawa Jasnej Góry, konkurs europejski, trzy warianty skargi z Radomia, protest sejmików, marsz i warunki mandatu rządu. Starsze numeryczne zapisy otwiera IX.
+
+## Redakcja IX
+
 **[Trzynaście głosów · IX](28-Rok-IX.html#start) · [Wybory 2027](28-Rok-IX.html#wybory)** · [Otoczenie premiera](28-Rok-IX.html#otoczenie) · [Losy partii](28-Rok-IX.html#losy)
 
 158 etapów w całym scenariuszu, w tym 106 miejsc na decyzje, 39 komunikatów i wyników, 12 narad i epilog w 12 wariantach. W 3000 symulacji było od 53 do 77 decyzji z wyborem, średnio 65,7. Osobno przetestowano 238 odpowiedzi, trzy gabinety oraz podział 460 mandatów w każdym z 12 przykładowych finałów. Wybory otwierające grę są poza licznikiem etapów. W Chrome sprawdzono wynik dla szerokości od 320 do 1366 pikseli oraz zjazd PdR i zakładkę sondaży. [Test wykresów](../Projekt/testy/wykres.cjs) sprawdza animację, oba zapisy Nawrockiego, wotum wobec ministra i finały. Pozostaje ocena tempa podczas pełnej rozgrywki.

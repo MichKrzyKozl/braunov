@@ -1,11 +1,7 @@
-government('kongres','03.05','Kongres nie kończy pracy',f=>[
- 'Karol Nawrocki zamknął Kongres po przyjęciu zaleceń. Premier polecił jednak ministerstwom nadal kierować projekty do jego prezydium. Nadał mu nazwę Izby Wspólnot. Prezydent stracił kontrolę nad instytucją, którą sam zwołał.',
- f.zjazd?'Dzięki popartemu przez nas głosowaniu delegatami narodowcy uzyskali kilka miejsc w prezydium.':'Dzięki zasadzie jednego głosu dla każdej organizacji małe związki wymusiły publikację uchwał.',
- '?Co zmienia pierwsza uchwała Izby?',
- 'Prezydium odmówiło poparcia dotacji dla gmin, które nie przysłały delegatów. Braun wycofał projekt z obrad rządu. Senat nie dostał żadnej ustawy, do której mógłby zgłosić poprawki.'
-]);
- news('majPalac','04.05','Pałac Prezydencki','Zamknięcie obrad',f=>[
-  'Nawrocki ogłosił imienny wykaz delegatów, których mandat wygasł wczoraj o osiemnastej. Nazwiska kilkunastu z nich widnieją pod pierwszą uchwałą Izby. W czasie głosowania obecni byli już tylko ich zastępcy.',
+government('kongres','03.05','Wybory do Izby Wspólnot',congressText,(f,s)=>{s.izba=communityElection(f)});
+ news('majPalac','04.05','Pałac Prezydencki','Zamknięcie obrad',(f,s)=>[
+  s.izba.allies<s.izba.need?'Zgodnie z obietnicą złożoną związkom Izba ogłosiła imienny protokół pierwszego głosowania. Kancelaria Prezydenta potrzebowała niespełna godziny, żeby znaleźć w nim nazwiska osób, których mandaty wygasły o osiemnastej.':'Prezydium podało tylko wynik głosowania. Dziś rano Nawrocki pokazał kopię listy obecności. Przy kilku nazwiskach widnieją podpisy dwóch różnych osób.',
+  'W czasie głosowania na sali byli już tylko zastępcy wyznaczeni przez Rudzkiego. W protokole pozostawiono nazwiska delegatów, którzy wyszli razem z prezydentem.',
   f.palac?'W lutym przekazaliśmy Wolskiemu skargi miast. Prezydent zgodził się udostępnić Senatowi oryginały pełnomocnictw. W zamian chce, by Wolski uczestniczył w przesłuchaniach burmistrzów.':'W lutym pozostawiliśmy skargi miast w Senacie. Wolski zwrócił się do burmistrzów z pominięciem naszego klubu. Ci, którzy chcą odroczenia spłat, mają przesłać mu kopie pełnomocnictw.',
   'Braun odmówił unieważnienia uchwały. Minister podtrzymał wszystkie zastępstwa.'
  ]);

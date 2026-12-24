@@ -1,5 +1,5 @@
 const pages={
- start:front,wybory:electionResults,tekst:manuscript,reguly:rulesPage,zmiany:changes,zrodla:sources,
+ start:front,osiagniecia:achievementPage,wybory:electionResults,tekst:manuscript,reguly:rulesPage,zmiany:changes,zrodla:sources,
  losy:()=>play(demos.byEnd.C1),otoczenie:()=>play(''),bosak:()=>play(demos.goals.przesluchanieBosaka),
  umowa:()=>play(pair27.start),kolej:()=>play(demos.paths.kolej)
 };

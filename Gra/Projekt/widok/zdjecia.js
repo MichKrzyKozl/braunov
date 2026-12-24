@@ -1,6 +1,6 @@
 const photos27={
  bosak:[33,'Krzysztof Bosak'],czarzasty:[58,'Włodzimierz Czarzasty'],holownia:[133,'Szymon Hołownia'],
- 'kosiniak-kamysz':[174,'Władysław Kosiniak-Kamysz'],mentzen:[241,'Sławomir Mentzen'],
+ kaczynski:[148,'Jarosław Kaczyński'],'kosiniak-kamysz':[174,'Władysław Kosiniak-Kamysz'],mentzen:[241,'Sławomir Mentzen'],
  morawiecki:[246,'Mateusz Morawiecki'],zandberg:[442,'Adrian Zandberg']
 };
 function photoCredits(){
@@ -14,7 +14,7 @@ function extraCredits(){
 }
 const portraits={
  bra:['Grzegorz Braun','braun.webp'],bos:['Krzysztof Bosak','sejm-bosak.jpg'],men:['Sławomir Mentzen','sejm-mentzen.jpg'],
- prezydent:['Karol Nawrocki','nawrocki.webp'],prez:['Jarosław Kaczyński','kaczynski.jpg'],mor:['Mateusz Morawiecki','sejm-morawiecki.jpg'],
+ prezydent:['Karol Nawrocki','nawrocki.webp'],prez:['Jarosław Kaczyński','sejm-kaczynski.jpg'],mor:['Mateusz Morawiecki','sejm-morawiecki.jpg'],
  pl:['Szymon Hołownia','sejm-holownia.jpg'],psl:['Władysław Kosiniak-Kamysz','sejm-kosiniak-kamysz.jpg'],
  raz:['Adrian Zandberg','sejm-zandberg.jpg'],nl:['Włodzimierz Czarzasty','sejm-czarzasty.jpg'],
  tusk:['Donald Tusk','tusk.jpg'],trzask:['Rafał Trzaskowski','trzaskowski.jpg'],ko:['Małgorzata Kidawa-Błońska','kidawa.jpg'],

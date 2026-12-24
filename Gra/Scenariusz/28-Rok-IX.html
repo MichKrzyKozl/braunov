@@ -281,7 +281,7 @@ abbr[title]{text-decoration:underline dotted var(--gold);text-underline-offset:.
 .swatch{display:inline-block;width:.87em;height:.87em;vertical-align:-.05em;margin-right:.45em;border:1px solid #ffffff47}
 .returns .neutral{color:var(--dim)}
 .night{border-top:1px solid var(--rule);margin-top:1em;padding-top:.85em}
-.threshold{color:var(--dim);text-align:center;font-size:.88em}
+.divisionChart .seatLabel b{white-space:nowrap;font-size:6.2cqw;font-variant-numeric:tabular-nums}
 .divisionChart{margin:0 auto 1em;max-width:23em}
 .divisionChart .chamberPlot{margin-bottom:.55em}
 @media(max-width:580px){
@@ -293,9 +293,47 @@ abbr[title]{text-decoration:underline dotted var(--gold);text-underline-offset:.
 }
 @media(prefers-reduced-motion:reduce){.chamberPlot .seat{transition:none}}
 
+.awards h1{text-align:center;margin:.45em auto}
+.awardBar,.medalHead{display:flex;justify-content:space-between;align-items:baseline;gap:.45em;flex-wrap:wrap}
+.awardBar{border-block:1px solid var(--rule);padding:.5em 0}
+.awardBar b{font-variant:small-caps;letter-spacing:.04em}
+.medals{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 1.65em;margin:1.2em 0 0}
+.medal{padding:.75em 0 1em;border-top:1px solid var(--line);break-inside:avoid}
+.medalHead{color:var(--dim);font-size:.77em;letter-spacing:.09em;font-variant:small-caps}
+.medal.earned{border-color:var(--gold)}
+.earned .medalHead,#newAwards{color:#93dcac}
+.earned .medalHead span:last-child:before{content:"✓　"}
+.medal h3{margin:.28em 0 .4em;font-size:1.13em;color:var(--paper)}
+.earned h3{color:var(--gold)}
+.medal p,.medal summary{font-size:.92em;line-height:1.28}
+.medal p{color:var(--dim)}
+.medal details{margin:0;border:0;padding:0}
+.medal details[open] p{margin-top:.45em}
+@media(max-width:680px){.medals{grid-template-columns:1fr}.awardBar{font-size:.9em}}
+
+.izbaBoard{margin-bottom:1em}
+.izbaIntro{font-size:.95em}
+.izbaHorseshoe{display:block;width:min(100%,18em);height:auto;margin:.45em auto .55em}
+.izbaBoard [data-list]{transition:opacity .15s}
+.izbaBoard .dimList{opacity:.23}
+.izbaTable th,.izbaTable td{font-size:.97em}
+.izbaTable tbody th{color:var(--paper)}
+.izbaTable.delegated tr>:nth-child(3),.izbaTable.equal tr>:nth-child(2){background:#e4c0870d;color:var(--gold)}
+.izbaTable tfoot td,.izbaTable tfoot th{border-top:1px solid var(--rule);border-bottom:0}
+.izbaTable tfoot td{font-weight:bold}
+.izbaVerdict{font-variant:small-caps;text-align:center;padding:.5em 0;border-block:1px solid var(--rule);margin:.65em 0}
+.izbaVerdict b,.izbaGain{color:var(--gold);white-space:nowrap}
+.izbaBoard details{font-size:.92em}
+.stats .izbaBoard{font-size:.93em}
+.stats .izbaHorseshoe{margin:.5em auto;width:95%}
+.stats .izbaIntro{display:none}
+.stats .izbaBoard .line span:last-child{white-space:nowrap}
+@media(max-width:600px){.izbaTable{font-size:clamp(12px,3.35vw,16px)}.izbaTable th,.izbaTable td{padding:.44em .15em}}
+@media(prefers-reduced-motion:reduce){.izbaBoard [data-list]{transition:none}}
+
 </style></head>
 <body>
-<nav aria-label="Braunov"><a href="#start">Braunov　·　IX</a><button type="button" id="openGuide" aria-haspopup="dialog" aria-controls="guide" title="Jak działa państwo i KO?">Przewodnik</button><a href="#wybory">Wybory</a><a href="#prolog1">Przysięga</a><a href="#gra">Rozegraj</a><a href="#tekst">Cały scenariusz</a><a href="#reguly">Warunki</a><a href="#zmiany">Co się zmieniło</a><button id="musicToggle" type="button" aria-pressed="false">Muzyka wył.</button></nav>
+<nav aria-label="Braunov"><a href="#start">Braunov　·　IX</a><button type="button" id="openGuide" aria-haspopup="dialog" aria-controls="guide" title="Jak działa państwo i KO?">Przewodnik</button><a href="#wybory">Wybory</a><a href="#prolog1">Przysięga</a><a href="#gra">Rozegraj</a><a href="#tekst">Cały scenariusz</a><a href="#reguly">Warunki</a><a href="#osiagniecia">Osiągnięcia<span id="newAwards" aria-live="polite"></span></a><a href="#zmiany">Co się zmieniło</a><button id="musicToggle" type="button" aria-pressed="false">Muzyka wył.</button></nav>
 <dialog id="guide" aria-labelledby="guide-title">
  <header>
   <h2 id="guide-title">Przewodnik</h2>
@@ -363,7 +401,7 @@ abbr[title]{text-decoration:underline dotted var(--gold);text-underline-offset:.
    <h4>Sejm, Senat i ustawy</h4>
    <p>Obradom Sejmu przewodniczy marszałek. Ustawę uchwaloną przez Sejm rozpatruje Senat. Może ją przyjąć bez zmian, wprowadzić poprawki lub odrzucić w całości. Sejm może odrzucić poprawki albo uchwałę Senatu o odrzuceniu ustawy. Senatorowie nie głosują nad wotum nieufności.</p>
    <p>Przy zwykłej ustawie prezydent może skorzystać z weta. Do jego odrzucenia potrzeba większości 3/5 głosów w obecności co najmniej połowy ustawowej liczby posłów. Przy 460 głosujących to <b>276 głosów</b>. Na początku gry sama koalicja rządowa ma ich o 34 za mało.</p>
-   <h4>Projekt Brauna w świecie gry</h4><p>Prezydent zwołuje Kongres Narodu na jeden dzień. Braun chce zatrzymać jego delegatów i utworzyć z nich stałą Izbę Wspólnot. Organizacje wybierają delegatów, ale o tym, która organizacja reprezentuje cały zawód, rozstrzyga minister Rudzki.</p><p>W przyszłej konstytucji premiera Izba zastąpiłaby Senat. Do tego czasu jej siła opiera się na obietnicy ministrów. Gdy prezydium Izby odrzuci projekt rządu, premier zdejmie go z porządku obrad. Można w ten sposób wstrzymać zamówienia jeszcze przed skierowaniem ustawy do Sejmu. Projekty poselskie pozostają poza tym układem.</p><p class="notes"><b>Fikcja kampanii.</b> W scenariuszu Senat pozostaje drugą izbą parlamentu. Kongres i Izba Wspólnot nie mają jego uprawnień.</p>
+   <h4>Projekt Brauna w świecie gry</h4><p>Prezydent zwołuje Kongres Narodu na jeden dzień. Braun chce zatrzymać jego delegatów i utworzyć z nich stałą Izbę Wspólnot. Organizacje wybierają delegatów, ale o tym, która organizacja reprezentuje cały zawód, rozstrzyga minister Rudzki.</p><p>W przyszłej konstytucji premiera Izba zastąpiłaby Senat. Do tego czasu jej siła opiera się na obietnicy ministrów. Gdy prezydium Izby odrzuci projekt rządu, premier zdejmie go z porządku obrad. Można w ten sposób wstrzymać zamówienia jeszcze przed skierowaniem ustawy do Sejmu. Projekty poselskie pozostają poza tym układem.</p><p><b>Wybory do Izby Wspólnot.</b> Do 3 maja organizacje wybierają 144 delegatów. Na Kongresie wybiera się 15 osób do prezydium. Według kwietniowego regulaminu głosuje albo każdy delegat, albo każda organizacja. Do przyjęcia uchwały potrzeba ośmiu głosów w prezydium. Wynik z 3 maja znajdziesz pod składem Sejmu.</p><p class="notes"><b>Fikcja kampanii.</b> W scenariuszu Senat pozostaje drugą izbą parlamentu. Kongres i Izba Wspólnot nie mają jego uprawnień.</p>
    <p class="tiny">Podstawą są <a href="https://www.senat.gov.pl/o-senacie/wybrane-akty-prawne/konstytucja/" target="_blank" rel="noopener noreferrer">art. 95–97, 110, 121–122, 146–148 i 154–159 Konstytucji RP</a>.</p>
   </section>
  </div>
@@ -825,6 +863,59 @@ const railData={
   ]
 };
 
+// Wybory pośrednie. Każda organizacja wysyła co najmniej jednego delegata.
+// Układ wyjściowy opisuje 72 organizacje przed rozstrzygnięciem sporów.
+const communityLists=[
+ ['rzad','Lista Brauna','#efb845',21,52],
+ ['narodowi','Narodowcy Bosaka','#51b698',5,18],
+ ['cechy','Wolne cechy','#72c7ef',7,14],
+ ['gminy','Samorządowcy','#bcabf3',18,32],
+ ['zwiazki','Związki niezależne','#ed8086',21,28]
+];
+const bureauSize=15;
+function communityElection(f){
+ const lists=communityLists.map(([id,name,color,org,delegates])=>({id,name,color,org,delegates}));
+ const byId=Object.fromEntries(lists.map(row=>[row.id,row]));
+ const changes=[];
+ function move(from,to,n,d,why){
+  byId[from].org-=n;byId[from].delegates-=d;
+  byId[to].org+=n;byId[to].delegates+=d;
+  changes.push({to,n,d,why});
+ }
+ if(f.miasta)move('rzad','gminy',2,4,'Po grudniowej zgodzie KO dwie rady miast wystawiły własną reprezentację.');
+ if(f.gminy)move('rzad','gminy',2,4,'Prawo odmowy wspólnych wydatków przekonało wójtów do listy miast.');
+ if(f.zalogi)move('rzad','zwiazki',3,6,'Po wysłuchaniu podwykonawców trzy związki wybrały niezależnych delegatów.');
+ else if(f.inspekcja)move('rzad','zwiazki',1,2,'Po kontroli rozliczeń jeden związek odwołał obu kandydatów ministra.');
+ if(f.cech)move('cechy','narodowi',3,9,'Za przykładem Siedlec trzy duże cechy uznały zwycięstwo narodowców.');
+ if(f.wolnosc)move('rzad','cechy',1,3,'Obietnica dobrowolnych składek przeciągnęła jeden cech na stronę Mentzena.');
+ const delegates=lists.reduce((a,x)=>a+x.delegates,0);
+ const org=lists.reduce((a,x)=>a+x.org,0);
+ const ballot=f.zjazd?'delegates':'org',total=ballot==='delegates'?delegates:org;
+ // Metoda największych reszt. Przy remisie pierwszeństwo ma liczniejsza delegacja.
+ const remainder=x=>(x[ballot]*bureauSize)%total;
+ let free=bureauSize;
+ for(const x of lists){x.bureau=Math.floor(x[ballot]*bureauSize/total);free-=x.bureau}
+ const order=[...lists].sort((a,b)=>remainder(b)-remainder(a)||b.delegates-a.delegates||b.org-a.org);
+ for(const x of order.slice(0,free))x.bureau++;
+ const allies=byId.rzad.bureau+byId.narodowi.bureau;
+ const need=Math.floor(bureauSize/2)+1;
+ return {lists,delegates,org,ballot,allies,need,changes};
+}
+function congressText(f,s){
+ const {allies,need,ballot}=s.izba;
+ const deficit=need-allies;
+ return [
+  ballot==='delegates'?'W kwietniu poparliśmy zasadę „jeden delegat, jeden głos”. Sam cech z Siedlec oddał dziś trzy głosy.':'W kwietniu poparliśmy równe prawo głosu organizacji. Trzej delegaci z Siedlec dostali do spółki jedną kartę.',
+  '?Kto rozstrzygnie pierwsze głosowanie?',
+  'O osiemnastej Karol Nawrocki zamknął Kongres Narodu. Gdy prezydent opuszczał salę, na stołach leżały już kartki z nowym porządkiem obrad. Pierwsze posiedzenie Izby Wspólnot miało się rozpocząć o osiemnastej piętnaście.',
+  deficit<=0?'Braun i Bosak mają w prezydium '+allies+' głosów. Do odrzucenia projektu wystarczy '+need+'. Premier oddał narodowcom prowadzenie pierwszego posiedzenia.':
+   'Do większości w prezydium Braunowi i Bosakowi '+(deficit===1?'brakuje jednego głosu.':'brakuje '+deficit+' głosów.')+' Przedstawiciele małych związków zgodzili się poprzeć pierwszą uchwałę pod warunkiem, że odtąd każde głosowanie będzie imienne i jawne. Premier przystał na ich warunek.',
+  '?Co uchwaliła Izba?',
+  'Prezydium sprzeciwiło się dotacjom dla gmin, które nie przysłały delegatów. Braun zdjął projekt z porządku obrad rządu. Nasza marszałkini Senatu poprosiła o numer druku sejmowego.',
+  'Numeru nie było. Projekt nigdy nie trafił do Sejmu.'
+ ];
+}
+
 // Funkcje warunku, tekstu i reakcji otrzymują (fakty, stan). Bez losowania.
 const calendar=[], always=()=>true;
 const resolve=(x,s)=>typeof x==='function'?x(s.f,s):x;
@@ -1069,7 +1160,7 @@ function step(s,o){
  if(replies[o.key])s.note.push(replies[o.key]);
  return advance(s);
 }
-function readGame(path){
+function readGame(path,visit){
  const s=begin(),journal=[];
  for(let i=0;i<path.length;i++){
   const ev=calendar[s.i],opts=available(s),index=parseInt(path[i],36);
@@ -1077,6 +1168,7 @@ function readGame(path){
   if(!affordable(s,opts[index]))return {s,journal,blockedAt:i};
   if(ev.type==='decision')journal.push([path.slice(0,i),ev.day,resolve(opts[index].label,s)]);
   step(s,opts[index]);
+  visit?.(s);
  }
  return {s,journal};
 }
@@ -1119,9 +1211,24 @@ function forecast(s,short){
  return {votes,ledger,total:votes.reduce((a,v)=>a+(v.yes?v.n:0),0)};
 }
 const endings={
- A:['Koniec weta Izby','Biuro zostaje','Senat publikuje sprzeciwy','Rząd za zgodą Izby'],
- B:['Otwarta debata','Pierwszeństwo klubów','Głos poza kolegium','Tylko za poręczeniem'],
- C:['Gminy bez patrona','Umowy zostają','Umowy do wglądu','Podpis prezydenta']
+ A:[
+  'Braun odwołany. Izba Wspólnot traci wpływ na rząd',
+  'Braun odwołany. Izba Wspólnot zachowuje głos doradczy',
+  'Braun zostaje. Senat ujawnia, które projekty blokuje Izba',
+  'Braun zostaje. Każdy projekt rządu wymaga zgody Izby'
+ ],
+ B:[
+  'Bosak odwołany. Organizacje zabiorą głos bez zgody klubów',
+  'Bosak odwołany. Pierwsze słowo nadal należy do klubów',
+  'Bosak zostaje. Niezależne audycje przetrwały',
+  'Bosak zostaje. Tylko kluby mogą zapraszać do konsultacji'
+ ],
+ C:[
+  'Wolski odwołany. Gminy mogą wystąpić o pomoc z pominięciem Pałacu',
+  'Wolski odwołany. Ugody z Nawrockim pozostają w mocy',
+  'Wolski zostaje. Gminy mogą wspólnie zaskarżyć umowy z Pałacem',
+  'Wolski zostaje. Nawrocki decyduje o pomocy dla gmin'
+ ]
 };
 function finish(f,s){
  const v=s.final=forecast(s,!!f.sto);
@@ -1321,18 +1428,14 @@ decision('antena','13.04','Kto ogłosi ugodę?',f=>(f.palac?'Po przekazaniu spra
 dispute('l',1,'16.04','Liberałowie domagają się prawa do odwołania pełnomocników, którzy podpiszą umowę bez zgody koła.','Wstrzymajmy podpisy do kontroli przez członków. Miasta będą czekać na ugody.','Podtrzymajmy ważność wszystkich upoważnień.','PSL-');
 decision('bezBiur','19.04','Gminy bez pełnomocnika',f=>f.zdrada?'Po wycofaniu się wolontariuszy skarżący nie mają już przedstawicieli. PSL może przejąć ich sprawy.':'Nie uzyskaliśmy wspólnej pomocy Polski 2050. Ostatnie odwołania przed Kongresem przyjmie Senat lub sieć biur ludowców. Wybór pełnomocnika przesądzi, kto będzie miał dostęp do akt.',
  [opt('sieciPSL','Przekażmy sprawy biurom PSL. Wójtowie zyskają wpływ na kolejność odwołań.','PSL++ s-'),opt('samSenat','Zostawmy sprawy w Senacie. Przed majem rozpatrzymy tylko odwołania zbiorowe.','l- PSL-')],f=>!f.akta||f.zdrada);
-decision('zjazd','22.04','Regulamin Kongresu','Prezydent proponuje głosowanie według liczby reprezentowanych organizacji. Narodowcy chcą głosowania delegatami, bo wygrali w największych cechach. Ich przewaga pozwoliłaby im wybrać władze Kongresu z Braunem.',
+decision('zjazd','22.04','Regulamin Kongresu','Na 3 maja wydrukowano 144 karty do głosowania. Pałac chce odesłać połowę do drukarni. Prezydent uważa, że każda z 72 organizacji powinna dostać po jednej. Narodowcy wygrali w największych cechach i żądają karty dla każdego delegata. Razem z ludźmi Brauna mogą w ten sposób zdobyć osiem z piętnastu miejsc w prezydium.',
  [opt('zjazd','Poprzyjmy równy głos każdego delegata, także z największych organizacji.','KF+ s-'),opt('limit','Zagwarantujmy po jednym głosie każdej organizacji. Mniejsze związki zachowają wpływ.','R+ PSL+ KF-')]);
 meeting('28.04');
 
-government('kongres','03.05','Kongres nie kończy pracy',f=>[
- 'Karol Nawrocki zamknął Kongres po przyjęciu zaleceń. Premier polecił jednak ministerstwom nadal kierować projekty do jego prezydium. Nadał mu nazwę Izby Wspólnot. Prezydent stracił kontrolę nad instytucją, którą sam zwołał.',
- f.zjazd?'Dzięki popartemu przez nas głosowaniu delegatami narodowcy uzyskali kilka miejsc w prezydium.':'Dzięki zasadzie jednego głosu dla każdej organizacji małe związki wymusiły publikację uchwał.',
- '?Co zmienia pierwsza uchwała Izby?',
- 'Prezydium odmówiło poparcia dotacji dla gmin, które nie przysłały delegatów. Braun wycofał projekt z obrad rządu. Senat nie dostał żadnej ustawy, do której mógłby zgłosić poprawki.'
-]);
- news('majPalac','04.05','Pałac Prezydencki','Zamknięcie obrad',f=>[
-  'Nawrocki ogłosił imienny wykaz delegatów, których mandat wygasł wczoraj o osiemnastej. Nazwiska kilkunastu z nich widnieją pod pierwszą uchwałą Izby. W czasie głosowania obecni byli już tylko ich zastępcy.',
+government('kongres','03.05','Wybory do Izby Wspólnot',congressText,(f,s)=>{s.izba=communityElection(f)});
+ news('majPalac','04.05','Pałac Prezydencki','Zamknięcie obrad',(f,s)=>[
+  s.izba.allies<s.izba.need?'Zgodnie z obietnicą złożoną związkom Izba ogłosiła imienny protokół pierwszego głosowania. Kancelaria Prezydenta potrzebowała niespełna godziny, żeby znaleźć w nim nazwiska osób, których mandaty wygasły o osiemnastej.':'Prezydium podało tylko wynik głosowania. Dziś rano Nawrocki pokazał kopię listy obecności. Przy kilku nazwiskach widnieją podpisy dwóch różnych osób.',
+  'W czasie głosowania na sali byli już tylko zastępcy wyznaczeni przez Rudzkiego. W protokole pozostawiono nazwiska delegatów, którzy wyszli razem z prezydentem.',
   f.palac?'W lutym przekazaliśmy Wolskiemu skargi miast. Prezydent zgodził się udostępnić Senatowi oryginały pełnomocnictw. W zamian chce, by Wolski uczestniczył w przesłuchaniach burmistrzów.':'W lutym pozostawiliśmy skargi miast w Senacie. Wolski zwrócił się do burmistrzów z pominięciem naszego klubu. Ci, którzy chcą odroczenia spłat, mają przesłać mu kopie pełnomocnictw.',
   'Braun odmówił unieważnienia uchwały. Minister podtrzymał wszystkie zastępstwa.'
  ]);
@@ -1770,6 +1873,34 @@ for(const [id,label] of Object.entries({
  kolejarze:'Wyniki wyborów w Gdańsku →',kongres:'Stanowisko prezydenta →',majPalac:'Sprawdźmy pełnomocnictwa →'
 }))scene(id).next=label;
 
+// Sprawdzane po wejściu w scenę. Wczytanie zapisu odtwarza też wcześniejsze osiągnięcia.
+const achievements=[
+ ['trzynasty','Trzynasty nie zawiódł','Odwołaj Rudzkiego dokładnie 231 głosami.',
+  (s,f)=>f.minister],
+ ['excel','Czterej pancerni i Excel','Doprowadź do grudniowego głosowania bez odejścia żadnej z czterech frakcji KO.',
+  s=>calendar[s.i].id==='final'&&Object.values(s.n).every(n=>n!==null)],
+ ['otwarta','Drzwi otwarte na oścież','Strać liberałów na rzecz Polski 2050 i doprowadź do powstania Polski Otwartej.',
+  (s,f)=>f.otwarta],
+ ['zmiana','Nocna zmiana','Zastąp Tuska Trzaskowskim po przywróceniu wyniku prawyborów.',
+  (s,f)=>f.trzask],
+ ['fabryka','Kapitał i praca','Połącz posłów Razem i grupę Morawieckiego w Polsce Pracującej.',
+  (s,f)=>f.pp],
+ ['honorowy','Założyciel honorowy','Doprowadź do tego, by Unia Narodowa i Zjednoczona Lewica zasiadały w tym samym Sejmie.',
+  s=>party(s,'bos')==='UN'&&party(s,'raz')==='ZL',true],
+ ['bis','Premierem jest kolega','Pozwól Braunowi odzyskać przywództwo w Unii Narodowej, gdy premierem pozostaje Bosak.',
+  (s,f)=>f.B&&f.braunGora],
+ ['palac','Bezpartyjny, 167 posłów','Zgromadź co najmniej 167 posłów w prezydenckim PdR.',
+  (s,f)=>f.C&&seats(s).PdR>=167,true],
+ ['osobno','Razem, ale osobno','Po rozpadzie Zjednoczonej Lewicy wynegocjuj poparcie samodzielnego Razem dla rządu na sto dni.',
+  (s,f)=>s.end&&f.rozpadZL&&f.sto&&s.final.votes.some(v=>v.id==='raz'&&v.yes)],
+ ['ostatni','Proszę nie wychodzić z sali','Zmień rząd w grudniu dokładnie 231 głosami.',
+  s=>s.end&&s.final.total===231],
+ ['czwartek','Oddajemy głos opozycji','Zmień rząd po zagwarantowaniu przeciwnikom pierwszego czwartku na antenie.',
+  (s,f)=>s.end&&f.win&&f.pierwszyCzwartek],
+ ['gratis','Za darmo to uczciwa cena','Zmień rząd bez wydania choćby jednego punktu budżetu partii.',
+  (s,f)=>s.end&&f.win&&!s.records.some(r=>r.amount<0),true]
+];
+
 const demos={"paths":{"wotum":"","warunek":"0","zaproszenie":"00","izba":"000","porzadek":"0000","odpowiedzPalacu":"00000","miasta":"000000","powiat":"0000000","lokale":"00000000","gminy":"000000000","prawoGmin":"0000000000","godzina":"00000000000","rada29.12":"000000000000","kolejarze":"0000000000000","kolej":"00000000000000","podwykonawcy":"000000000000000","wysluchanie":"0000000000000000","gdansk":"00000000000000000","rejestr":"000000000000000000","skargi":"0000000000000000000","ochrona":"00000000000000000000","zastepca":"000000000000000000000","wlasciciel":"0000000000000000000000","parafie":"00000000000000000000000","rada29.01":"000000000000000000000000","cech":"0000000000000000000000000","burmistrz":"00000000000000000000000000","siec":"000000000000000000000000000","zaliczki":"0000000000000000000000000000","przemysl":"00000000000000000000000000000","rada":"000000000000000000000000000000","odlewnia":"0000000000000000000000000000000","ugody":"00000000000000000000000000000000","rada28.02":"000000000000000000000000000000000","mor":"0000000000000000000000000000000000","szkoly":"00000000000000000000000000000000000","skladka":"000000000000000000000000000000000000","nakaz":"0000000000000000000000000000000000000","przerwa":"00000000000000000000000000000000000000","gornicy":"000000000000000000000000000000000000000","rada29.03":"0000000000000000000000000000000000000000","dowod":"00000000000000000000000000000000000000000","antena":"000000000000000000000000000000000000000000","sporl1":"0000000000000000000000000000000000000000000","zjazd":"00000000000000000000000000000000000000000000","rada28.04":"000000000000000000000000000000000000000000000","kongres":"0000000000000000000000000000000000000000000000","majPalac":"00000000000000000000000000000000000000000000000","kontrola":"000000000000000000000000000000000000000000000000","konfa":"0000000000000000000000000000000000000000000000000","gwarancja":"00000000000000000000000000000000000000000000000000","obserwatorzy":"000000000000000000000000000000000000000000000000000","rada29.05":"0000000000000000000000000000000000000000000000000000","minister":"00000000000000000000000000000000000000000000000000000","odpowiedz":"000000000000000000000000000000000000000000000000000000","archiwum":"0000000000000000000000000000000000000000000000000000000","radaGmin":"00000000000000000000000000000000000000000000000000000000","ochronaMiejsc":"000000000000000000000000000000000000000000000000000000000","regiony":"0000000000000000000000000000000000000000000000000000000000","bezPSL":"00000000000000000000000000000000000000000000000000000000000","liczenie":"000000000000000000000000000000000000000000000000000000000000","kandydaci":"0000000000000000000000000000000000000000000000000000000000000","sukcesja":"00000000000000000000000000000000000000000000000000000000000000","lewica":"000000000000000000000000000000000000000000000000000000000000000","rada30.06":"0000000000000000000000000000000000000000000000000000000000000000","latoB":"00000000000000000000000000000000000000000000000000000000000000000","veto":"000000000000000000000000000000000000000000000000000000000000000000","mentzen":"0000000000000000000000000000000000000000000000000000000000000000000","cenaB":"00000000000000000000000000000000000000000000000000000000000000000000","lipiecB":"000000000000000000000000000000000000000000000000000000000000000000000","centrum":"0000000000000000000000000000000000000000000000000000000000000000000000","td":"00000000000000000000000000000000000000000000000000000000000000000000000","raty":"000000000000000000000000000000000000000000000000000000000000000000000000","kraj":"0000000000000000000000000000000000000000000000000000000000000000000000000","rada29.07":"00000000000000000000000000000000000000000000000000000000000000000000000000","teresa":"000000000000000000000000000000000000000000000000000000000000000000000000000","protokol":"0000000000000000000000000000000000000000000000000000000000000000000000000000","slowo":"00000000000000000000000000000000000000000000000000000000000000000000000000000","sporl2":"000000000000000000000000000000000000000000000000000000000000000000000000000000","kopie":"0000000000000000000000000000000000000000000000000000000000000000000000000000000","sporp1":"00000000000000000000000000000000000000000000000000000000000000000000000000000000","rada29.08":"000000000000000000000000000000000000000000000000000000000000000000000000000000000","gosc":"0000000000000000000000000000000000000000000000000000000000000000000000000000000000","rezyserka":"00000000000000000000000000000000000000000000000000000000000000000000000000000000000","prawica":"000000000000000000000000000000000000000000000000000000000000000000000000000000000000","stanowisko":"0000000000000000000000000000000000000000000000000000000000000000000000000000000000000","sieci":"00000000000000000000000000000000000000000000000000000000000000000000000000000000000000","spis":"000000000000000000000000000000000000000000000000000000000000000000000000000000000000000","kryzys":"0000000000000000000000000000000000000000000000000000000000000000000000000000000000000001","rada23.09":"00000000000000000000000000000000000000000000000000000000000000000000000000000000000000010","archiwa":"000000000000000000000000000000000000000000000000000000000000000000000000000000000000000100","partieAkt":"0000000000000000000000000000000000000000000000000000000000000000000000000000000000000001000","wynikAkt":"00000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000","prezydentMiasta":"000000000000000000000000000000000000000000000000000000000000000000000000000000000000000100000","ustrój":"0000000000000000000000000000000000000000000000000000000000000000000000000000000000000001000000","rada20.10":"00000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000","kandydatka":"000000000000000000000000000000000000000000000000000000000000000000000000000000000000000100000000","radiowa":"0000000000000000000000000000000000000000000000000000000000000000000000000000000000000001000000000","zrodlo":"00000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000","termin":"000000000000000000000000000000000000000000000000000000000000000000000000000000000000000100000000000","dowody":"0000000000000000000000000000000000000000000000000000000000000000000000000000000000000001000000000000","niezalezni":"00000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000","mandaty":"000000000000000000000000000000000000000000000000000000000000000000000000000000000000000100000000000000","rozliczenie":"0000000000000000000000000000000000000000000000000000000000000000000000000000000000000001000000000000000","fundament":"00000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000","rada26.11":"000000000000000000000000000000000000000000000000000000000000000000000000000000000000000100000000000000000","ostatniSojusz":"0000000000000000000000000000000000000000000000000000000000000000000000000000000000000001000000000000000000","odpowiedzOpozycji":"00000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000","druk":"000000000000000000000000000000000000000000000000000000000000000000000000000000000000000100000000000000000000","terminK":"0000000000000000000000000000000000000000000000000000000000000000000000000000000000000001000000000000000000000","final":"00000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000","koniec":"000000000000000000000000000000000000000000000000000000000000000000000000000000000000000100000000000000000000000","bezZalogi":"000000111801","bezBiur":"000000111801110111111110113011101411","spork1":"00000011180111011111111011301110141111400101","spork1Wynik":"000000111801110111111110113011101411114001011","spors1":"00000011180111011111111011301110141111400101105001011","spors1Wynik":"000000111801110111111110113011101411114001011050010111","latoA":"0000001118011101111111101130111014111140010110500101110101002","listy":"00000011180111011111111011301110141111400101105001011101010020","lipiecA":"000000111801110111111110113011101411114001011050010111010100201","pracujaca":"0000001118011101111111101130111014111140010110500101110101002011101001","sporp1Wynik":"00000011180111011111111011301110141111400101105001011101010020111010011111","pis":"0000001118011101111111101130111014111140010110500101110101002011101001111100","krytycy":"0000001118011101111111101130111014111140010110500101110101002011101001111100100110","ratyfikacja":"00000011180111011111111011301110141111400101105001011101010020111010011111001001101110110111011111011","latoC":"0000000000000000000000000000000000000000000000000000000020010000000","radaC":"00000000000000000000000000000000000000000000000000000000200100000000","wojtowie":"000000000000000000000000000000000000000000000000000000002001000000000","cenaC":"0000000000000000000000000000000000000000000000000000000020010000000000","srC":"00000000000000000000000000000000000000000000000000000000200100000000000","lipiecC":"000000000000000000000000000000000000000000000000000000002001000000000000","oferta":"0000000000000000000000000000000000000000000000000000000020010000000000000000000000000","redukcja":"00000000000000000000000000000000000000000000000000000000200100000000000000000000000000","klauzula":"000000000000000000000000000000000000000000000000000000002001000000000000000000000000000","kontakt":"00000011100111000000010011000010001","dwaKluby":"0000001110011100000001001100001000100010000100000010000101000021000001","odmowaKlubu":"00000011100111000000010011000010001000100001000000100001010000210000010","sporp2":"0000001110011100000001001100001000100010000100000010000101000021000001000100001001000","spors2":"000000111001110000000100110000100010001000010000001000010100002100000100010000100100001","sporp2Wynik":"0000000011040000101101000100130100001100100001010600010100100500020005000000000011016201","poprawka13":"0000000011040000101101000100130100001100100001010600010100100500020005000000000011016201002501","bezPartnerow":"0000000011040000101101000100130100001100100001010600010100100500020005000000000011016201002501110","razem":"000000001104000010110100010013010000110010000101060001010010050002000500000000001101620100250111011","wybrzeze":"0000001001001100010010100110000000101110000001000011101000000010010001010001001100000010111011000","sporl1Wynik":"0000000110b011100014101101050011026001","sporl2Wynik":"0000001010501110010060111001301010021000014000000500000001020030001010100011","ostatnie":"00000010105011100100601110013010100210000140000005000000010200300010101000110010111000100200000000010","poradnie":"00000010110011000110000","trzA":"000000101100110001100001001100000001001100000001000100010000000","spors2Wynik":"000000101100110001100001001100000001001100000001000100010000000100000001100001001001020011","cenaA":"00000000101000111001110010100010000100000011000001000010010100000020","podpisyR":"000000001010001110011100101000100001000000110000010000100101000000200000000100001001101002010001010110","spork2":"00000010005001110001151101100150100000010000100001000000100000012201041","spork2Wynik":"0000001010001100101011120001001100000010000100000010101000000110000011","kopia":"000000001000b01100010011000011100201004101070000","porozumienie":"000000001001500010000000110000000601000180100100001010000","zerwanie":"00000010107011100000040100011100000001"},"byEnd":{"B2":"000000000000000000000000000000000000000000000000000000000000000000000000000000000000000100000000000000000000000","A3":"00000011180111011111111011301110141111400101105001011101010020111010011111001001101110110111011111011111","C2":"0000000000000000000000000000000000000000000000000000000020010000000000000000000000000000000000000000000000100000000","B3":"0000001001001100010010100110000000101110000001000011101000000010010001010001001100000010111011000100000","C3":"0000001001c00100001100000201006011000700000400100110001011010300301100002011001010010011021010000101011112101","B4":"00000011060110000070000000110210004001000010003000001100000040011000210110110100110000000000001000110502011","A2":"000000001000b01100010011000011100201004101070000001400011110101000001101021001015100110020001020100010110002110","B1":"00000010119000010000200120112011001410000300001030001101020010012000110011011031000010011010101000110101210010","A4":"000000101070111011131020011601110131001130010110300100000000020101000100013100110101003210101101101021111","C4":"0000000101090001110110400100003021001100010200001000012100000000010010101016100001001001100010011001502010","C1":"00000011000100001101000200000001000000010000101100011100002000010100001001010100110000110100000000000011011100","A1":"0000001105000110001151001100115001001201100010000103000111000000101000103100110010010002100030000110010210110"},"variants":{"powiat":{"biura":"0000000"},"lokale":{"osobno":"00000000"},"gminy":{"prosPSL":"000000000"},"skargi":{"prosPL":"0000000000000000000","sady":"000000111801110"},"zastepca":{"prosNagranie":"000000000000000000000","stenogram":"000000000000000000000"},"siec":{"zbiorowe":"000000000000000000000000000","prosNL":"000000111801110111111"},"szkoly":{"wyjatek":"00000000000000000000000000000000000"},"nakaz":{"wglad":"0000000000000000000000000000000000000"},"gornicy":{"prosProwadzenie":"000000000000000000000000000000000000000"},"dowod":{"poufne":"00000000000000000000000000000000000000000","zdrada":"00000000000000000000000000000000000000000","rozmowy":"0000001118011101111111101130111014","opinia":"0000001118011101111111101130111014"},"antena":{"radio":"000000000000000000000000000000000000000000"},"kontrola":{"protokoly":"000000000000000000000000000000000000000000000000"},"obserwatorzy":{"wejsc":"000000000000000000000000000000000000000000000000000"},"radaGmin":{"rezerwaMiast":"00000000000000000000000000000000000000000000000000000000","kraj":"00000000000000000000000000000000000000000000000000000000","prosLud":"000000010010001000011010210100000110001010010001000000"},"regiony":{"regiony":"0000000000000000000000000000000000000000000000000000000000"},"bezPSL":{"porady":"00000000000000000000000000000000000000000000000000000000000"},"kandydaci":{"zgodaB":"0000000000000000000000000000000000000000000000000000000000000","zgodaC":"0000000000000000000000000000000000000000000000000000000000000"},"veto":{"goscie":"000000000000000000000000000000000000000000000000000000000000000000"},"lipiecB":{"apelacja":"000000000000000000000000000000000000000000000000000000000000000000000","odmowaSzkoly":"00000010010011000100101001100000001011100000010000111010000000"},"centrum":{"samodzielna":"0000000000000000000000000000000000000000000000000000000000000000000000","duet":"0000000000000000000000000000000000000000000000000000000000000000000000","czasPSL":"00000000010b0110000219001100013000000310010130000012001000101002010"},"slowo":{"skargiOb":"00000000000000000000000000000000000000000000000000000000000000000000000000000"},"gosc":{"komisja":"0000000000000000000000000000000000000000000000000000000000000000000000000000000000","odroczenie":"0000000000000000000000000000000000000000000000000000000000000000000000000000000000","zamknij":"00000010010011000100101001100000001011100000010000111010000000100100010100"},"sieci":{"wspolnyGlos":"00000000000000000000000000000000000000000000000000000000000000000000000000000000000000"},"archiwa":{"prosSLD":"000000000000000000000000000000000000000000000000000000000000000000000000000000000000000100"},"ustrój":{"trzask":"0000000000000000000000000000000000000000000000000000000000000000000000000000000000000001000000","ro":"0000000000000000000000000000000000000000000000000000000000000000000000000000000000000001000000"},"kandydatka":{"zgoda":"000000000000000000000000000000000000000000000000000000000000000000000000000000000000000100000000"},"radiowa":{"dziennik":"0000000000000000000000000000000000000000000000000000000000000000000000000000000000000001000000000"},"dowody":{"publikacja":"0000000000000000000000000000000000000000000000000000000000000000000000000000000000000001000000000000"},"mandaty":{"mandaty":"000000000000000000000000000000000000000000000000000000000000000000000000000000000000000100000000000000"},"odpowiedzOpozycji":{"wydanieSpecjalne":"00000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000"},"bezZalogi":{"inspekcja":"000000111801"},"zaliczki":{"pomost":"0000001118011101111111"},"listy":{"hala":"00000011180111011111111011301110141111400101105001011101010020","rewizja":"00000011100111000000010011000010001000100001000000100001010000"},"pis":{"zjazdy":"0000001118011101111111101130111014111140010110500101110101002011101001111100"},"spis":{"audyt":"00000011180111011111111011301110141111400101105001011101010020111010011111001001"},"radaC":{"oslonimy":"00000000000000000000000000000000000000000000000000000000200100000000"},"lipiecC":{"prosRady":"000000000000000000000000000000000000000000000000000000002001000000000000"},"redukcja":{"wlasna":"00000000000000000000000000000000000000000000000000000000200100000000000000000000000000"},"odmowaKlubu":{"wspolneRadio":"00000011100111000000010011000010001000100001000000100001010000210000010"},"cenaA":{"skarga":"00000000101000111001110010100010000100000011000001000010010100000020"},"lipiecA":{"prosMniejszosc":"000000001000a01110101800010010201110211101011400001100001310000000601"}},"goals":{"premierBosak":"00000000000000000000000000000000000000000000000000000000000000","brakSrodkow":"000000000000000000000000000000000000000000000000000000000000000000000000000000000000000","poufne":"000000000000000000000000000000000000000000000000000000000000000000000000000000000000000100000000000000000000000","prosNN":"000000000000000000000000000000000000000000000000000000000000000000000000000000000000000100000000000000000000000","protokol":"000000000000000000000000000000000000000000000000000000000000000000000000000000000000000100000000000000000000000","B-UN":"000000000000000000000000000000000000000000000000000000000000000000000000000000000000000100000000000000000000000","bezRozlamu":"000000000000000000000000000000000000000000000000000000000000000000000000000000000000000100000000000000000000000","bezNagrania":"0000001118011101","wymuszone":"00000011180111011111111011301110141111400101105001","pp":"00000011180111011111111011301110141111400101105001011101010020111010011111001001101110110111011111011111","td":"00000011180111011111111011301110141111400101105001011101010020111010011111001001101110110111011111011111","k1":"00000011180111011111111011301110141111400101105001011101010020111010011111001001101110110111011111011111","p1":"00000011180111011111111011301110141111400101105001011101010020111010011111001001101110110111011111011111","s1":"00000011180111011111111011301110141111400101105001011101010020111010011111001001101110110111011111011111","prosWies":"0000000000000000000000000000000000000000000000000000000020010000000000000000000000000000000000000000000000100000000","C-RN":"0000000000000000000000000000000000000000000000000000000020010000000000000000000000000000000000000000000000100000000","trzask":"00000000110400001011010001001301000011001000010106000101001005000200050000000000110162010025011101101100300011","bezCentrum":"00000000110400001011010001001301000011001000010106000101001005000200050000000000110162010025011101101100300011","p2":"00000000110400001011010001001301000011001000010106000101001005000200050000000000110162010025011101101100300011","B-KF":"0000001001001100010010100110000000101110000001000011101000000010010001010001001100000010111011000100000","l1":"0000000110b011100014101101050011026001010000000120000101030030110000101101100000010021000111001000000110","otwarta":"0000001010501110010060111001301010021000014000000500000001020030001010100011001011100010020000000001010111102100","rozpadZL":"0000001010501110010060111001301010021000014000000500000001020030001010100011001011100010020000000001010111102100","rozpad54":"0000001010501110010060111001301010021000014000000500000001020030001010100011001011100010020000000001010111102100","l2":"0000001010501110010060111001301010021000014000000500000001020030001010100011001011100010020000000001010111102100","braunGora":"0000000110700011101018011200000100020010110010011040002011010000101010000000110000010011000101001000110100120101","rozpad39":"0000000110700011101018011200000100020010110010011040002011010000101010000000110000010011000101001000110100120101","upadek":"0000001110000110001101122010100100000001000010001000010001000000002010000010101010000000000100110101010000001","deklaracjaA":"000000000011a011000103110200115020000311111001011010000010100002010001001100400001013200001010000011101101","pozna":"000000011040110010120121011150111015000011000010400000010102001002201050110111100000120010101001011100000100","samodzielnePSL":"000000011040110010120121011150111015000011000010400000010102001002201050110111100000120010101001011100000100","srP":"0000001001c00100001100000201006011000700000400100110001011010300301100002011001010010011021010000101011112101","prosRaz":"0000000010100011100111001010001000010000001100000100001001010000002000000001000010011010020100010101100010000111","prosTrz":"0000000010100011100111001010001000010000001100000100001001010000002000000001000010011010020100010101100010000111","zerwanie13":"00000010005001110001151101100150100000010000100001000000100000012201041020021100110131000001001000111410","deklaracjaB":"000000110601100000700000001102100040010000100030000011000000400110002101101101001100000000000010001105020","s2":"00000011120010100117002200050010011000110010100001101010100300100001000110100110400001011010000110012110","przesluchanieBosaka":"000000010010000101001101021001001110100101100010001000001110002","raport231":"000000001000b011000100110000111002010041010700000014","slaby":"000000001000b01100010011000011100201004101070000001400011110101000001101021001015100110020001020100010110002110","ro":"000000101070111011131020011601110131001130010110300100000000020101000100013100110101003210101101101021111","C-PS":"0000000101090001110110400100003021001100010200001000012100000000010010101016100001001001100010011001502010","deklaracjaC":"000000110001000011010002000000010000000100001011000111000020000101000010010101001100001101000000000000110111","glosy13":"00000011000100001101000200000001000000010000101100011100002000010100001001010100110000110100000000000011011100","bez13":"00000011000100001101000200000001000000010000101100011100002000010100001001010100110000110100010000000011011100","decydujace13":"00000011000100001101000200000001000000010000101100011100002000010100001001010100110000110100000000000011011100","przegrana13":"00000011000100001101000200000001000000010000101100011100002000010100001001010100110000110100010000000011011100","k2":"0000001110001100011000011001100100000101100000011000010111010000010010011010001000000100001101000111101021111","zdrada":"000000101070111000000401000111000000010111100000030010100001001021000020001100030001101110101101011101001010020101"},"summary":{"n":3000,"scenes":158,"choices":238,"minimum":53,"maximum":77,"average":"65.7","missing":[],"missed":[],"routes":[["A",1804,53,76],["B",600,53,75],["C",596,57,77]],"ends":["A1","A2","A3","A4","B1","B2","B3","B4","C1","C2","C3","C4"],"goals":["premierBosak","brakSrodkow","poufne","prosNN","protokol","B-UN","bezRozlamu","bezNagrania","wymuszone","pp","td","k1","p1","s1","prosWies","C-RN","trzask","bezCentrum","p2","B-KF","l1","otwarta","rozpadZL","rozpad54","l2","braunGora","rozpad39","upadek","deklaracjaA","pozna","samodzielnePSL","srP","prosRaz","prosTrz","zerwanie13","deklaracjaB","s2","przesluchanieBosaka","raport231","slaby","ro","C-PS","deklaracjaC","glosy13","bez13","decydujace13","przegrana13","k2","zdrada"]}};
 const opening=[
  [
@@ -1945,7 +2076,8 @@ function aside(s){
   '<h2>Relacje z partiami</h2>'+relations+(f.td?'<p class="tiny">'+paint('Trzecia Droga')+' • dwa odrębne kluby</p>':'')+economy(s.g);
  const polling='<h2>Poparcie partii</h2>'+polls.map(k=>line(compactInk(k),(s.poll[k]/10).toFixed(1).replace('.',',')+'%')).join('')+
   '<h2>Sejm XI kadencji</h2>'+plot(chamberGroups(s),'Bieżący skład Sejmu')+
-  ids.map(k=>line(compactInk(k),mandates(num[k]))).join('')+line('Ogółem',mandates(460));
+  ids.map(k=>line(compactInk(k),mandates(num[k]))).join('')+line('Ogółem',mandates(460)) +
+  (s.izba?details('Izba Wspólnot · 3 maja',communityResults(s.izba,true)):'');
  const tabs=[['party','Partia i relacje',partyInfo],['polls','Sondaże i Sejm',polling]];
  const controls=tabs.map(([key,title])=>'<button type="button" role="tab" data-side="'+key+'" id="tab-'+key+'" aria-controls="view-'+key+'" tabindex="'+(activeSide===key?0:-1)+'" aria-selected="'+(activeSide===key)+'">'+title+'</button>').join('');
  const views=tabs.map(([key,,body])=>'<div role="tabpanel" id="view-'+key+'" aria-labelledby="tab-'+key+'" tabindex="0"'+(activeSide===key?'':' hidden')+'>'+body+'</div>').join('');
@@ -2135,7 +2267,7 @@ function paragraphs(s){
  const body=resolve(calendar[s.i].body,s);
  return Array.isArray(body)?body:body?[body]:[];
 }
-function sections(items,tail){
+function sections(items,tail,reveal=''){
  const blocks=[''],questions=[];
  for(const text of items){
   if(text.startsWith('?')){questions.push(text.slice(1));blocks.push('')}
@@ -2144,12 +2276,12 @@ function sections(items,tail){
  let html=blocks.pop()+tail;
  while(blocks.length){
   const n=blocks.length;
-  html=blocks.pop()+'<button type="button" class="choice" aria-controls="part-'+n+'">'+paint(questions.pop())+'</button><div class="passage" id="part-'+n+'" hidden tabindex="-1">'+html+'</div>';
+  html=blocks.pop()+'<button type="button" class="choice" aria-controls="part-'+n+'">'+paint(questions.pop())+'</button><div class="passage" id="part-'+n+'" hidden tabindex="-1">'+(n===1?reveal:'')+html+'</div>';
  }
  return html;
 }
 function play(url){
- const [saved,selected]=url.split('~'),result=readGame(saved);
+ const [saved,selected]=url.split('~'),result=readCampaign(saved);
  if(!result)return panel('<h1>Niepełny zapis</h1>'+link('gra','Wróć do początku IX'));
  const path=saved.slice(0,result.blockedAt??saved.length);
  const {s,journal}=result,ev=calendar[s.i],opts=available(s),[left,right]=aside(s);
@@ -2163,7 +2295,7 @@ function play(url){
   title=endings[s.route][+s.end[1]-1];
   body=eventChamber(s)+endingText(s).map(para).join('')+tail+details('Głosy posłów i warunki',forecastHtml(s.final))+paths28(s)+
    '<div class="notes">'+para('Decyzje z wyborem · '+s.count+'　 W tym prośby · '+s.requests)+para('Jedna możliwa odpowiedź · '+s.forced+'　 Narady · '+s.round)+'</div>'+
-   '<div class="actions">'+link('wybory','Nowa rozgrywka')+link('gra/'+path.slice(0,-1),'Wróć do głosowania')+'</div>';
+   '<div class="actions">'+link('osiagniecia','Osiągnięcia')+link('wybory','Nowa rozgrywka')+link('gra/'+path.slice(0,-1),'Wróć do głosowania')+'</div>';
  }else{
   if(ev.id==='final')tail+=details('Szacunek klubu przed głosowaniem',[true,false].map(short=>{
    const v=forecast(s,short);
@@ -2172,7 +2304,8 @@ function play(url){
   if(ev.type==='decision')tail+='<div class="block">'+(legal(s).length===1?caps('Jedyne możliwe stanowisko'):'')+
    decisionRows(s,path,opts)+'</div>';
   else tail+=choice(path+'0',nextCaption(s)||({wotum:'Pierwsze decyzje premiera →',minister:'Odpowiedź Brauna →',sukcesja:'Stanowisko lewicy →'})[ev.id]||'Dalej →','');
-  body=info+illustration(s)+eventChamber(s)+sections(paragraphs(s),tail);
+  const photo=illustration(s),inCongress=ev.id==='kongres';
+  body=info+(inCongress?'':photo)+eventChamber(s)+sections(paragraphs(s),tail,inCongress?photo:'');
  }
  const tag=paint(ev.type==='decision'&&s.f.ro?'Ruch Obywatelski':ev.tag);
  const mid=panel(caps(tag+'　·　'+dateFull(ev.day))+'<h1>'+paint(title)+'</h1>'+body+
@@ -2212,7 +2345,7 @@ function rulesPage(){
 
 const photos27={
  bosak:[33,'Krzysztof Bosak'],czarzasty:[58,'Włodzimierz Czarzasty'],holownia:[133,'Szymon Hołownia'],
- 'kosiniak-kamysz':[174,'Władysław Kosiniak-Kamysz'],mentzen:[241,'Sławomir Mentzen'],
+ kaczynski:[148,'Jarosław Kaczyński'],'kosiniak-kamysz':[174,'Władysław Kosiniak-Kamysz'],mentzen:[241,'Sławomir Mentzen'],
  morawiecki:[246,'Mateusz Morawiecki'],zandberg:[442,'Adrian Zandberg']
 };
 function photoCredits(){
@@ -2226,7 +2359,7 @@ function extraCredits(){
 }
 const portraits={
  bra:['Grzegorz Braun','braun.webp'],bos:['Krzysztof Bosak','sejm-bosak.jpg'],men:['Sławomir Mentzen','sejm-mentzen.jpg'],
- prezydent:['Karol Nawrocki','nawrocki.webp'],prez:['Jarosław Kaczyński','kaczynski.jpg'],mor:['Mateusz Morawiecki','sejm-morawiecki.jpg'],
+ prezydent:['Karol Nawrocki','nawrocki.webp'],prez:['Jarosław Kaczyński','sejm-kaczynski.jpg'],mor:['Mateusz Morawiecki','sejm-morawiecki.jpg'],
  pl:['Szymon Hołownia','sejm-holownia.jpg'],psl:['Władysław Kosiniak-Kamysz','sejm-kosiniak-kamysz.jpg'],
  raz:['Adrian Zandberg','sejm-zandberg.jpg'],nl:['Włodzimierz Czarzasty','sejm-czarzasty.jpg'],
  tusk:['Donald Tusk','tusk.jpg'],trzask:['Rafał Trzaskowski','trzaskowski.jpg'],ko:['Małgorzata Kidawa-Błońska','kidawa.jpg'],
@@ -2278,12 +2411,50 @@ function voteHtml(v,s){
  return '<div class="block">'+caps(v.label)+'<h2>'+v.total+' głosów za</h2>'+details('Kto poparł',Object.entries(v.rows).map(([k,n])=>row(k,n)).join(''))+'</div>';
 }
 
+// Ocenę wyliczamy z bieżących wydarzeń. Nie zmienia ona przebiegu rozgrywki.
+function decisiveInfluence(s){
+ const f=s.f;
+ const since=id=>s.i>=calendar.indexOf(scene(id));
+ if(f.win){
+  if(!f.ro&&!f.brakZgody&&!f.bezPaktu2)
+   return [f.trzask?'trzask':'tusk','Od poparcia kierownictwa naszego klubu zależy utrzymanie rządu.'];
+  return [];
+ }
+ if(!s.route){
+  if(since('liczenie')&&(canBos(f)||canPal(f))){
+   if(f.rp&&!f.przemysl)return ['mor','Bez dziewięciu posłów Rozwoju Plus nawet z poparciem PSL można zebrać najwyżej 222 głosy.'];
+   return ['psl','Bez dwudziestu głosów PSL żaden z gotowych wariantów zmiany rządu nie uzyska większości.'];
+  }
+  if(!since('kongres')&&!f.rp)return ['prez','Braun potrzebuje głosów PiS, zanim zdobędzie własne zaplecze w Izbie.'];
+  return [];
+ }
+ if(f.A){
+  if(since('prawica')&&f.wetoBos&&!f.stopList)
+   return ['bos','Bosak wywalczył dla delegatów prawo weta przy ustalaniu list.'];
+  return [];
+ }
+ if(f.B){
+  if(f.braunGora)return ['bra','Braun odzyskał kierownictwo Unii Narodowej. Premier stracił kontrolę nad własnym klubem.'];
+  if(f.kolegium&&!since('prawica'))return ['men','Po umowie z Mentzenem kluby nie mogą już samodzielnie blokować wystąpień gości.'];
+  return [];
+ }
+ if(f.C){
+  if(!since('latoC'))return ['prezydent','Wolski objął urząd jako kandydat Pałacu. Od poparcia Nawrockiego zależy realizacja ugód z gminami.'];
+  if(f.nadzor&&!since('prawica'))return ['psl','Gminy wiejskie wywalczyły połowę miejsc w radzie funduszu.'];
+  if(party(s,'prez')==='PdR')return ['prezydent','Po wchłonięciu PiS prezydent kontroluje największy klub rządowy.'];
+  if(s.end||(!f.nadzor&&!f.ujawniamy&&(!since('prawica')||f.patronat)))
+   return ['prezydent','Wolski powierzył Pałacowi rozstrzyganie o pomocy dla zadłużonych gmin.'];
+ }
+ return [];
+}
+
 function cabinet(s){
  const f=s.f,counts=seats(s),pm=f.win?'ko':f.B?'bos':f.C?'wolski':'bra';
  const actors=[];
+ const [decisive,reason]=decisiveInfluence(s);
  function add(k,weight,goal){
   if(k===pm||actors.some(a=>a.k===k))return;
-  actors.push({k,weight,goal});
+  actors.push({k,weight:k===decisive?3:Math.min(2,weight),goal});
  }
  const isPresident=party(s,'prez')==='PdR';
  const later=s.i>=calendar.indexOf(scene('kongres'));
@@ -2294,27 +2465,27 @@ function cabinet(s){
   ko:f.sto?'Uzyskać ponownie wotum zaufania za sto dni.':'Utrzymać większość do końca kadencji.'
  }[pm];
  if(f.win){
-  add(f.trzask?'trzask':'tusk',3,f.ro?'Zapewnić poparcie komitetów dla nowego rządu.':'Utrzymać głosy klubu dla wybranej premier.');
+  add(f.trzask?'trzask':'tusk',2,f.ro?'Zapewnić poparcie komitetów dla nowego rządu.':'Utrzymać głosy klubu dla wybranej premier.');
   add('prezydent',2,f.C?'Ocalić porozumienia Pałacu z gminami.':'Zachować inicjatywę w sprawie konstytucji.');
   for(const u of ['psl','nl','raz','mor','men','pl']){
    if(!s.final.votes.find(v=>v.id===u)?.yes)continue;
-   add(u,s.final.total-units[u][0]<231?3:2,({psl:'Zabezpieczyć poręczenia gmin.',nl:'Uzyskać dostęp do archiwum odmów.',raz:'Utrzymać kontrolę załóg nad zamówieniami.',mor:'Zachować krajowe zamówienia.',men:'Przywrócić dobrowolność składek.',pl:'Utrzymać niezależny czas antenowy.'})[u]);
+   add(u,s.final.total-units[u][0]<majority?2:1,({psl:'Zabezpieczyć poręczenia gmin.',nl:'Uzyskać dostęp do archiwum odmów.',raz:'Utrzymać kontrolę załóg nad zamówieniami.',mor:'Zachować krajowe zamówienia.',men:'Przywrócić dobrowolność składek.',pl:'Utrzymać niezależny czas antenowy.'})[u]);
   }
  }else{
-  add('prezydent',f.C?3:f.B?1:f.palac||!later?2:1,f.C?'Przenieść kolejne kluby do PdR i uzyskać wspólną listę.':f.B?'Przekonać wójtów do ugód poza kolegium Bosaka.':f.palac?'Zebrać wokół Wolskiego miasta odrzucone przez ministra.':later?'Podważyć pełnomocnictwa zastępców Rudzkiego.':'Zamknąć Kongres 3 maja i samemu przedstawić projekt konstytucji.');
-  if(!isPresident)add('prez',f.C?1:f.rp||f.stopList?2:3,f.B?'Zachować wpływ PiS na dobór gości.':f.C?'Utrzymać PiS poza klubem prezydenta.':later?'Odzyskać kontrolę okręgów nad listami PiS.':'Zabezpieczyć zamówienia i przygotować większość bez Brauna.');
-  if(!s.route||f.A)add('bos',canBos(f)||f.unia||f.wetoBos?3:f.tylkoRzad||f.cech?2:1,f.wetoBos?'Utrzymać weto delegatów wobec list premiera.':canBos(f)&&!s.route?'Pozyskać PSL do zmiany premiera.':f.tylkoRzad?'Zjednoczyć krytyków obu rządów wokół własnego przesłuchania.':'Zastrzec dla klubów prawo do zapraszania gości na antenę.');
-  if(f.B)add('bra',f.braunGora?3:f.unia?2:1,f.braunGora?'Narzucić premierowi warunki większością w Unii Narodowej.':f.unia?'Odebrać Bosakowi przewodnictwo w Unii Narodowej.':'Odzyskać dla delegatów prawo zatrzymywania ustaw.');
-  if(f.C&&party(s,'bos')==='PdR')add('bos',3,'Zachować wpływ narodowców na obsadę list prezydenta.');
-  if(f.C||canPal(f)||canBos(f)||f.lud)add('psl',f.C||f.lud?3:2,f.pslP?'Zapewnić gminom pieniądze przed podpisaniem list.':'Pozostawić wójtom ostatnie słowo w sprawie poręczeń.');
-  if(f.C&&!isPresident)add('pl',party(s,'pl')==='PdR'?3:f.upadek?1:2,f.upadek?'Uzyskać zgodę okręgów na ponowne porozumienie.':party(s,'pl')==='PdR'?'Przenieść biura do zaplecza Pałacu.':'Zachować własne biura mimo porozumień z Pałacem.');
-  if(!f.C)add('men',f.kolegium?3:f.unia?1:2,f.kolegium?'Pilnować, by organizacje mogły odwołać się od decyzji klubów.':'Odrzucić przymusowe składki na izby zawodowe.');
-  if(f.rp||f.C)add('mor',party(s,'mor')==='PdR'||f.rp&&!s.route?3:2,f.pp?'Związać zamówienia z udziałem pracowników w zarządach.':'Zabezpieczyć krajowe zamówienia niezależnie od zmian rządu.');
+  add('prezydent',f.C?2:f.B?1:f.palac||!later?2:1,f.C?'Przenieść kolejne kluby do PdR i uzyskać wspólną listę.':f.B?'Przekonać wójtów do ugód poza kolegium Bosaka.':f.palac?'Zebrać wokół Wolskiego miasta odrzucone przez ministra.':later?'Podważyć pełnomocnictwa zastępców Rudzkiego.':'Zamknąć Kongres 3 maja i samemu przedstawić projekt konstytucji.');
+  if(!isPresident)add('prez',f.C||f.stopList?1:2,f.B?'Zachować wpływ PiS na dobór gości.':f.C?'Utrzymać PiS poza klubem prezydenta.':later?'Odzyskać kontrolę okręgów nad listami PiS.':'Zabezpieczyć zamówienia i przygotować większość bez Brauna.');
+  if(!s.route||f.A)add('bos',canBos(f)||f.unia||f.wetoBos||f.tylkoRzad||f.cech?2:1,f.wetoBos?'Utrzymać weto delegatów wobec list premiera.':canBos(f)&&!s.route?'Pozyskać PSL do zmiany premiera.':f.tylkoRzad?'Zjednoczyć krytyków obu rządów wokół własnego przesłuchania.':'Zastrzec dla klubów prawo do zapraszania gości na antenę.');
+  if(f.B)add('bra',f.unia?2:1,f.braunGora?'Narzucić premierowi warunki większością w Unii Narodowej.':f.unia?'Odebrać Bosakowi przewodnictwo w Unii Narodowej.':'Odzyskać dla delegatów prawo zatrzymywania ustaw.');
+  if(f.C&&party(s,'bos')==='PdR')add('bos',2,'Zachować wpływ narodowców na obsadę list prezydenta.');
+  if(f.C||canPal(f)||canBos(f)||f.lud)add('psl',f.nadzor||f.pslP||(!s.route&&(canPal(f)||canBos(f)))||f.lud&&!f.C?2:1,f.pslP?'Zapewnić gminom pieniądze przed podpisaniem list.':'Pozostawić wójtom ostatnie słowo w sprawie poręczeń.');
+  if(f.C&&!isPresident)add('pl',f.upadek||party(s,'pl')==='PdR'?1:2,f.upadek?'Uzyskać zgodę okręgów na ponowne porozumienie.':party(s,'pl')==='PdR'?'Przenieść biura do zaplecza Pałacu.':'Zachować własne biura mimo porozumień z Pałacem.');
+  if(!f.C)add('men',f.unia&&!f.kolegium?1:2,f.kolegium?'Pilnować, by organizacje mogły odwołać się od decyzji klubów.':'Odrzucić przymusowe składki na izby zawodowe.');
+  if(f.rp||f.C)add('mor',f.rp&&party(s,'mor')!=='PdR'?2:1,f.pp?'Związać zamówienia z udziałem pracowników w zarządach.':'Zabezpieczyć krajowe zamówienia niezależnie od zmian rządu.');
  }
  const head=pm==='wolski'?'bezpartyjny':compactInk(party(s,pm));
  const people=actors.sort((a,b)=>(b.k==='prezydent')-(a.k==='prezydent')||b.weight-a.weight).slice(0,4).map(({k,weight,goal})=>{
   const role=k==='prezydent'?'Prezydent RP · bezpartyjny':compactInk(party(s,k==='trzask'||k==='tusk'?'ko':k));
-  return '<article>'+photo28(k)+'<div><b>'+portraits[k][0]+'</b><small>'+role+'</small>Wpływ: <i class="'+['','dim','gold','good'][weight]+'">'+['','ograniczony','znaczny','decydujący'][weight]+'</i><p><em>Cel:</em> '+paint(goal)+'</p></div></article>';
+  return '<article>'+photo28(k)+'<div><b>'+portraits[k][0]+'</b><small>'+role+'</small>Wpływ: <i'+(k===decisive?' title="'+escape(reason)+'"':'')+' class="'+['','dim','gold','good'][weight]+'">'+['','ograniczony','znaczny','decydujący'][weight]+'</i><p><em>Cel:</em> '+paint(goal)+'</p></div></article>';
  }).join('');
  return '<h2>Otoczenie premiera</h2><div class="chief">'+photo28(pm)+'<b>'+(f.win?'Premierka':'Premier')+' · '+portraits[pm][0]+'</b> ('+head+')<p><em>Cel:</em> '+paint(office)+'</p></div>'+
  '<div class="inner">'+people+'</div>';
@@ -2393,7 +2564,7 @@ function compare27(){
 function changes(){
  return bookPage('Otoczenie premiera',para('Kto może zatrzymać zamówienia rządu? Dlaczego prezydent wysłał drugi formularz? Odpowiedzi przyniosą pierwsze cztery dni po przysiędze.')+
  '<p>'+link('wybory','Wyniki 2027 →')+'　'+link('prolog1','Przysięga →')+'　'+demoLink('izba','Izba Wspólnot')+'</p>'+
- '<h2>Trzy rządy</h2>'+para('Po prawej widać otoczenie premiera. Po lewej możesz przełączać się między partią i relacjami a sondażami i składem Sejmu.')+
+ '<h2>Izba Wspólnot</h2><p>'+demoLink('zjazd','22 kwietnia · Regulamin Kongresu')+'　'+demoLink('kongres','3 maja · Wyniki wyborów')+'</p><h2>Trzy rządy</h2>'+para('Po prawej widać otoczenie premiera. Po lewej możesz przełączać się między partią i relacjami a sondażami i składem Sejmu.')+
  '<p>'+demoLink('lipiecA','Braun')+'　'+demoLink('lipiecB','Bosak')+'　'+demoLink('lipiecC','Wolski i Nawrocki')+'</p>'+
  '<h2>Po głosowaniu</h2>'+para('Losy partii pokazują, dokąd przeszli posłowie każdego z ośmiu klubów. W budżecie można gromadzić składki bez górnej granicy.')+
  '<p>'+link('losy','Zobacz losy partii w przykładowym finale →')+'</p>'+compare27());
@@ -2422,7 +2593,7 @@ function plot(groups,label,number=chamberSize,caption='mandatów'){
  if(data.reduce((a,g)=>a+g.seats,0)!==chamberSize)throw Error('Niepełny skład Sejmu');
  const encoded=encodeURIComponent(JSON.stringify(data));
  return '<div class="chamberPlot"><svg role="img" aria-label="'+escape(label)+'" viewBox="-2 -2 504 254" data-chamber="'+encoded+'"></svg>'+
-  '<div class="seatLabel"><b>'+number+'</b><small>'+caption+'</small></div></div>';
+  '<div class="seatLabel" aria-hidden="true"><b>'+number+'</b>'+(caption?'<small>'+caption+'</small>':'')+'</div></div>';
 }
 const percent100=n=>(n/100).toFixed(2).replace('.',',')+'%';
 function changeLabel(value,percent=false){
@@ -2461,11 +2632,12 @@ function liveChamber(s){
 function divisionChart(v){
  const n=v.total,others=chamberSize-n;
  const groups=Object.entries(votingColumns).map(([id,[name,color]])=>({id,name,color,seats:id==='yes'?n:others}));
- return '<div class="divisionChart">'+plot(groups,'Głosowanie. Za '+n+', pozostali '+others,n,'za')+
-  '<div class="threshold">Za　'+n+'　·　Pozostali　'+others+'　·　Próg　'+majority+'</div></div>';
+ const label='Głosowanie. Za '+n+', pozostali '+others+', wymagane do większości '+majority+'.';
+ return '<div class="divisionChart" title="'+label+'">'+plot(groups,label,n+' / '+majority,'')+'</div>';
 }
 function eventChamber(s){
  const id=calendar[s.i].id;
+ if(id==='kongres')return communityResults(s.izba);
  if(id==='prawica')return liveChamber(s);
  if(id==='minister'||id==='koniec')return divisionChart(s.votes[0]);
  return '';
@@ -2505,25 +2677,147 @@ function drawChamber(svg,animate){
 let chamberObserver;
 function mountChambers(){
  if(typeof d3==='undefined')return;
+ bindCommunityCharts();
  chamberObserver?.disconnect();
- const plots=screenEl.querySelectorAll?.('svg[data-chamber]')||[];
+ const plots=screenEl.querySelectorAll?.('svg[data-chamber],svg.izbaHorseshoe')||[];
  if(!plots.length)return;
  const animate=!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+ if(animate)for(const svg of plots)if(svg.classList.contains('izbaHorseshoe')){
+  d3.select(svg).selectAll('.izbaSeat').attr('transform','scale(0)');
+ }
+ function draw(svg){
+  if(svg.classList.contains('izbaHorseshoe')){
+   if(animate)animateHorseshoe(svg);
+  }else drawChamber(svg,animate);
+ }
  if(!animate||!window.IntersectionObserver){
-  for(const svg of plots)drawChamber(svg,animate);
+  for(const svg of plots)draw(svg);
   return;
  }
  chamberObserver=new IntersectionObserver((entries,observer)=>{
   for(const item of entries)if(item.isIntersecting&&item.target.isConnected){
    observer.unobserve(item.target);
-   drawChamber(item.target,true);
+   draw(item.target);
   }
  },{threshold:.12});
  for(const svg of plots)chamberObserver.observe(svg);
 }
 
+const trophyKey='braunov-ix-osiagniecia-1';
+const medals=new Set(),recentMedals=new Set();
+let returnToGame='',medalsLocal=true;
+function loadMedals(){
+ try{
+  const ids=JSON.parse(window.localStorage.getItem(trophyKey)||'[]');
+  for(const [id] of achievements)if(ids.includes(id))medals.add(id);
+ }catch{medalsLocal=false}
+}
+loadMedals();
+function awardNotice(){
+ const badge=document.getElementById('newAwards');
+ if(badge)badge.textContent=recentMedals.size?' +'+recentMedals.size:'';
+}
+function readCampaign(saved){
+ // Skróty podglądu takie jak #losy nie przyznają odznak.
+ if(!/^gra(?:\/|$)/.test(renderedHash))return readGame(saved);
+ const found=new Set();
+ const result=readGame(saved,s=>{
+  for(const [id,,,earned] of achievements){
+   if(!medals.has(id)&&!found.has(id)&&earned(s,s.f))found.add(id);
+  }
+ });
+ if(!result)return null;
+ returnToGame=renderedHash;
+ if(found.size){
+  loadMedals();
+  for(const id of found)if(!medals.has(id)){
+   medals.add(id);recentMedals.add(id);
+  }
+  try{window.localStorage.setItem(trophyKey,JSON.stringify([...medals]))}catch{medalsLocal=false}
+ }
+ awardNotice();
+ return result;
+}
+function achievementPage(){
+ loadMedals();
+ const total=achievements.length;
+ const items=achievements.map(([id,title,condition,,secret],i)=>{
+  const done=medals.has(id),fresh=recentMedals.has(id);
+  const state=fresh?'Nowe':done?'Zdobyte':secret?'Ukryte':'Do zdobycia';
+  const info=secret&&!done?'<details><summary>Odsłoń warunek</summary>'+para(condition)+'</details>':para(condition);
+  return '<li class="medal'+(done?' earned':'')+'"><div class="medalHead"><span>'+String(i+1).padStart(2,'0')+'</span><span>'+state+'</span></div>'+
+   '<h3>'+paint(title)+'</h3>'+info+'</li>';
+ }).join('');
+ recentMedals.clear();awardNotice();
+ const back=returnToGame?link(returnToGame,'← Wróć do gry'):link('start','Rozpocznij grę →');
+ return '<article class="book wide awards">'+caps('Trzynaście głosów　·　IX')+'<h1>Osiągnięcia</h1>'+
+  '<div class="awardBar">'+back+'<b>Zdobyte　'+medals.size+' / '+total+'</b></div>'+
+  '<p class="tiny">'+(medalsLocal?'Odznaki zostają w tej przeglądarce między rozgrywkami. Warunki każdej z nich spełnij w jednej kampanii.':'Zapis w przeglądarce jest niedostępny. Odznaki zostaną do zamknięcia lub odświeżenia strony.')+'</p>'+
+  '<ol class="medals">'+items+'</ol></article>';
+}
+
+// Cztery rzędy podkowy. Delegacje zajmują sąsiednie miejsca we wszystkich rzędach.
+function communityDiagram(result){
+ const {lists,delegates}=result;
+ const seats=[];
+ for(const n of [16,20,24,28]){
+  const r=n/Math.PI;
+  for(let i=0;i<7;i++)seats.push([-r,-i-.5],[r,-i-.5]);
+  for(let i=0;i<n;i++){
+   const angle=Math.PI*(i+.5)/n;
+   seats.push([r*Math.cos(angle),r*Math.sin(angle)]);
+  }
+ }
+ const angle=([x,y])=>Math.atan2(-x,y);
+ seats.sort((a,b)=>angle(a)-angle(b));
+ const desk=Array.from({length:bureauSize},(_,i)=>[i-(bureauSize-1)/2,-8.3]);
+ function dots(field,points){
+  const people=lists.flatMap(group=>Array(group[field]).fill(group));
+  if(people.length!==points.length)throw Error('Nieprawidłowa liczba miejsc w Izbie');
+  return points.map(([x,y],i)=>'<circle class="izbaSeat '+field+'" data-list="'+people[i].id+
+   '" cx="'+x.toFixed(3)+'" cy="'+y.toFixed(3)+'" r=".398" fill="'+people[i].color+'"/>').join('');
+ }
+ return '<svg class="izbaHorseshoe" viewBox="-9.9 -9.9 19.8 19.8" role="img" aria-label="Izba Wspólnot. '+delegates+' delegatów w czterech rzędach podkowy. U góry '+bureauSize+' członków prezydium.">'+
+  '<rect x="-7.82" y="-9.07" width="15.64" height="1.54" rx=".25" fill="#0a162b" stroke="#e4c087" stroke-width=".065"/>'+
+  dots('delegates',seats)+dots('bureau',desk)+'</svg>';
+}
+// Skala względem wspólnego środka przesuwa i powiększa każdy punkt po prostej.
+function animateHorseshoe(svg){
+ d3.select(svg).selectAll('.izbaSeat').transition()
+  .duration((_,i)=>1000+(i*137)%800)
+  .attrTween('transform',()=>t=>'scale('+t+')');
+}
+function communityResults(result,compact=false){
+ const {lists,org,delegates,ballot,changes,allies,need}=result;
+ const byDelegate=ballot==='delegates';
+ const rows=lists.map(x=>'<tr tabindex="0" data-list="'+x.id+'"><th scope="row"><i class="swatch" style="background:'+x.color+'"></i>'+x.name+'</th><td>'+x.org+'</td><td>'+x.delegates+'</td><td>'+x.bureau+'</td></tr>').join('');
+ const changesText=changes.map(v=>'<p>'+paint(v.why)+' <span class="izbaGain">'+lists.find(x=>x.id===v.to).name+' +'+v.d+'</span></p>').join('');
+ const tally=compact?'<p class="tiny">Delegaci / miejsca w prezydium</p>'+lists.map(x=>line('<i class="swatch" style="background:'+x.color+'"></i>'+x.name,x.delegates+' / '+x.bureau)).join(''):'<table class="returns izbaTable '+(byDelegate?'delegated':'equal')+'"><thead><tr><th>Lista</th><th>Organizacje</th><th>Delegaci</th><th>Prezydium</th></tr></thead><tbody>'+rows+
+  '</tbody><tfoot><tr><th scope="row">Ogółem</th><td>'+org+'</td><td>'+delegates+'</td><td>'+bureauSize+'</td></tr></tfoot></table>';
+ const note=byDelegate?'Każdy z '+delegates+' delegatów dostał kartę do głosowania.':'Każda z '+org+' organizacji dostała jedną kartę, niezależnie od liczby delegatów.';
+ const intro='<p class="izbaIntro">'+(compact?'Wybory z 3 maja 2028 r.':'Na Kongres przyjechało '+delegates+' delegatów wybranych przez '+org+' organizacje. Ławy ustawiono w podkowę. U jej wylotu zasiadło piętnastu członków prezydium.')+'</p>';
+ const report=details('Jak wybrano prezydium?',para(note+' Każda delegacja głosowała na własną listę. Miejsca podzielono proporcjonalnie metodą największych reszt. Przy równych resztach pierwszeństwo miała lista z większą liczbą delegatów, potem organizacji.')+
+  (changesText?'<h3>Skutki naszych decyzji</h3>'+changesText:para('Żadna z naszych interwencji nie zmieniła podziału mandatów.')));
+ return '<div class="izbaBoard">'+intro+communityDiagram(result)+tally+
+  '<p class="izbaVerdict" title="Miejsca obu list / próg większości">Braun i Bosak w prezydium　<b>'+allies+' / '+need+'</b></p>'+
+  (compact?'':report)+'</div>';
+}
+function bindCommunityCharts(){
+ for(const board of screenEl.querySelectorAll('.izbaBoard')){
+  const marks=board.querySelectorAll('[data-list]');
+  let current;
+  function show(id){
+   if(current===id)return;
+   current=id;
+   for(const node of marks)node.classList.toggle('dimList',!!id&&node.dataset.list!==id);
+  }
+  for(const event of ['pointerover','focusin'])board.addEventListener(event,e=>show(e.target.closest('[data-list]')?.dataset.list));
+  for(const event of ['pointerleave','focusout'])board.addEventListener(event,()=>show(null));
+ }
+}
+
 const pages={
- start:front,wybory:electionResults,tekst:manuscript,reguly:rulesPage,zmiany:changes,zrodla:sources,
+ start:front,osiagniecia:achievementPage,wybory:electionResults,tekst:manuscript,reguly:rulesPage,zmiany:changes,zrodla:sources,
  losy:()=>play(demos.byEnd.C1),otoczenie:()=>play(''),bosak:()=>play(demos.goals.przesluchanieBosaka),
  umowa:()=>play(pair27.start),kolej:()=>play(demos.paths.kolej)
 };

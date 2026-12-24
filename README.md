@@ -4,12 +4,18 @@ Alternatywna historia Polski z perspektywy Koalicji Obywatelskiej. Kampania jest
 
 | Folder | Zawartość |
 | --- | --- |
-| [Gra](Gra/) | [Źródła i instrukcja budowy IX](Gra/Projekt/README.md) · [Kampania i dokumentacja](Gra/Scenariusz/00-START.md) · [Testy i generatory](Gra/Narzedzia/) |
+| [Gra](Gra/) | [Źródła X](Gra/ProjektX/README.md) · [Źródła i instrukcja budowy IX](Gra/Projekt/README.md) · [Kampania i dokumentacja](Gra/Scenariusz/00-START.md) · [Testy i generatory](Gra/Narzedzia/) |
 | [Mockupy](Mockupy/) | [Podgląd](Mockupy/Podglad/00-START.html), demo, projekty interfejsu i zrzuty. |
 | Inspiracje | Lokalne materiały odniesienia i screeny. |
 | Archiwum | Poprzednie wersje i rozmowy. Zachowujemy je bez zmian. |
 
-## Praca nad scenariuszem
+## Redakcja X
+
+[Trzynaście głosów](Gra/Scenariusz/30-Rok-X.html#start) · [Drogi partii](Gra/Scenariusz/31-Drogi-X.html) · [Porównanie i przykładowe zapisy](Gra/Scenariusz/32-Raport-X.html)
+
+Głównym projektem jest teraz [Gra/ProjektX](Gra/ProjektX/README.md). Pełną wersję wraz z raportem odbudowuje polecenie **node Gra/ProjektX/wydanie.cjs**.
+
+## Redakcja IX i wcześniejsze materiały
 
 [Przekazanie kolejnemu modelowi](Gra/Scenariusz/00-Przekazanie.md) · [Partie i rozłamy](Gra/Scenariusz/20-Partie.html)
 

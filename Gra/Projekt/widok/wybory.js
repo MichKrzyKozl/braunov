@@ -21,7 +21,7 @@ function plot(groups,label,number=chamberSize,caption='mandatów'){
  if(data.reduce((a,g)=>a+g.seats,0)!==chamberSize)throw Error('Niepełny skład Sejmu');
  const encoded=encodeURIComponent(JSON.stringify(data));
  return '<div class="chamberPlot"><svg role="img" aria-label="'+escape(label)+'" viewBox="-2 -2 504 254" data-chamber="'+encoded+'"></svg>'+
-  '<div class="seatLabel"><b>'+number+'</b><small>'+caption+'</small></div></div>';
+  '<div class="seatLabel" aria-hidden="true"><b>'+number+'</b>'+(caption?'<small>'+caption+'</small>':'')+'</div></div>';
 }
 const percent100=n=>(n/100).toFixed(2).replace('.',',')+'%';
 function changeLabel(value,percent=false){
@@ -60,11 +60,12 @@ function liveChamber(s){
 function divisionChart(v){
  const n=v.total,others=chamberSize-n;
  const groups=Object.entries(votingColumns).map(([id,[name,color]])=>({id,name,color,seats:id==='yes'?n:others}));
- return '<div class="divisionChart">'+plot(groups,'Głosowanie. Za '+n+', pozostali '+others,n,'za')+
-  '<div class="threshold">Za　'+n+'　·　Pozostali　'+others+'　·　Próg　'+majority+'</div></div>';
+ const label='Głosowanie. Za '+n+', pozostali '+others+', wymagane do większości '+majority+'.';
+ return '<div class="divisionChart" title="'+label+'">'+plot(groups,label,n+' / '+majority,'')+'</div>';
 }
 function eventChamber(s){
  const id=calendar[s.i].id;
+ if(id==='kongres')return communityResults(s.izba);
  if(id==='prawica')return liveChamber(s);
  if(id==='minister'||id==='koniec')return divisionChart(s.votes[0]);
  return '';
@@ -104,18 +105,27 @@ function drawChamber(svg,animate){
 let chamberObserver;
 function mountChambers(){
  if(typeof d3==='undefined')return;
+ bindCommunityCharts();
  chamberObserver?.disconnect();
- const plots=screenEl.querySelectorAll?.('svg[data-chamber]')||[];
+ const plots=screenEl.querySelectorAll?.('svg[data-chamber],svg.izbaHorseshoe')||[];
  if(!plots.length)return;
  const animate=!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+ if(animate)for(const svg of plots)if(svg.classList.contains('izbaHorseshoe')){
+  d3.select(svg).selectAll('.izbaSeat').attr('transform','scale(0)');
+ }
+ function draw(svg){
+  if(svg.classList.contains('izbaHorseshoe')){
+   if(animate)animateHorseshoe(svg);
+  }else drawChamber(svg,animate);
+ }
  if(!animate||!window.IntersectionObserver){
-  for(const svg of plots)drawChamber(svg,animate);
+  for(const svg of plots)draw(svg);
   return;
  }
  chamberObserver=new IntersectionObserver((entries,observer)=>{
   for(const item of entries)if(item.isIntersecting&&item.target.isConnected){
    observer.unobserve(item.target);
-   drawChamber(item.target,true);
+   draw(item.target);
   }
  },{threshold:.12});
  for(const svg of plots)chamberObserver.observe(svg);

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trzynaście głosów • Redakcja X</title>
+<style>
+{{STYLE}}
+</style></head>
+<body>
+<nav aria-label="Braunov"><a href="#start">Braunov　·　X</a><button type="button" id="openGuide" aria-haspopup="dialog" aria-controls="guide" title="Jak działa państwo i KO?">Przewodnik</button><a href="#wybory">Wybory</a><a href="#prolog1">Przysięga</a><a href="#gra">Rozegraj</a><a href="#tekst">Cały scenariusz</a><a href="#reguly">Warunki</a><a href="#osiagniecia">Osiągnięcia<span id="newAwards" aria-live="polite"></span></a><a href="#zmiany">Co się zmieniło</a><button id="musicToggle" type="button" aria-pressed="false">Muzyka wył.</button></nav>
+<dialog id="guide" aria-labelledby="guide-title">
+ <header>
+  <h2 id="guide-title">Przewodnik</h2>
+  <form method="dialog"><button type="submit" class="dismiss">Zamknij ×</button></form>
+ </header>
+ <div class="guide-topics" role="group" aria-label="Tematy przewodnika">
+  <button type="button" aria-controls="guide-ko" aria-pressed="true" autofocus>Jak działa KO</button>
+  <button type="button" aria-controls="guide-vote" aria-pressed="false">Wybory</button>
+  <button type="button" aria-controls="guide-state" aria-pressed="false">Ustrój RP</button>
+ </div>
+ <div class="guide-body" tabindex="0" role="region" aria-label="Treść przewodnika">
+  <section id="guide-ko" aria-labelledby="guide-ko-title">
+   <h3 id="guide-ko-title">Kto podejmuje decyzje w <span class="guide-ko">KO</span>?</h3>
+   <p>W grze kierujesz całą Koalicją Obywatelską. Donald Tusk zaczyna kampanię jako jej przewodniczący. Kiedy czytasz „nasz klub”, chodzi o parlamentarzystów KO. „Nasze koło” to lokalna organizacja członków partii.</p>
+   <h4>Od koła do władz krajowych</h4>
+   <p><b>Przewodniczącego</b> wybierają wszyscy członkowie KO uprawnieni do głosowania. Kieruje partią, reprezentuje ją publicznie i prowadzi obrady jej władz krajowych. Sama zmiana przewodniczącego nie zmienia składu klubu w Sejmie.</p>
+   <p><b>Koła</b> skupiają członków działających razem, zwykle w jednej miejscowości lub dzielnicy. Struktury powiatowe i regionalne koordynują pracę w terenie. To od nich centrala dowiaduje się, czy lokalni działacze poprą zawartą w Warszawie umowę.</p>
+   <p><b>Rada Krajowa</b> uchwala program i wyznacza kierunki działania. <b>Zarząd Krajowy</b> prowadzi bieżące sprawy i wykonuje uchwały. Zasiadają w nim między innymi przewodniczący partii, szef klubu parlamentarnego i przewodniczący regionów.</p>
+   <p><b>Klub parlamentarny</b> uzgadnia stanowisko przed głosowaniem. <b>Samorządowcy</b> sprawują funkcje w gminach, powiatach i województwach. Klub może obiecać pomoc miast, ale o wydatkach gminy decydują jej własne władze.</p>
+   <h4>Budżet partii w grze</h4><p>Na początku budżet wynosi 4. Po każdych czterech stanowiskach partii wzrasta o 1. Płacimy za pracę w terenie, obsługę prawną i wystąpienia doradców. Komunikaty i narady nie przyspieszają wpłaty. W lewej kolumnie znajdziesz historię wydatków.</p><h4>Cztery frakcje w grze</h4>
+   <p>To uproszczony podział na potrzeby kampanii. Wszystkie cztery grupy działają wewnątrz jednej partii.</p>
+   <ul>
+    <li><b>Liberałowie</b> bronią jawności umów i prawa członków do kontroli władz partii.</li>
+    <li><b>Progresywiści</b> zabiegają o równe traktowanie i udział osób poszkodowanych w rozliczeniach.</li>
+    <li><b>Konserwatyści</b> bronią swobody sumienia i samodzielności wspólnot, także religijnych.</li>
+    <li><b>Samorządowcy</b> chcą, żeby miasta i lokalne koła miały wpływ na zobowiązania podejmowane w ich imieniu.</li>
+   </ul>
+   <p class="notes">Wysokie niezadowolenie zwiększa ryzyko rozłamu. Kiedy grupa odchodzi, jej posłowie zabierają mandaty. Tracisz też dostęp do jej doradcy i wynegocjowanego przez niego poręczenia.</p>
+   <p class="tiny">Podstawy organizacji partii opisuje <a href="https://bip.koalicjaobywatelska.pl/wp-content/uploads/2025/12/KO-2025-10-25-Statut_Koalicji_Obywatelskiej-tekst-jednolity.pdf" target="_blank" rel="noopener noreferrer">Statut Koalicji Obywatelskiej</a>.</p>
+  </section>
+  <section id="guide-vote" aria-labelledby="guide-vote-title" hidden>
+   <h3 id="guide-vote-title">Jak głosy zamieniają się w mandaty?</h3>
+   <p><b>Sejm</b> liczy 460 posłów. W swoim okręgu wybierasz jednego kandydata z jednej listy. Głos pomaga zarazem jego liście zdobyć mandaty i jemu samemu wyprzedzić innych kandydatów na tej liście.</p>
+   <h4>Najpierw próg krajowy</h4>
+   <p>Co do zasady komitet musi uzyskać w kraju co najmniej <b>5%</b> ważnych głosów, a koalicyjny komitet wyborczy <b>8%</b>. Decyduje forma rejestracji komitetu. Samo słowo „Koalicja” w nazwie partii nie przesądza o progu. Komitety mniejszości narodowych mogą po spełnieniu ustawowych warunków skorzystać ze zwolnienia.</p>
+   <h4>Potem podział w okręgu</h4>
+   <p>W każdym okręgu liczy się głosy list dopuszczonych do podziału. Metoda d’Hondta polega na dzieleniu wyniku każdej listy przez 1, 2, 3 i kolejne liczby. Każdy z najwyższych ilorazów daje jeden mandat, aż zabraknie miejsc.</p>
+   <details><summary>Przykład podziału siedmiu mandatów</summary>
+    <p>Trzy listy zdobyły 42 tys., 27 tys. i 16 tys. głosów. Złotym kolorem zaznaczono siedem wyników dających mandaty.</p>
+    <table aria-label="Ilorazy w tysiącach głosów">
+     <thead><tr><th>Lista</th><th>÷ 1</th><th>÷ 2</th><th>÷ 3</th><th>÷ 4</th><th>Mandaty</th></tr></thead>
+     <tbody>
+      <tr><th>A</th><td><b>42</b></td><td><b>21</b></td><td><b>14</b></td><td><b>10,5</b></td><td>4</td></tr>
+      <tr><th>B</th><td><b>27</b></td><td><b>13,5</b></td><td>9</td><td>6,75</td><td>2</td></tr>
+      <tr><th>C</th><td><b>16</b></td><td>8</td><td>5,33</td><td>4</td><td>1</td></tr>
+     </tbody>
+    </table>
+    <p>Na liście A wchodzą cztery osoby z największą liczbą głosów. Kandydat z ostatniego miejsca może więc wyprzedzić lidera listy.</p>
+   </details>
+   <p><b>Senat</b> liczy 100 senatorów. W każdym jednomandatowym okręgu wygrywa kandydat z największą liczbą głosów.</p>
+   <p><b>Prezydenta RP</b> wybieramy bezpośrednio na pięć lat. Do zwycięstwa w pierwszej turze trzeba ponad połowy ważnych głosów. Jeśli nikt jej nie zdobędzie, do drugiej tury przechodzi dwóch najlepszych kandydatów.</p>
+   <p class="notes">W grze wybory już się odbyły. „Poparcie partii” to bieżący sondaż. „Sejm XI kadencji” pokazuje, ilu posłów zasiada dziś w każdym klubie. Spadek poparcia sam w sobie nie odbiera mandatów.</p>
+   <p class="tiny">Zasady podziału mandatów opisuje <a href="https://eli.gov.pl/api/acts/DU/2026/1261/text/O/D20261261.pdf#page=73" target="_blank" rel="noopener noreferrer">Kodeks wyborczy, art. 196–198 i 232–233</a>. Zasady wyboru prezydenta określa <a href="https://www.senat.gov.pl/o-senacie/wybrane-akty-prawne/konstytucja/" target="_blank" rel="noopener noreferrer">art. 127 Konstytucji RP</a>.</p>
+  </section>
+  <section id="guide-state" aria-labelledby="guide-state-title" hidden>
+   <h3 id="guide-state-title">Dlaczego największy klub może być w opozycji?</h3>
+   <p>Wyborcy wybierają posłów. Premier potrzebuje poparcia w Sejmie. Kilka mniejszych klubów może wspólnie utworzyć większość.</p>
+   <div class="notes"><b>Na początku gry</b><p><span class="guide-ko">KO</span> ma 145 mandatów. Wraz z pozostałymi klubami opozycji ma ich 218. PiS, Konfederacja i Konfederacja Korony Polskiej mają łącznie 242. Do odwołania rządu brakuje nam <b>13 głosów</b>.</p></div>
+   <h4>Prezydent i rząd</h4>
+   <p>W pierwszym kroku prezydent desygnuje premiera, a następnie powołuje go wraz z zaproponowanymi ministrami. Premier przedstawia program i prosi Sejm o <b>wotum zaufania</b>. W tym głosowaniu głosów za musi być więcej niż głosów przeciw i wstrzymujących się łącznie. Wymagana jest obecność co najmniej 230 posłów.</p>
+   <p>Rząd prowadzi politykę państwa. Premier kieruje jego pracami. Prezydent może wpływać na gabinet politycznie, ale nie może sam wymienić premiera, który ma poparcie Sejmu.</p>
+   <h4>Dwa różne głosowania</h4>
+   <p><b>Odwołanie ministra.</b> Co najmniej 69 posłów może złożyć taki wniosek. Jeżeli za wotum nieufności zagłosuje co najmniej 231 posłów, prezydent odwołuje ministra. Premier i reszta gabinetu pozostają.</p>
+   <p><b>Zmiana rządu.</b> Co najmniej 46 posłów musi wskazać we wniosku wspólnego kandydata na premiera. Jeżeli poprze go co najmniej 231 posłów, prezydent przyjmuje dymisję rządu i powołuje wybranego przez Sejm premiera. To konstruktywne wotum nieufności. Nie wymaga nowych wyborów.</p>
+   <h4>Sejm, Senat i ustawy</h4>
+   <p>Obradom Sejmu przewodniczy marszałek. Ustawę uchwaloną przez Sejm rozpatruje Senat. Może ją przyjąć bez zmian, wprowadzić poprawki lub odrzucić w całości. Sejm może odrzucić poprawki albo uchwałę Senatu o odrzuceniu ustawy. Senatorowie nie głosują nad wotum nieufności.</p>
+   <p>Przy zwykłej ustawie prezydent może skorzystać z weta. Do jego odrzucenia potrzeba większości 3/5 głosów w obecności co najmniej połowy ustawowej liczby posłów. Przy 460 głosujących to <b>276 głosów</b>. Na początku gry sama koalicja rządowa ma ich o 34 za mało.</p>
+   <h4>Projekt Brauna w świecie gry</h4><p>Prezydent zwołuje Kongres Narodu na jeden dzień. Braun chce zatrzymać jego delegatów i utworzyć z nich stałą Izbę Wspólnot. Organizacje wybierają delegatów, ale o tym, która organizacja reprezentuje cały zawód, rozstrzyga minister Rudzki.</p><p>W przyszłej konstytucji premiera Izba zastąpiłaby Senat. Do tego czasu jej siła opiera się na obietnicy ministrów. Gdy prezydium Izby odrzuci projekt rządu, premier zdejmie go z porządku obrad. Można w ten sposób wstrzymać zamówienia jeszcze przed skierowaniem ustawy do Sejmu. Projekty poselskie pozostają poza tym układem.</p><p><b>Wybory do Izby Wspólnot.</b> Do 3 maja organizacje wybierają 144 delegatów. Na Kongresie wybiera się 15 osób do prezydium. Według kwietniowego regulaminu głosuje albo każdy delegat, albo każda organizacja. Do przyjęcia uchwały potrzeba ośmiu głosów w prezydium. Wynik z 3 maja znajdziesz pod składem Sejmu.</p><p class="notes"><b>Fikcja kampanii.</b> W scenariuszu Senat pozostaje drugą izbą parlamentu. Kongres i Izba Wspólnot nie mają jego uprawnień.</p>
+   <p class="tiny">Podstawą są <a href="https://www.senat.gov.pl/o-senacie/wybrane-akty-prawne/konstytucja/" target="_blank" rel="noopener noreferrer">art. 95–97, 110, 121–122, 146–148 i 154–159 Konstytucji RP</a>.</p>
+  </section>
+ </div>
+</dialog>
+
+<main id="screen" class="wrap" tabindex="-1"></main>
+<noscript>Włącz JavaScript, aby otworzyć scenariusz.</noscript>
+<footer>Polska 2027–2028　·　Historia alternatywna　·　<a href="#zrodla">Źródła</a>　<a href="27-Rok-VIII.html#gra">Redakcja VIII</a>　<a href="21-Rok.html#gra">Redakcja V</a>　<a href="../../START.html">Projekt</a></footer>
+{{LIB}}
+<script>
+{{GAME}}
+</script>
+</body></html>

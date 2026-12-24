@@ -31,6 +31,10 @@ Wstaw scenę we właściwym miejscu miesiąca. Identyfikator ma być unikalny. W
 
 Adres `#gra/…` zapisuje kolejne numery odpowiedzi. Zmiana kolejności scen lub odpowiedzi może zmienić znaczenie starych zapisów. Po takiej zmianie sprawdź oba przykłady Nawrockiego. Początek z wyborami leży poza kalendarzem, więc zachowuje zgodność z IX.
 
+## Izba Wspólnot
+
+[Podział miejsc](silnik/izba.js) wynika z wyborów w 72 organizacjach i regulaminu z 22 kwietnia. Scena kongres z 3 maja zapisuje wynik w s.izba. W zakładce sondaży pozostaje historyczny skład z dnia wyborów. [Podkowa](widok/izba.js) pokazuje 144 delegatów i wyróżnia 15 wybranych spośród nich członków prezydium. Do większości potrzeba 8 miejsc.
+
 ## Wykresy
 
 Dane procentowe są w setnych częściach procentu. Mandaty wynikają z grup posłów. Wykres otwarcia czyta stan początkowy, wrześniowy i boczny czytają stan bieżący, a wykresy wotum liczbę głosów za. Próg 231 dotyczy wniosków o odwołanie ministra i rządu. Ekran wyniku głosowania łączy pozostałych posłów w jedną grupę.

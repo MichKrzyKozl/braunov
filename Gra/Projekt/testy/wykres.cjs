@@ -46,10 +46,32 @@ async function test(){
  go(one('.night a').hash);
  for(let i=1;i<=6;i++){assert.ok(one('.oath'));go(one('.oath a.choice').hash)}
  assert.ok(one('#view-polls'));
+ const decisive=()=>all('.cabinet .inner article').filter(el=>el.querySelector('i').textContent==='decydujący').map(el=>el.querySelector('b').textContent);
+ assert.deepEqual(decisive(),['Jarosław Kaczyński']);
+ const april='000000010109000111011040010000302100110001';
+ for(const [choice,allies] of [['00',8],['10',6]]){
+  go('#gra/'+april+choice);
+  assert.deepEqual(decisive(),[]);
+  assert.equal(all('.scene .izbaSeat.delegates').length,144);
+  assert.equal(all('.scene .izbaSeat.bureau').length,15);
+  assert.equal(one('.scene .izbaVerdict b').textContent,allies+' / 8');
+  one('.scene .izbaTable tbody tr').focus();
+  assert.ok(one('.scene .izbaSeat.dimList'));
+  one('.scene button.choice').click();
+  assert.ok(one('.scene #part-1:not([hidden])'));
+  assert.ok(one('.scene #part-1 img'));
+  go('#gra/'+april+choice+'0');
+  assert.ok(one('#view-polls .izbaBoard'));
+  assert.match(one('.scene').textContent,allies===8?/tylko wynik/:/imienny protokół/);
+ }
+ go('#gra/'+w.eval('demos.goals.braunGora'));
+ assert.deepEqual(decisive(),['Grzegorz Braun']);
  save('01-Nawrocki-czerwiec');
  assert.match(one('.scene .kicker').textContent,/21 czerwca/i);
  save('02-Nawrocki-wrzesien');
  assert.match(one('.scene h1').textContent,/Zjazd PdR/);
+ assert.deepEqual(decisive(),['Karol Nawrocki']);
+ assert.ok(one('.cabinet i[title]').title.includes('PiS'));
  assert.equal(all('.scene .seat.PdR').length,167);
  assert.deepEqual(all('.scene .sublist td:first-of-type').map(el=>+el.textContent),[134,26,7]);
  assert.ok(one('.cabinet img[src*="jan-wolski"]'));
@@ -59,8 +81,11 @@ async function test(){
  assert.equal(ends.length,12);
  for(const [end,code] of ends){
   go('#gra/'+code);
+  assert.ok(decisive().length<=1,end);
   const n=w.readGame(code).s.final.total;
   assert.equal(all('.scene .seat.yes').length,n,end);
+  assert.equal(one('.divisionChart').textContent,n+' / 231',end);
+  assert.equal(one('.scene h1').textContent,w.eval('endings["'+end[0]+'"]['+(+end[1]-1)+']'),end);
   assert.equal(all('.scene .seat.other').length,460-n,end);
   assert.ok(one('.scene a[href="#wybory"]'));
  }
